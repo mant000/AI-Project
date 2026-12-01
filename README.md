@@ -4,6 +4,18 @@ Hongye XU (72655146) · CS5491 Artificial Intelligence · Individual project
 
 [milestone-2026-11-19-v5](https://github.com/mant000/AI-Project/tree/milestone-2026-11-19-v5)
 
+**Update, 2 December 2026.** Common-pool screening is complete; its predeclared
+benefit gate failed, so additional critic training was **not triggered**.
+The independent final evaluation is running. Owned weights and historical
+training sources/inputs are public at a fixed asset commit. Anonymous retrieval,
+77 CPU tests, historical analysis and frozen asset verification have passed in
+new directories and an isolated CPU environment on the same host. The [reproduction guide](docs/final_reproduction.md)
+gives exact acquisition, restoration, training, analysis and plotting commands,
+expected outputs, recorded runtimes and the remaining final-release gaps.
+The [screening archives](results/common-pool-screening-v1) and
+[original final freeze](results/final-method-freeze-v1) are retained for audit.
+This is not a final acceptance or a new graded release tag.
+
 I study how feedback from a search state can help a language model discover
 travelling salesman problem (TSP) heuristics. The model proposes an edge-priority
 formula inside guided local search (GLS). Actual complete-tour quality selects
@@ -275,12 +287,35 @@ are in `configs/reference_assets.json` and `configs/reference_asset_hashes.json`
 
 ## 7. Final-stage study in progress (2 December 2026)
 
-The next experiment freezes one common candidate pool, then compares endpoint
-selection and measured-fragment-assisted selection at equal accounted
-solver-service CPU budgets. This stage has no final-test results yet. The
-screening protocol, execution commands, data separation and remaining release
-checks are documented in [the final-stage workflow](docs/final_stage_workflow.md).
-The milestone results and release above remain unchanged.
+The completed common-pool study retained 37 distinct behaviors from all 256
+proposals. At the primary 174.8474 solver-service CPU-second cap, fragment minus
+endpoint screening was **+0.048406 gap percentage points**, with crossed 95%
+interval **[−0.026492, +0.122370]**. The gate required an upper bound below zero
+and improvement on both sizes. It failed: additional critic training was not
+triggered, and no stable screening advantage is claimed. Equal caps did not
+require equal expenditure: E used 165.0016 and F 102.5826 logical CPU seconds.
+The [complete screening records](results/common-pool-screening-v1) support
+selection replay, repricing all 16,576 routes and recomputing the intervals.
+The [original method/timing freeze](results/final-method-freeze-v1) preserves the
+pre-final bytes; publication of a freeze does not certify completed evaluation.
+
+The independent evaluation of 1,194 originals, five solver seeds, external
+references, the fixed NeuralDirect ensemble and separate 1/5-second timing is
+running. Final quality, complete cost/coverage audits, report and final tag are
+pending. The [workflow](docs/final_stage_workflow.md) preserves the pre-final
+protocol; its earlier preparation-status paragraphs are historical. The
+[current reproduction guide](docs/final_reproduction.md) distinguishes published
+assets and executable historical commands from final artifacts still awaiting
+publication. The milestone release and its negative/mixed results remain valid.
+
+The fixed evaluator source is
+[`b8fd36b50f57ce8cff2da6b25f953a6f0cb73530`](https://github.com/mant000/AI-Project/tree/b8fd36b50f57ce8cff2da6b25f953a6f0cb73530).
+The 28 owned model exports, three original NeuralDirect checkpoints, historical
+source archives and non-final training inputs are at asset commit
+[`ac1d49e50db0317fae2f001c8175f73e35ac1517`](https://github.com/mant000/AI-Project/tree/ac1d49e50db0317fae2f001c8175f73e35ac1517)
+on `reproduction-assets-2026-12-02-v1`. Obtaining those weights does not retrain
+them. The new guide supplies separate commands for both operations; a fresh
+training comparison and anonymous end-to-end acceptance are not yet claimed.
 
 ## Repository layout
 

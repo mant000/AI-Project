@@ -1,0 +1,1049 @@
+{
+  "status": "frozen",
+  "at_utc": "2026-12-01T18:42:20.448315+00:00",
+  "primary_freeze_sha256": "f8632ebd68ce0d2c0196cf8fead17fdc16af224276486a318827d3982665f6ad",
+  "manifest_sha256": "75b98081bfe6dece9325ac63032e98a2d71ca8a714486c7625ebbfb9fe606f3b",
+  "method_changes_after_final_prohibited": true,
+  "final_reference_costs_or_solver_results_read_before_freeze": false,
+  "files_sha256": {
+    "configs/reference_asset_hashes.json": "440ed1749fd2309b1cf90487ce37d6a32b8cdb7cc312da674777282bb1eccfc5",
+    "configs/reference_assets.json": "32a670a8e89ec395fbbc657187d6d74aa2e4329a293ef24494432c9fbba63930",
+    "scripts/analyze_final.py": "b13cef27ceb8dea02b238564b3d2b5e02a8ed1cded73e467239951616f6244a7",
+    "scripts/analyze_final_supplements.py": "2de24a2842aad2c079cc13aec09657bd30934ab997d6297bf3492b8e0f266b6b",
+    "scripts/evaluate_final.py": "6ef7eb054cc7ac3af5b71e7e198dd5eb541aeff26f40fa02059a92d7e55d15ab",
+    "scripts/evaluate_final_neural.py": "5c9993c9b8ee50cac7cc84682369e2edb7de23e02f67161b55cc0b905037110d",
+    "scripts/evaluate_final_neural_timing.py": "e76d37a31344b1b2ddd7f45ff8bd4a25a8a1a4ab8344a9795d302b2a8ded4cb7",
+    "scripts/evaluate_final_references.py": "57b6d812a634d16ffebbcddfb758f98dea16c26d88b280694eb097f0d1c40087",
+    "scripts/evaluate_final_timing.py": "da974b97713a6a43ddb48bf477acd247882f86b94c5e3192cc0e3f7ca7c81e02",
+    "scripts/experiment_io.py": "451cd70af47456f970597201009482688b92a19f4096d0d4169c452a523ad23a",
+    "scripts/freeze_final_methods.py": "3d827d18ed391d9ee413a00c128d5dbf3619acb4a2d47bf09169cfd1b8b2e41e",
+    "scripts/prepare_final_inputs.py": "e30a9bab1ef37ee1771f82b2001559ca5dea2f9627f76babdc5c641f74c9e647",
+    "scripts/reference_solvers.py": "f995289e14204bc1a0a2f2841b7d7d14a77d443b85844f82f623668d54fc0da8",
+    "src/tsp/__init__.py": "2559b1c53eb6517f798df6289748b299e9e2cd1955ac54cb192dfc2c0ce9733d",
+    "src/tsp/data.py": "996a0123faa7baa305e6f54d455ec4743b50a277c80aab2d178d3fcb0f06d32d",
+    "src/tsp/programs.py": "cbfcd3d291aed9a502e275f99cbbae14d5e38eb910cc662c66165f0bb05a3cfc",
+    "src/tsp/solver.py": "1a9040bea446dca89df2a5562afcec752d9df73cbcf522bd3641afea85c7000f",
+    "src/tsp_legacy_value/__init__.py": "b5ef04be4ef9d2a45fd360cfe510168fa5e3ae76326cf10d6ba0f862c6e01164",
+    "src/tsp_legacy_value/neural_direct.py": "fb00689f06e1d2cd00ededfd0e21c5a512fd611b030aeeb213e361b814bba1af",
+    "src/tsp_legacy_value/provenance.json": "ea51ba99ed9213768a588c7d840715674485d38fe34789e5157f35c85e980cda",
+    "src/tsp_legacy_value/value_model.py": "aaa09d8799d26908212dd8cacdb5d7f7af97fa45a2d8721172211198eef56f16"
+  },
+  "timing_selection": {
+    "kind": "stratified_fixed",
+    "seed": 9187,
+    "per_joshi_or_invit_group": 16,
+    "all_tsplib": true,
+    "identities": [
+      {
+        "instance_id": "joshi:tsp50_test_concorde.txt:103",
+        "source": "joshi",
+        "nodes": 50,
+        "source_file": "data/tsp/tsp50_test_concorde.txt",
+        "group": "joshi/50"
+      },
+      {
+        "instance_id": "joshi:tsp50_test_concorde.txt:121",
+        "source": "joshi",
+        "nodes": 50,
+        "source_file": "data/tsp/tsp50_test_concorde.txt",
+        "group": "joshi/50"
+      },
+      {
+        "instance_id": "joshi:tsp50_test_concorde.txt:136",
+        "source": "joshi",
+        "nodes": 50,
+        "source_file": "data/tsp/tsp50_test_concorde.txt",
+        "group": "joshi/50"
+      },
+      {
+        "instance_id": "joshi:tsp50_test_concorde.txt:148",
+        "source": "joshi",
+        "nodes": 50,
+        "source_file": "data/tsp/tsp50_test_concorde.txt",
+        "group": "joshi/50"
+      },
+      {
+        "instance_id": "joshi:tsp50_test_concorde.txt:166",
+        "source": "joshi",
+        "nodes": 50,
+        "source_file": "data/tsp/tsp50_test_concorde.txt",
+        "group": "joshi/50"
+      },
+      {
+        "instance_id": "joshi:tsp50_test_concorde.txt:194",
+        "source": "joshi",
+        "nodes": 50,
+        "source_file": "data/tsp/tsp50_test_concorde.txt",
+        "group": "joshi/50"
+      },
+      {
+        "instance_id": "joshi:tsp50_test_concorde.txt:21",
+        "source": "joshi",
+        "nodes": 50,
+        "source_file": "data/tsp/tsp50_test_concorde.txt",
+        "group": "joshi/50"
+      },
+      {
+        "instance_id": "joshi:tsp50_test_concorde.txt:213",
+        "source": "joshi",
+        "nodes": 50,
+        "source_file": "data/tsp/tsp50_test_concorde.txt",
+        "group": "joshi/50"
+      },
+      {
+        "instance_id": "joshi:tsp50_test_concorde.txt:24",
+        "source": "joshi",
+        "nodes": 50,
+        "source_file": "data/tsp/tsp50_test_concorde.txt",
+        "group": "joshi/50"
+      },
+      {
+        "instance_id": "joshi:tsp50_test_concorde.txt:245",
+        "source": "joshi",
+        "nodes": 50,
+        "source_file": "data/tsp/tsp50_test_concorde.txt",
+        "group": "joshi/50"
+      },
+      {
+        "instance_id": "joshi:tsp50_test_concorde.txt:247",
+        "source": "joshi",
+        "nodes": 50,
+        "source_file": "data/tsp/tsp50_test_concorde.txt",
+        "group": "joshi/50"
+      },
+      {
+        "instance_id": "joshi:tsp50_test_concorde.txt:256",
+        "source": "joshi",
+        "nodes": 50,
+        "source_file": "data/tsp/tsp50_test_concorde.txt",
+        "group": "joshi/50"
+      },
+      {
+        "instance_id": "joshi:tsp50_test_concorde.txt:26",
+        "source": "joshi",
+        "nodes": 50,
+        "source_file": "data/tsp/tsp50_test_concorde.txt",
+        "group": "joshi/50"
+      },
+      {
+        "instance_id": "joshi:tsp50_test_concorde.txt:67",
+        "source": "joshi",
+        "nodes": 50,
+        "source_file": "data/tsp/tsp50_test_concorde.txt",
+        "group": "joshi/50"
+      },
+      {
+        "instance_id": "joshi:tsp50_test_concorde.txt:87",
+        "source": "joshi",
+        "nodes": 50,
+        "source_file": "data/tsp/tsp50_test_concorde.txt",
+        "group": "joshi/50"
+      },
+      {
+        "instance_id": "joshi:tsp50_test_concorde.txt:94",
+        "source": "joshi",
+        "nodes": 50,
+        "source_file": "data/tsp/tsp50_test_concorde.txt",
+        "group": "joshi/50"
+      },
+      {
+        "instance_id": "joshi:tsp100_test_concorde.txt:103",
+        "source": "joshi",
+        "nodes": 100,
+        "source_file": "data/tsp/tsp100_test_concorde.txt",
+        "group": "joshi/100"
+      },
+      {
+        "instance_id": "joshi:tsp100_test_concorde.txt:123",
+        "source": "joshi",
+        "nodes": 100,
+        "source_file": "data/tsp/tsp100_test_concorde.txt",
+        "group": "joshi/100"
+      },
+      {
+        "instance_id": "joshi:tsp100_test_concorde.txt:144",
+        "source": "joshi",
+        "nodes": 100,
+        "source_file": "data/tsp/tsp100_test_concorde.txt",
+        "group": "joshi/100"
+      },
+      {
+        "instance_id": "joshi:tsp100_test_concorde.txt:157",
+        "source": "joshi",
+        "nodes": 100,
+        "source_file": "data/tsp/tsp100_test_concorde.txt",
+        "group": "joshi/100"
+      },
+      {
+        "instance_id": "joshi:tsp100_test_concorde.txt:167",
+        "source": "joshi",
+        "nodes": 100,
+        "source_file": "data/tsp/tsp100_test_concorde.txt",
+        "group": "joshi/100"
+      },
+      {
+        "instance_id": "joshi:tsp100_test_concorde.txt:197",
+        "source": "joshi",
+        "nodes": 100,
+        "source_file": "data/tsp/tsp100_test_concorde.txt",
+        "group": "joshi/100"
+      },
+      {
+        "instance_id": "joshi:tsp100_test_concorde.txt:22",
+        "source": "joshi",
+        "nodes": 100,
+        "source_file": "data/tsp/tsp100_test_concorde.txt",
+        "group": "joshi/100"
+      },
+      {
+        "instance_id": "joshi:tsp100_test_concorde.txt:221",
+        "source": "joshi",
+        "nodes": 100,
+        "source_file": "data/tsp/tsp100_test_concorde.txt",
+        "group": "joshi/100"
+      },
+      {
+        "instance_id": "joshi:tsp100_test_concorde.txt:232",
+        "source": "joshi",
+        "nodes": 100,
+        "source_file": "data/tsp/tsp100_test_concorde.txt",
+        "group": "joshi/100"
+      },
+      {
+        "instance_id": "joshi:tsp100_test_concorde.txt:235",
+        "source": "joshi",
+        "nodes": 100,
+        "source_file": "data/tsp/tsp100_test_concorde.txt",
+        "group": "joshi/100"
+      },
+      {
+        "instance_id": "joshi:tsp100_test_concorde.txt:239",
+        "source": "joshi",
+        "nodes": 100,
+        "source_file": "data/tsp/tsp100_test_concorde.txt",
+        "group": "joshi/100"
+      },
+      {
+        "instance_id": "joshi:tsp100_test_concorde.txt:45",
+        "source": "joshi",
+        "nodes": 100,
+        "source_file": "data/tsp/tsp100_test_concorde.txt",
+        "group": "joshi/100"
+      },
+      {
+        "instance_id": "joshi:tsp100_test_concorde.txt:5",
+        "source": "joshi",
+        "nodes": 100,
+        "source_file": "data/tsp/tsp100_test_concorde.txt",
+        "group": "joshi/100"
+      },
+      {
+        "instance_id": "joshi:tsp100_test_concorde.txt:7",
+        "source": "joshi",
+        "nodes": 100,
+        "source_file": "data/tsp/tsp100_test_concorde.txt",
+        "group": "joshi/100"
+      },
+      {
+        "instance_id": "joshi:tsp100_test_concorde.txt:74",
+        "source": "joshi",
+        "nodes": 100,
+        "source_file": "data/tsp/tsp100_test_concorde.txt",
+        "group": "joshi/100"
+      },
+      {
+        "instance_id": "joshi:tsp100_test_concorde.txt:96",
+        "source": "joshi",
+        "nodes": 100,
+        "source_file": "data/tsp/tsp100_test_concorde.txt",
+        "group": "joshi/100"
+      },
+      {
+        "instance_id": "joshi:tsp200_test_concorde.txt:101",
+        "source": "joshi",
+        "nodes": 200,
+        "source_file": "data/tsp/tsp200_test_concorde.txt",
+        "group": "joshi/200"
+      },
+      {
+        "instance_id": "joshi:tsp200_test_concorde.txt:124",
+        "source": "joshi",
+        "nodes": 200,
+        "source_file": "data/tsp/tsp200_test_concorde.txt",
+        "group": "joshi/200"
+      },
+      {
+        "instance_id": "joshi:tsp200_test_concorde.txt:14",
+        "source": "joshi",
+        "nodes": 200,
+        "source_file": "data/tsp/tsp200_test_concorde.txt",
+        "group": "joshi/200"
+      },
+      {
+        "instance_id": "joshi:tsp200_test_concorde.txt:140",
+        "source": "joshi",
+        "nodes": 200,
+        "source_file": "data/tsp/tsp200_test_concorde.txt",
+        "group": "joshi/200"
+      },
+      {
+        "instance_id": "joshi:tsp200_test_concorde.txt:141",
+        "source": "joshi",
+        "nodes": 200,
+        "source_file": "data/tsp/tsp200_test_concorde.txt",
+        "group": "joshi/200"
+      },
+      {
+        "instance_id": "joshi:tsp200_test_concorde.txt:160",
+        "source": "joshi",
+        "nodes": 200,
+        "source_file": "data/tsp/tsp200_test_concorde.txt",
+        "group": "joshi/200"
+      },
+      {
+        "instance_id": "joshi:tsp200_test_concorde.txt:164",
+        "source": "joshi",
+        "nodes": 200,
+        "source_file": "data/tsp/tsp200_test_concorde.txt",
+        "group": "joshi/200"
+      },
+      {
+        "instance_id": "joshi:tsp200_test_concorde.txt:192",
+        "source": "joshi",
+        "nodes": 200,
+        "source_file": "data/tsp/tsp200_test_concorde.txt",
+        "group": "joshi/200"
+      },
+      {
+        "instance_id": "joshi:tsp200_test_concorde.txt:210",
+        "source": "joshi",
+        "nodes": 200,
+        "source_file": "data/tsp/tsp200_test_concorde.txt",
+        "group": "joshi/200"
+      },
+      {
+        "instance_id": "joshi:tsp200_test_concorde.txt:226",
+        "source": "joshi",
+        "nodes": 200,
+        "source_file": "data/tsp/tsp200_test_concorde.txt",
+        "group": "joshi/200"
+      },
+      {
+        "instance_id": "joshi:tsp200_test_concorde.txt:227",
+        "source": "joshi",
+        "nodes": 200,
+        "source_file": "data/tsp/tsp200_test_concorde.txt",
+        "group": "joshi/200"
+      },
+      {
+        "instance_id": "joshi:tsp200_test_concorde.txt:233",
+        "source": "joshi",
+        "nodes": 200,
+        "source_file": "data/tsp/tsp200_test_concorde.txt",
+        "group": "joshi/200"
+      },
+      {
+        "instance_id": "joshi:tsp200_test_concorde.txt:243",
+        "source": "joshi",
+        "nodes": 200,
+        "source_file": "data/tsp/tsp200_test_concorde.txt",
+        "group": "joshi/200"
+      },
+      {
+        "instance_id": "joshi:tsp200_test_concorde.txt:251",
+        "source": "joshi",
+        "nodes": 200,
+        "source_file": "data/tsp/tsp200_test_concorde.txt",
+        "group": "joshi/200"
+      },
+      {
+        "instance_id": "joshi:tsp200_test_concorde.txt:33",
+        "source": "joshi",
+        "nodes": 200,
+        "source_file": "data/tsp/tsp200_test_concorde.txt",
+        "group": "joshi/200"
+      },
+      {
+        "instance_id": "joshi:tsp200_test_concorde.txt:89",
+        "source": "joshi",
+        "nodes": 200,
+        "source_file": "data/tsp/tsp200_test_concorde.txt",
+        "group": "joshi/200"
+      },
+      {
+        "instance_id": "invit:tsp100_clustered1.txt:1",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_clustered1.txt",
+        "group": "invit/clustered1"
+      },
+      {
+        "instance_id": "invit:tsp100_clustered1.txt:108",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_clustered1.txt",
+        "group": "invit/clustered1"
+      },
+      {
+        "instance_id": "invit:tsp100_clustered1.txt:110",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_clustered1.txt",
+        "group": "invit/clustered1"
+      },
+      {
+        "instance_id": "invit:tsp100_clustered1.txt:111",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_clustered1.txt",
+        "group": "invit/clustered1"
+      },
+      {
+        "instance_id": "invit:tsp100_clustered1.txt:113",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_clustered1.txt",
+        "group": "invit/clustered1"
+      },
+      {
+        "instance_id": "invit:tsp100_clustered1.txt:126",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_clustered1.txt",
+        "group": "invit/clustered1"
+      },
+      {
+        "instance_id": "invit:tsp100_clustered1.txt:23",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_clustered1.txt",
+        "group": "invit/clustered1"
+      },
+      {
+        "instance_id": "invit:tsp100_clustered1.txt:44",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_clustered1.txt",
+        "group": "invit/clustered1"
+      },
+      {
+        "instance_id": "invit:tsp100_clustered1.txt:51",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_clustered1.txt",
+        "group": "invit/clustered1"
+      },
+      {
+        "instance_id": "invit:tsp100_clustered1.txt:59",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_clustered1.txt",
+        "group": "invit/clustered1"
+      },
+      {
+        "instance_id": "invit:tsp100_clustered1.txt:63",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_clustered1.txt",
+        "group": "invit/clustered1"
+      },
+      {
+        "instance_id": "invit:tsp100_clustered1.txt:64",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_clustered1.txt",
+        "group": "invit/clustered1"
+      },
+      {
+        "instance_id": "invit:tsp100_clustered1.txt:79",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_clustered1.txt",
+        "group": "invit/clustered1"
+      },
+      {
+        "instance_id": "invit:tsp100_clustered1.txt:83",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_clustered1.txt",
+        "group": "invit/clustered1"
+      },
+      {
+        "instance_id": "invit:tsp100_clustered1.txt:84",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_clustered1.txt",
+        "group": "invit/clustered1"
+      },
+      {
+        "instance_id": "invit:tsp100_clustered1.txt:91",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_clustered1.txt",
+        "group": "invit/clustered1"
+      },
+      {
+        "instance_id": "invit:tsp100_explosion.txt:100",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_explosion.txt",
+        "group": "invit/explosion"
+      },
+      {
+        "instance_id": "invit:tsp100_explosion.txt:106",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_explosion.txt",
+        "group": "invit/explosion"
+      },
+      {
+        "instance_id": "invit:tsp100_explosion.txt:122",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_explosion.txt",
+        "group": "invit/explosion"
+      },
+      {
+        "instance_id": "invit:tsp100_explosion.txt:124",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_explosion.txt",
+        "group": "invit/explosion"
+      },
+      {
+        "instance_id": "invit:tsp100_explosion.txt:15",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_explosion.txt",
+        "group": "invit/explosion"
+      },
+      {
+        "instance_id": "invit:tsp100_explosion.txt:22",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_explosion.txt",
+        "group": "invit/explosion"
+      },
+      {
+        "instance_id": "invit:tsp100_explosion.txt:27",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_explosion.txt",
+        "group": "invit/explosion"
+      },
+      {
+        "instance_id": "invit:tsp100_explosion.txt:36",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_explosion.txt",
+        "group": "invit/explosion"
+      },
+      {
+        "instance_id": "invit:tsp100_explosion.txt:37",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_explosion.txt",
+        "group": "invit/explosion"
+      },
+      {
+        "instance_id": "invit:tsp100_explosion.txt:53",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_explosion.txt",
+        "group": "invit/explosion"
+      },
+      {
+        "instance_id": "invit:tsp100_explosion.txt:58",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_explosion.txt",
+        "group": "invit/explosion"
+      },
+      {
+        "instance_id": "invit:tsp100_explosion.txt:71",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_explosion.txt",
+        "group": "invit/explosion"
+      },
+      {
+        "instance_id": "invit:tsp100_explosion.txt:83",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_explosion.txt",
+        "group": "invit/explosion"
+      },
+      {
+        "instance_id": "invit:tsp100_explosion.txt:9",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_explosion.txt",
+        "group": "invit/explosion"
+      },
+      {
+        "instance_id": "invit:tsp100_explosion.txt:95",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_explosion.txt",
+        "group": "invit/explosion"
+      },
+      {
+        "instance_id": "invit:tsp100_explosion.txt:96",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_explosion.txt",
+        "group": "invit/explosion"
+      },
+      {
+        "instance_id": "invit:tsp100_implosion.txt:110",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_implosion.txt",
+        "group": "invit/implosion"
+      },
+      {
+        "instance_id": "invit:tsp100_implosion.txt:112",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_implosion.txt",
+        "group": "invit/implosion"
+      },
+      {
+        "instance_id": "invit:tsp100_implosion.txt:113",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_implosion.txt",
+        "group": "invit/implosion"
+      },
+      {
+        "instance_id": "invit:tsp100_implosion.txt:121",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_implosion.txt",
+        "group": "invit/implosion"
+      },
+      {
+        "instance_id": "invit:tsp100_implosion.txt:17",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_implosion.txt",
+        "group": "invit/implosion"
+      },
+      {
+        "instance_id": "invit:tsp100_implosion.txt:26",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_implosion.txt",
+        "group": "invit/implosion"
+      },
+      {
+        "instance_id": "invit:tsp100_implosion.txt:44",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_implosion.txt",
+        "group": "invit/implosion"
+      },
+      {
+        "instance_id": "invit:tsp100_implosion.txt:49",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_implosion.txt",
+        "group": "invit/implosion"
+      },
+      {
+        "instance_id": "invit:tsp100_implosion.txt:52",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_implosion.txt",
+        "group": "invit/implosion"
+      },
+      {
+        "instance_id": "invit:tsp100_implosion.txt:57",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_implosion.txt",
+        "group": "invit/implosion"
+      },
+      {
+        "instance_id": "invit:tsp100_implosion.txt:61",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_implosion.txt",
+        "group": "invit/implosion"
+      },
+      {
+        "instance_id": "invit:tsp100_implosion.txt:67",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_implosion.txt",
+        "group": "invit/implosion"
+      },
+      {
+        "instance_id": "invit:tsp100_implosion.txt:68",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_implosion.txt",
+        "group": "invit/implosion"
+      },
+      {
+        "instance_id": "invit:tsp100_implosion.txt:7",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_implosion.txt",
+        "group": "invit/implosion"
+      },
+      {
+        "instance_id": "invit:tsp100_implosion.txt:77",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_implosion.txt",
+        "group": "invit/implosion"
+      },
+      {
+        "instance_id": "invit:tsp100_implosion.txt:94",
+        "source": "invit",
+        "nodes": 100,
+        "source_file": "data/data_farm/tsp/tsp100/tsp100_implosion.txt",
+        "group": "invit/implosion"
+      },
+      {
+        "instance_id": "tsplib:a280.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 280,
+        "source_file": "a280.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:berlin52.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 52,
+        "source_file": "berlin52.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:bier127.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 127,
+        "source_file": "bier127.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:ch130.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 130,
+        "source_file": "ch130.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:ch150.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 150,
+        "source_file": "ch150.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:d198.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 198,
+        "source_file": "d198.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:d493.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 493,
+        "source_file": "d493.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:eil101.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 101,
+        "source_file": "eil101.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:eil51.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 51,
+        "source_file": "eil51.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:eil76.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 76,
+        "source_file": "eil76.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:fl417.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 417,
+        "source_file": "fl417.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:gil262.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 262,
+        "source_file": "gil262.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:kroA100.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 100,
+        "source_file": "kroA100.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:kroA150.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 150,
+        "source_file": "kroA150.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:kroA200.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 200,
+        "source_file": "kroA200.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:kroB100.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 100,
+        "source_file": "kroB100.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:kroB150.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 150,
+        "source_file": "kroB150.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:kroB200.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 200,
+        "source_file": "kroB200.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:kroC100.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 100,
+        "source_file": "kroC100.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:kroD100.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 100,
+        "source_file": "kroD100.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:kroE100.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 100,
+        "source_file": "kroE100.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:lin105.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 105,
+        "source_file": "lin105.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:lin318.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 318,
+        "source_file": "lin318.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:pcb442.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 442,
+        "source_file": "pcb442.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:pr107.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 107,
+        "source_file": "pr107.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:pr124.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 124,
+        "source_file": "pr124.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:pr136.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 136,
+        "source_file": "pr136.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:pr144.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 144,
+        "source_file": "pr144.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:pr152.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 152,
+        "source_file": "pr152.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:pr226.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 226,
+        "source_file": "pr226.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:pr264.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 264,
+        "source_file": "pr264.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:pr299.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 299,
+        "source_file": "pr299.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:pr439.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 439,
+        "source_file": "pr439.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:pr76.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 76,
+        "source_file": "pr76.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:rat195.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 195,
+        "source_file": "rat195.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:rat99.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 99,
+        "source_file": "rat99.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:rd100.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 100,
+        "source_file": "rd100.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:rd400.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 400,
+        "source_file": "rd400.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:st70.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 70,
+        "source_file": "st70.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:ts225.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 225,
+        "source_file": "ts225.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:tsp225.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 225,
+        "source_file": "tsp225.tsp.gz",
+        "group": "tsplib"
+      },
+      {
+        "instance_id": "tsplib:u159.tsp.gz:1",
+        "source": "tsplib",
+        "nodes": 159,
+        "source_file": "u159.tsp.gz",
+        "group": "tsplib"
+      }
+    ],
+    "selection": "PCG64 choice without replacement from sorted IDs; six groups in fixed declared order"
+  },
+  "protocol": {
+    "instances": 138,
+    "deadline_seconds": [
+      1.0,
+      5.0
+    ],
+    "solver_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "threads": 1,
+    "workers": 1,
+    "cpu_index": 0,
+    "schedule_seed": 9081,
+    "atomic_operation": "full_sweep_including_penalty_and_snapshot",
+    "initialization_and_compilation_included": true,
+    "failure_policy": "record_and_keep_last_completed_snapshot",
+    "external_baselines": [],
+    "hard_worker_failure_policy": "record_all_seed_deadlines_unavailable_no_retry",
+    "idle_sample_seconds": 0.25,
+    "max_cpu_busy_fraction": 0.2,
+    "max_host_busy_fraction": 0.2,
+    "worker_wall_timeout_seconds": 60,
+    "worker_cpu_limit_seconds": 40,
+    "worker_address_space_gib": 2
+  },
+  "neural_timing": {
+    "model_residency": "one_ensemble_per_serial_service",
+    "load_and_warmup_outside_route_clock": true,
+    "online_costs_inside_route_clock": true,
+    "warmup_nodes": [
+      50,
+      100,
+      200,
+      500
+    ],
+    "warmup_seed": 77119,
+    "address_space_limit_gib": null,
+    "service_timeout_seconds": 7200
+  }
+}

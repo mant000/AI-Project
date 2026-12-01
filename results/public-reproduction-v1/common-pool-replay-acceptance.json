@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "final_inputs_read": false,
+  "training_executed": false,
+  "source_commit": "b8fd36b50f57ce8cff2da6b25f953a6f0cb73530",
+  "steps": [
+    {
+      "name": "analysis",
+      "argv": [
+        "/autodl-fs/data/tsp-state-value/final-20261202/clean-cpu-reproduction-v1/venv/bin/python",
+        "/autodl-fs/data/tsp-state-value/final-20261202/code-final-v4/scripts/analyze_pool_screening.py",
+        "--study",
+        "/autodl-fs/data/tsp-state-value/final-20261202/common-pool-public-replay-v1/screening",
+        "--prepare",
+        "/autodl-fs/data/tsp-state-value/final-20261202/common-pool-public-replay-v1/prepare",
+        "--output",
+        "/autodl-fs/data/tsp-state-value/final-20261202/common-pool-public-replay-v1/reanalysis"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 63.09351044148207
+    },
+    {
+      "name": "figures",
+      "argv": [
+        "/autodl-fs/data/tsp-state-value/final-20261202/clean-cpu-reproduction-v1/venv/bin/python",
+        "/autodl-fs/data/tsp-state-value/final-20261202/code-final-v4/scripts/plot_final_results.py",
+        "--screening",
+        "/autodl-fs/data/tsp-state-value/final-20261202/common-pool-public-replay-v1/reanalysis/summary.json",
+        "--output",
+        "/autodl-fs/data/tsp-state-value/final-20261202/common-pool-public-replay-v1/figures"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 6.107289798557758
+    }
+  ],
+  "scientific_summary_exact": true,
+  "instance_means_bytes_exact": true,
+  "manifest_sha256": "002d35826f0a4ec9c81ae68fc6fdb1a862b482c32b6aadb2a33e2a8b5b905b72"
+}
