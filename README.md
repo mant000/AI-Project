@@ -273,6 +273,15 @@ LKH 3.0.6 to the research-use
 with `RUNS=1`, `MAX_TRIALS=1000` and distance scale 1e6. Asset settings and hashes
 are in `configs/reference_assets.json` and `configs/reference_asset_hashes.json`.
 
+## 7. Final-stage study in progress (2 December 2026)
+
+The next experiment freezes one common candidate pool, then compares endpoint
+selection and measured-fragment-assisted selection at equal accounted
+solver-service CPU budgets. This stage has no final-test results yet. The
+screening protocol, execution commands, data separation and remaining release
+checks are documented in [the final-stage workflow](docs/final_stage_workflow.md).
+The milestone results and release above remain unchanged.
+
 ## Repository layout
 
 | Location | Purpose |

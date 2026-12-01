@@ -1,0 +1,113 @@
+{
+  "experiment_id": "final-common-pool-screening-20261202-v1",
+  "question": "Does measured rule-fragment assistance select better rules from a shared candidate pool at equal accounted CPU budgets?",
+  "parameter_training": false,
+  "final_evaluation": false,
+  "resource_authorization": {
+    "date_bjt": "2026-12-02",
+    "gpu_hour_cap": null,
+    "note": "User relaxed former small GPU-hour limits. Use existing rented RTX3090 according to measured throughput and useful experiments, while reserving time for final evaluation, reproduction and report before 2026-12-03 23:59 BJT."
+  },
+  "source_roles_per_size": {
+    "probe": [
+      200001,
+      200008
+    ],
+    "screening": [
+      200009,
+      200040
+    ],
+    "evaluation": [
+      200041,
+      200072
+    ]
+  },
+  "data_policy": "Fresh rows from author train, outside all legacy reserved original identities; compare exact/f32 coordinate hashes with the legacy manifest and all current study inputs; no final source rows read.",
+  "generation_seeds": [
+    2101,
+    2102,
+    2103,
+    2104
+  ],
+  "proposals_per_seed": 64,
+  "max_pool": 64,
+  "manual_rules": [
+    "d/(1+p)",
+    "d/(1+0.25*p)",
+    "d/(1+sqrt(p))",
+    "(d-mean_d)/(1+p)",
+    "d/(1+p)**0.5",
+    "d/(1+p)**2",
+    "d/(1+p+progress/10)",
+    "(d-0.25*mean_d)/(1+p)",
+    "d/(1+p+stagnation/10)",
+    "2*(d/(1+p))",
+    "d/(1+p)+0.1*abs(d-mean_d)",
+    "(d-mean_d*clip(progress/4,0,1))/(1+p)"
+  ],
+  "generation": {
+    "do_sample": true,
+    "temperature": 0.8,
+    "top_p": 0.95,
+    "top_k": 50,
+    "max_new_tokens": 128
+  },
+  "max_context_tokens": 4096,
+  "qwen_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "inference_compute_dtype": "bfloat16",
+  "probe_solver_seeds": [
+    0
+  ],
+  "pool_selection": "Manual rules first in listed order, then generation seed/index order; source and complete probe route-vector deduplication; retain first64 behaviorally distinct rules; all256 proposals consume budget, no quality-based retention.",
+  "workers": 8,
+  "threads": 1,
+  "delta_budget_by_nodes": {
+    "50": 235000,
+    "100": 970000
+  },
+  "trajectory_seed": 17,
+  "continuation_seed": 71,
+  "trajectory_expressions": [
+    "d/(1+p)"
+  ],
+  "state_work_fractions": [
+    0.5
+  ],
+  "fragment_fraction_of_remaining": 0.25,
+  "screening_seeds": [
+    3101,
+    3102,
+    3103,
+    3104
+  ],
+  "screening_solver_seed": 0,
+  "evaluation_solver_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "fragment_budget_fraction": 0.5,
+  "fragment_top_k": 4,
+  "budget_multipliers": [
+    0.5,
+    1.0,
+    2.0,
+    4.0
+  ],
+  "primary_budget_multiplier": 4.0,
+  "pilot_instances_per_size": 8,
+  "full_instances_per_size": 32,
+  "cpu_host_hours_cap": 12,
+  "budget_definition": "Premeasure first16 screening originals before heldout; freeze budget multipliers of measured all-pool endpoint CPU. Replay deterministic stratified instance blocks with actual measured CPU ledger. Charge each arm its own bank, task and decision costs despite physical precomputation/cache reuse. Report experiment total separately. This is measured-cost budget replay, not a hard-real-time stopping guarantee.",
+  "primary_contrast": "Fragment-assisted minus endpoint-only heldout mean gap at multiplier4; four screening-order seeds, all retained; report both sizes and paired original-instance/repetition bootstrap.",
+  "critic_gate": "Primary paired95% interval strictly below zero and mean direction negative on both TSP50/100. Otherwise no new critic training; retain actual measured-feedback result.",
+  "bootstrap_seed": 4101,
+  "bootstrap_draws": 10000,
+  "worker_address_space_gib": 2,
+  "worker_cpu_limit_seconds": 160,
+  "worker_wall_timeout_seconds": 180,
+  "failed_or_duplicate_output_consumes_budget": true,
+  "freeze_order": "Config and original identities before pilot; candidate pool before screening; budget rule before heldout outcomes; screening selections before heldout evaluation; final methods and analysis before final evaluation."
+}
