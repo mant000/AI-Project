@@ -1,0 +1,839 @@
+{
+  "stage2": {
+    "source_commit": "a284c877caed5bcec0e39b74d520f5114175d8eb",
+    "entry_point": "scripts/stage2_train.py",
+    "provenance_path": "results/stage2/training-v1/provenance.json",
+    "provenance_sha256": "9b905c082bc52411ad0636cf465e25d2c0acfe0644d2883c2fef5251533992de",
+    "all_recorded_source_hashes_match": true,
+    "source_sha256": {
+      "scripts/stage2_train.py": "ec0cf6d4e215f7c30c0182cbfca3fa0191081cff90decdef1943f3e52f3370d5",
+      "src/tsp_value/value_model.py": "c07b22a054bb60725ce2abc5123e610ac087e054d0a2ccad589e097ed0061fa2"
+    },
+    "recorded_protocol": {
+      "models": [
+        "mlp",
+        "transformer"
+      ],
+      "training_seeds": [
+        101,
+        202,
+        303
+      ],
+      "architecture": {
+        "hidden": 128,
+        "layers": 4,
+        "heads": 8,
+        "dropout": 0.1
+      },
+      "learning_rate": 0.0003,
+      "weight_decay": 0.0001,
+      "batch_size": 16,
+      "max_epochs": 40,
+      "min_epochs": 10,
+      "patience": 8,
+      "checkpoint_selection": "minimum validation top1 regret with reference action allowed; tie retains earlier epoch",
+      "loss": "MSE in percentage points + 0.1 pairwise logistic ranking on non-tied labels, temperature 0.1 pp"
+    },
+    "recorded_data_hashes": {
+      "config_sha256": "506e192a7b6b85f9d699f67a432632a596cf4a1f47d2c86c51c1b4b0946bbb75"
+    }
+  },
+  "teacher_v2": {
+    "source_commit": "4df8d035200e9eb28c80c5e30709fd76d336d53f",
+    "entry_point": "scripts/core_teacher_train.py",
+    "provenance_path": "results/teacher-v2/training-v1/provenance.json",
+    "provenance_sha256": "1be122330f67cfee3d1ac2ae986b7a96a72561dcda51907378994624bea8632e",
+    "all_recorded_source_hashes_match": true,
+    "source_sha256": {
+      "scripts/core_teacher_train.py": "db8d2db4e5b85be5505a609cdd1014d48acd75c6b7e8e83c10e1772007a43672",
+      "src/tsp_value/value_gnn.py": "135f1829540e47e3da62ae63e3e9e3dc2b7a04af6c0a7975905829b5d4ff699f",
+      "src/tsp_value/value_model.py": "aaa09d8799d26908212dd8cacdb5d7f7af97fa45a2d8721172211198eef56f16",
+      "scripts/stage2_train.py": "ec0cf6d4e215f7c30c0182cbfca3fa0191081cff90decdef1943f3e52f3370d5"
+    },
+    "recorded_protocol": null,
+    "recorded_data_hashes": {
+      "protocol_sha256": "cac9ae53d621c2fc679229d4e2bd61e1b1c8739746b4e537c2cc1deeba84576c",
+      "data_completed_sha256": "bd236dbe90894fefbd507ddf704b031dcd802594df39d7b6ba89a757dc8ae02d"
+    }
+  },
+  "history_ablation": {
+    "source_commit": "4df8d035200e9eb28c80c5e30709fd76d336d53f",
+    "entry_point": "scripts/history_ablation.py",
+    "provenance_path": "results/history-ablation-v1/protocol_frozen.json",
+    "provenance_sha256": "d710b44297924683fca9bda7fff612f3066e4d625a57e92c076931a38f413bd5",
+    "all_recorded_source_hashes_match": true,
+    "source_sha256": {
+      "scripts/history_ablation.py": "34b21ad634a2c462c9bf82663829811ed8db1376ac820764df813d592d12a5b0",
+      "src/tsp_value/history_features.py": "e1ca2a364b35b7748c3f668a71b6c4b44535114f696bf098ceb0d2a350098ee8",
+      "src/tsp_value/value_model.py": "aaa09d8799d26908212dd8cacdb5d7f7af97fa45a2d8721172211198eef56f16",
+      "scripts/core_teacher_train.py": "db8d2db4e5b85be5505a609cdd1014d48acd75c6b7e8e83c10e1772007a43672",
+      "scripts/core_teacher_data.py": "e5473161aa542302dab6d9e1dfd065852e8f45dddc4f879d0b33563254196331",
+      "scripts/stage2_labels.py": "7cbb6a5f35b0e309ef6b0ee696a175a5e8b8f2486afbef3f327177cddb5ac2e2",
+      "src/tsp_value/solver.py": "1a9040bea446dca89df2a5562afcec752d9df73cbcf522bd3641afea85c7000f"
+    },
+    "recorded_protocol": {
+      "experiment_id": "paired-history-feature-ablation-v1",
+      "purpose": "Controlled retraining on the same saved R2 train/validation labels, before fresh heldout outcomes; not a rerun or expansion of stage2",
+      "data": "results/teacher-v2/data",
+      "train_and_validation": "reuse exact R2 dense train128 and validation64 states; no new training labels or hyperparameter changes",
+      "arms": [
+        "full",
+        "no_history"
+      ],
+      "history_removal": "encode a copied observable state with penalties/counters/work zero, best tour=current tour, best length=current length; retain current configuration and frozen GLS lambda; reference edge remains the same specified conventional action, all edges scored",
+      "scope": "removes penalty memory, incumbent route and dynamic counters; does not remove the current tour or the fixed solver parameter lambda; not claimed as a completely state-independent geometry model",
+      "device": "CPU, one thread per run, both arms retrained to avoid training-backend confounding; no GPU context",
+      "models": [
+        "transformer"
+      ],
+      "seeds": [
+        101,
+        202,
+        303
+      ],
+      "architecture": {
+        "hidden": 128,
+        "layers": 4,
+        "heads": 8,
+        "dropout": 0.1
+      },
+      "batch_size": 8,
+      "optimizer": {
+        "name": "AdamW",
+        "learning_rate": 0.0003,
+        "weight_decay": 0.0001
+      },
+      "epochs": {
+        "max": 40,
+        "min": 10,
+        "patience": 8
+      },
+      "loss": "unchanged unweighted MSE pp + 0.1 non-tied same-state logistic ranking",
+      "checkpoint_selection": "minimum original R2 validation regret; earlier checkpoint wins ties, reference action wins score ties; never select an optimization seed",
+      "fresh_heldout": {
+        "pool": "value_val",
+        "offset_per_size": 48,
+        "instances_per_size": 16
+      },
+      "fresh_heldout_policy": "generate fresh heldout branches only after all six checkpoints frozen; no method/prompt/reward/threshold changes from these outcomes",
+      "state_events": [
+        0,
+        8,
+        32,
+        96
+      ],
+      "trajectory_seed": 17,
+      "continuation_seed": 71,
+      "horizon_by_nodes": {
+        "50": 58750,
+        "100": 970000
+      },
+      "workers": 8,
+      "ensemble": "equal three-seed mean in each arm; no favorable seed choice",
+      "transfer_references": "frozen R2 dense Transformer and previously fixed stage2 three-seed Transformer, scored only after ablation checkpoints frozen",
+      "interpretation": "Separate controlled feature study; does not replace or tune the teacher used by the already frozen GRPO/main protocols. New heldout is not final.",
+      "final_evaluation": false
+    },
+    "recorded_data_hashes": {
+      "protocol_sha256": "a373af413a5a7e244bbbcfef374d294ced787720d7fb4888e10ddd63636003a7"
+    }
+  },
+  "sft": {
+    "source_commit": "4df8d035200e9eb28c80c5e30709fd76d336d53f",
+    "entry_point": "scripts/common_sft.py",
+    "provenance_path": "results/training/sft-v1/protocol_frozen.json",
+    "provenance_sha256": "aa8ed1634d66b81470a41418eaa4eae41115f92b572aa5f4237eb4915110c3b0",
+    "all_recorded_source_hashes_match": true,
+    "source_sha256": {
+      "scripts/common_sft.py": "5e2565807c2bee3ba53d8d6e87651810bd546ce1e1fdaec5b2da252ae463465b",
+      "scripts/qlora_pilot.py": "4d489b5ec618373456b6c87f985c676773c03c29cda302dd4e9dea4173906f18",
+      "scripts/stage3_common.py": "d3a70226acf2f04d889cb19220c4742e203cfbdb57129736d7d6f30cecf7754e"
+    },
+    "recorded_protocol": {
+      "experiment_id": "common-qlora-sft-v1",
+      "corpus": "results/corpus-v1",
+      "base_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+      "precision": "NF4 double quantization, BF16 computation; same quantized base in downstream frozen and updated controls",
+      "seed": 631,
+      "lora": {
+        "rank": 8,
+        "alpha": 16,
+        "dropout": 0.0,
+        "target_modules": [
+          "q_proj",
+          "v_proj"
+        ]
+      },
+      "max_sequence_tokens": 1536,
+      "microbatch": 1,
+      "gradient_accumulation": 4,
+      "epochs": 2,
+      "optimizer": {
+        "name": "AdamW",
+        "learning_rate": 0.0001,
+        "weight_decay": 0.0,
+        "gradient_clip": 1.0
+      },
+      "scheduler": "constant",
+      "loss": "response-only causal token cross entropy, prompt labels masked; no silent response truncation",
+      "checkpoint_selection": "minimum family-validation response NLL among epoch0/1/2, earlier wins ties; no program_dev or teacher holdout selection",
+      "resume_verification": "real populated optimizer/RNG next-step comparison on actual corpus; verification updates rolled back and cost separately counted",
+      "heldout_policy": "family-heldout NLL and generation diagnostics only after common SFT checkpoint frozen; no further prompt/hyperparameter updates from these metrics",
+      "heldout_generation": {
+        "unique_parent_prompts": 8,
+        "order": "example_id lexical, first unique parents",
+        "seed": 633,
+        "max_new_tokens": 192,
+        "temperature": 0.8,
+        "top_p": 0.95,
+        "top_k": 50
+      },
+      "source_disclosure": "executed grammar-derived local improvements, not claimed as LLM-generated successes or globally optimal programs",
+      "final_evaluation": false
+    },
+    "recorded_data_hashes": {
+      "protocol_sha256": "6a6a76dd06a6bc688be408e1c726e2f1db9b5f409c47ad0e56fa4d30e71789fe",
+      "corpus_sha256": {
+        "train": "029d64e312b88b0fdb9c536963fcb787f0cbaeb2d8916cbeabf9edb5bc8f3195",
+        "validation": "7d7175f3785105b5f586980415114aa92babdd184480d38fdc7b5bcc541b6b18",
+        "heldout": "4d3b193a488606668beb86826fa9c7af7a22ef766890d4f6221b8f8305b55449"
+      }
+    }
+  },
+  "grpo_terminal_701": {
+    "source_commit": "4df8d035200e9eb28c80c5e30709fd76d336d53f",
+    "entry_point": "scripts/controlled_grpo.py",
+    "provenance_path": "results/training/grpo-v1/terminal-seed701/protocol_frozen.json",
+    "provenance_sha256": "28d50089a753e31bfd0e29723f269a429a5ef1f9ccdb97f3afe0ff01cd28dd7b",
+    "all_recorded_source_hashes_match": true,
+    "source_sha256": {
+      "scripts/controlled_grpo.py": "897657ca57b995c650aea0b6a4f63eb7d032fcdc3242dba338eb9ac0eaa01e74",
+      "scripts/training_study.py": "9b11cd6b10223c2e18c8c7765997e598c70c00abad3c436452d932be778be7f5",
+      "scripts/common_sft.py": "5e2565807c2bee3ba53d8d6e87651810bd546ce1e1fdaec5b2da252ae463465b",
+      "scripts/qlora_pilot.py": "4d489b5ec618373456b6c87f985c676773c03c29cda302dd4e9dea4173906f18",
+      "scripts/stage3_worker.py": "42f5dd96e24dcea6070ee4c3fcd32e6e089eb6c2382da6dd46cc50608be16249",
+      "scripts/core_discover.py": "e91708a7c11bd1da035bbf9bf82af83752e4ecf31f62e5985c30ac86486715b9",
+      "scripts/stage3_discover.py": "85b27be4ee76a58bc998eceb69dc81ebb8baec88fcca15f38b052f9ed598965d",
+      "src/tsp_value/programs.py": "cbfcd3d291aed9a502e275f99cbbae14d5e38eb910cc662c66165f0bb05a3cfc",
+      "src/tsp_value/solver.py": "1a9040bea446dca89df2a5562afcec752d9df73cbcf522bd3641afea85c7000f"
+    },
+    "recorded_protocol": {
+      "experiment_id": "controlled-qlora-grpo-v1",
+      "initialization": "single common SFT checkpoint frozen by configs/sft_v1.json; same original NF4 base and rank8 q_proj/v_proj LoRA",
+      "optimization_seeds": [
+        701,
+        702,
+        703
+      ],
+      "arms": [
+        "terminal",
+        "state"
+      ],
+      "groups_per_run": 12,
+      "outputs_per_group": 4,
+      "generation": {
+        "do_sample": true,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "max_new_tokens": 384
+      },
+      "generation_distribution": "unwarped categorical policy, so saved token log probabilities match the actual sampling distribution; EOS included",
+      "max_context_tokens": 4096,
+      "parents": "standard GLS then 11 unique train-corpus targets, round-robin lexical training family and lexical target SHA; fixed before any RL outcomes",
+      "training_prompt": "identical terminal-only TASK and real fixed-parent endpoint summary in both reward arms; no heldout or previous RL outcomes",
+      "discovery_offset_per_size": 40,
+      "discovery_instances_per_size": 8,
+      "endpoint_solver_seeds": [
+        0,
+        1
+      ],
+      "delta_budget_by_nodes": {
+        "50": 235000,
+        "100": 970000
+      },
+      "bank_instances_per_size": 4,
+      "bank_penalty_events": [
+        0,
+        8,
+        32,
+        96
+      ],
+      "bank_trajectory_seed": 17,
+      "transformer_seeds": [
+        101,
+        202,
+        303
+      ],
+      "teacher": "previously fixed stage2 three-seed equal Transformer ensemble, no checkpoint or weight selection from R2 holdout",
+      "predicted_preference_threshold_pp": 0.001,
+      "reward": {
+        "invalid": -2.0,
+        "terminal": "clip(parent mean gap pp minus child mean gap pp, -1, 1)",
+        "state_raw": "tanh(mean over bank of qualified child-minus-parent predicted pp / 0.01); unqualified states count zero; qualified iff abs(mean)>max(0.001, across-seed std)",
+        "state_max_absolute": 0.02,
+        "state_scaling": "within each group, reduce auxiliary bound to min(0.02, minimum strictly positive distinct valid terminal reward separation / 4). If all valid terminal rewards tie use 0.02. Invalid has zero auxiliary. Thus auxiliary cannot invert any distinct terminal reward ordering; clipping ties disclosed.",
+        "duplicates": "consume output; no artificial duplicate reward penalty; program and endpoint behavior duplicates recorded",
+        "selection": "no proxy-based program or checkpoint choice; use last predeclared group adapter, all seeds retained"
+      },
+      "optimizer": {
+        "name": "AdamW",
+        "learning_rate": 1e-05,
+        "weight_decay": 0.0,
+        "gradient_clip": 1.0
+      },
+      "objective": "GRPO response-token mean clipped surrogate plus k3 KL to fixed common-SFT reference adapter; sequence means averaged across four outputs",
+      "ppo_clip": 0.2,
+      "kl_beta": 0.01,
+      "updates_per_group": 1,
+      "advantage": "population std; (reward-mean)/(std+1e-8); skip the whole update when std<=1e-8, record the skip",
+      "resume_verification": "first nonzero-variance actual group: populated optimizer and RNG next-update replay, roll back both verification updates; numerical error tolerance 1e-6 params and 1e-5 loss",
+      "teacher_diagnostic": "after all four RL adapters frozen, replay at most first 12 distinct changed-action parent-child-state pairs with conventional continuation seed71; no threshold/reward adjustment; separate measured-reference cost",
+      "horizon_by_nodes": {
+        "50": 58750,
+        "100": 970000
+      },
+      "worker_wall_timeout_seconds": 180,
+      "worker_cpu_limit_seconds": 160,
+      "worker_address_space_gib": 2,
+      "workers": 8,
+      "final_evaluation": false,
+      "algorithm_reference": "https://arxiv.org/html/2402.03300v3#S4.SS1"
+    },
+    "recorded_data_hashes": {
+      "protocol_sha256": "aadb6869d807ce76140e9c886adacef6526b3dd9912aaf7521a82d2aba4bc610",
+      "common_sft_adapter_sha256": "05ba33c61d8b2f62a3131b7452d1fe1a88ae182302694d000a8a2497764135b5",
+      "bank_sha256": "36196dbecccb2455d91c5573b9b9a55a954de06edbebd33b0675604ee0f77f74"
+    }
+  },
+  "grpo_terminal_702": {
+    "source_commit": "4df8d035200e9eb28c80c5e30709fd76d336d53f",
+    "entry_point": "scripts/controlled_grpo.py",
+    "provenance_path": "results/training/grpo-v1/terminal-seed702/protocol_frozen.json",
+    "provenance_sha256": "9df25896f4a45a10545ffc5ca8e7877777f89d83ce3d69a07472bcf8d7f393fd",
+    "all_recorded_source_hashes_match": true,
+    "source_sha256": {
+      "scripts/controlled_grpo.py": "897657ca57b995c650aea0b6a4f63eb7d032fcdc3242dba338eb9ac0eaa01e74",
+      "scripts/training_study.py": "9b11cd6b10223c2e18c8c7765997e598c70c00abad3c436452d932be778be7f5",
+      "scripts/common_sft.py": "5e2565807c2bee3ba53d8d6e87651810bd546ce1e1fdaec5b2da252ae463465b",
+      "scripts/qlora_pilot.py": "4d489b5ec618373456b6c87f985c676773c03c29cda302dd4e9dea4173906f18",
+      "scripts/stage3_worker.py": "42f5dd96e24dcea6070ee4c3fcd32e6e089eb6c2382da6dd46cc50608be16249",
+      "scripts/core_discover.py": "e91708a7c11bd1da035bbf9bf82af83752e4ecf31f62e5985c30ac86486715b9",
+      "scripts/stage3_discover.py": "85b27be4ee76a58bc998eceb69dc81ebb8baec88fcca15f38b052f9ed598965d",
+      "src/tsp_value/programs.py": "cbfcd3d291aed9a502e275f99cbbae14d5e38eb910cc662c66165f0bb05a3cfc",
+      "src/tsp_value/solver.py": "1a9040bea446dca89df2a5562afcec752d9df73cbcf522bd3641afea85c7000f"
+    },
+    "recorded_protocol": {
+      "experiment_id": "controlled-qlora-grpo-v1",
+      "initialization": "single common SFT checkpoint frozen by configs/sft_v1.json; same original NF4 base and rank8 q_proj/v_proj LoRA",
+      "optimization_seeds": [
+        701,
+        702,
+        703
+      ],
+      "arms": [
+        "terminal",
+        "state"
+      ],
+      "groups_per_run": 12,
+      "outputs_per_group": 4,
+      "generation": {
+        "do_sample": true,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "max_new_tokens": 384
+      },
+      "generation_distribution": "unwarped categorical policy, so saved token log probabilities match the actual sampling distribution; EOS included",
+      "max_context_tokens": 4096,
+      "parents": "standard GLS then 11 unique train-corpus targets, round-robin lexical training family and lexical target SHA; fixed before any RL outcomes",
+      "training_prompt": "identical terminal-only TASK and real fixed-parent endpoint summary in both reward arms; no heldout or previous RL outcomes",
+      "discovery_offset_per_size": 40,
+      "discovery_instances_per_size": 8,
+      "endpoint_solver_seeds": [
+        0,
+        1
+      ],
+      "delta_budget_by_nodes": {
+        "50": 235000,
+        "100": 970000
+      },
+      "bank_instances_per_size": 4,
+      "bank_penalty_events": [
+        0,
+        8,
+        32,
+        96
+      ],
+      "bank_trajectory_seed": 17,
+      "transformer_seeds": [
+        101,
+        202,
+        303
+      ],
+      "teacher": "previously fixed stage2 three-seed equal Transformer ensemble, no checkpoint or weight selection from R2 holdout",
+      "predicted_preference_threshold_pp": 0.001,
+      "reward": {
+        "invalid": -2.0,
+        "terminal": "clip(parent mean gap pp minus child mean gap pp, -1, 1)",
+        "state_raw": "tanh(mean over bank of qualified child-minus-parent predicted pp / 0.01); unqualified states count zero; qualified iff abs(mean)>max(0.001, across-seed std)",
+        "state_max_absolute": 0.02,
+        "state_scaling": "within each group, reduce auxiliary bound to min(0.02, minimum strictly positive distinct valid terminal reward separation / 4). If all valid terminal rewards tie use 0.02. Invalid has zero auxiliary. Thus auxiliary cannot invert any distinct terminal reward ordering; clipping ties disclosed.",
+        "duplicates": "consume output; no artificial duplicate reward penalty; program and endpoint behavior duplicates recorded",
+        "selection": "no proxy-based program or checkpoint choice; use last predeclared group adapter, all seeds retained"
+      },
+      "optimizer": {
+        "name": "AdamW",
+        "learning_rate": 1e-05,
+        "weight_decay": 0.0,
+        "gradient_clip": 1.0
+      },
+      "objective": "GRPO response-token mean clipped surrogate plus k3 KL to fixed common-SFT reference adapter; sequence means averaged across four outputs",
+      "ppo_clip": 0.2,
+      "kl_beta": 0.01,
+      "updates_per_group": 1,
+      "advantage": "population std; (reward-mean)/(std+1e-8); skip the whole update when std<=1e-8, record the skip",
+      "resume_verification": "first nonzero-variance actual group: populated optimizer and RNG next-update replay, roll back both verification updates; numerical error tolerance 1e-6 params and 1e-5 loss",
+      "teacher_diagnostic": "after all four RL adapters frozen, replay at most first 12 distinct changed-action parent-child-state pairs with conventional continuation seed71; no threshold/reward adjustment; separate measured-reference cost",
+      "horizon_by_nodes": {
+        "50": 58750,
+        "100": 970000
+      },
+      "worker_wall_timeout_seconds": 180,
+      "worker_cpu_limit_seconds": 160,
+      "worker_address_space_gib": 2,
+      "workers": 8,
+      "final_evaluation": false,
+      "algorithm_reference": "https://arxiv.org/html/2402.03300v3#S4.SS1"
+    },
+    "recorded_data_hashes": {
+      "protocol_sha256": "aadb6869d807ce76140e9c886adacef6526b3dd9912aaf7521a82d2aba4bc610",
+      "common_sft_adapter_sha256": "05ba33c61d8b2f62a3131b7452d1fe1a88ae182302694d000a8a2497764135b5",
+      "bank_sha256": "36196dbecccb2455d91c5573b9b9a55a954de06edbebd33b0675604ee0f77f74"
+    }
+  },
+  "grpo_terminal_703": {
+    "source_commit": "4df8d035200e9eb28c80c5e30709fd76d336d53f",
+    "entry_point": "scripts/controlled_grpo.py",
+    "provenance_path": "results/training/grpo-v1/terminal-seed703/protocol_frozen.json",
+    "provenance_sha256": "3b652a80f8ff1a6d1066d15b49dd252af5ba778b25f7507bc847ab9079083737",
+    "all_recorded_source_hashes_match": true,
+    "source_sha256": {
+      "scripts/controlled_grpo.py": "897657ca57b995c650aea0b6a4f63eb7d032fcdc3242dba338eb9ac0eaa01e74",
+      "scripts/training_study.py": "9b11cd6b10223c2e18c8c7765997e598c70c00abad3c436452d932be778be7f5",
+      "scripts/common_sft.py": "5e2565807c2bee3ba53d8d6e87651810bd546ce1e1fdaec5b2da252ae463465b",
+      "scripts/qlora_pilot.py": "4d489b5ec618373456b6c87f985c676773c03c29cda302dd4e9dea4173906f18",
+      "scripts/stage3_worker.py": "42f5dd96e24dcea6070ee4c3fcd32e6e089eb6c2382da6dd46cc50608be16249",
+      "scripts/core_discover.py": "e91708a7c11bd1da035bbf9bf82af83752e4ecf31f62e5985c30ac86486715b9",
+      "scripts/stage3_discover.py": "85b27be4ee76a58bc998eceb69dc81ebb8baec88fcca15f38b052f9ed598965d",
+      "src/tsp_value/programs.py": "cbfcd3d291aed9a502e275f99cbbae14d5e38eb910cc662c66165f0bb05a3cfc",
+      "src/tsp_value/solver.py": "1a9040bea446dca89df2a5562afcec752d9df73cbcf522bd3641afea85c7000f"
+    },
+    "recorded_protocol": {
+      "experiment_id": "controlled-qlora-grpo-v1",
+      "initialization": "single common SFT checkpoint frozen by configs/sft_v1.json; same original NF4 base and rank8 q_proj/v_proj LoRA",
+      "optimization_seeds": [
+        701,
+        702,
+        703
+      ],
+      "arms": [
+        "terminal",
+        "state"
+      ],
+      "groups_per_run": 12,
+      "outputs_per_group": 4,
+      "generation": {
+        "do_sample": true,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "max_new_tokens": 384
+      },
+      "generation_distribution": "unwarped categorical policy, so saved token log probabilities match the actual sampling distribution; EOS included",
+      "max_context_tokens": 4096,
+      "parents": "standard GLS then 11 unique train-corpus targets, round-robin lexical training family and lexical target SHA; fixed before any RL outcomes",
+      "training_prompt": "identical terminal-only TASK and real fixed-parent endpoint summary in both reward arms; no heldout or previous RL outcomes",
+      "discovery_offset_per_size": 40,
+      "discovery_instances_per_size": 8,
+      "endpoint_solver_seeds": [
+        0,
+        1
+      ],
+      "delta_budget_by_nodes": {
+        "50": 235000,
+        "100": 970000
+      },
+      "bank_instances_per_size": 4,
+      "bank_penalty_events": [
+        0,
+        8,
+        32,
+        96
+      ],
+      "bank_trajectory_seed": 17,
+      "transformer_seeds": [
+        101,
+        202,
+        303
+      ],
+      "teacher": "previously fixed stage2 three-seed equal Transformer ensemble, no checkpoint or weight selection from R2 holdout",
+      "predicted_preference_threshold_pp": 0.001,
+      "reward": {
+        "invalid": -2.0,
+        "terminal": "clip(parent mean gap pp minus child mean gap pp, -1, 1)",
+        "state_raw": "tanh(mean over bank of qualified child-minus-parent predicted pp / 0.01); unqualified states count zero; qualified iff abs(mean)>max(0.001, across-seed std)",
+        "state_max_absolute": 0.02,
+        "state_scaling": "within each group, reduce auxiliary bound to min(0.02, minimum strictly positive distinct valid terminal reward separation / 4). If all valid terminal rewards tie use 0.02. Invalid has zero auxiliary. Thus auxiliary cannot invert any distinct terminal reward ordering; clipping ties disclosed.",
+        "duplicates": "consume output; no artificial duplicate reward penalty; program and endpoint behavior duplicates recorded",
+        "selection": "no proxy-based program or checkpoint choice; use last predeclared group adapter, all seeds retained"
+      },
+      "optimizer": {
+        "name": "AdamW",
+        "learning_rate": 1e-05,
+        "weight_decay": 0.0,
+        "gradient_clip": 1.0
+      },
+      "objective": "GRPO response-token mean clipped surrogate plus k3 KL to fixed common-SFT reference adapter; sequence means averaged across four outputs",
+      "ppo_clip": 0.2,
+      "kl_beta": 0.01,
+      "updates_per_group": 1,
+      "advantage": "population std; (reward-mean)/(std+1e-8); skip the whole update when std<=1e-8, record the skip",
+      "resume_verification": "first nonzero-variance actual group: populated optimizer and RNG next-update replay, roll back both verification updates; numerical error tolerance 1e-6 params and 1e-5 loss",
+      "teacher_diagnostic": "after all four RL adapters frozen, replay at most first 12 distinct changed-action parent-child-state pairs with conventional continuation seed71; no threshold/reward adjustment; separate measured-reference cost",
+      "horizon_by_nodes": {
+        "50": 58750,
+        "100": 970000
+      },
+      "worker_wall_timeout_seconds": 180,
+      "worker_cpu_limit_seconds": 160,
+      "worker_address_space_gib": 2,
+      "workers": 8,
+      "final_evaluation": false,
+      "algorithm_reference": "https://arxiv.org/html/2402.03300v3#S4.SS1"
+    },
+    "recorded_data_hashes": {
+      "protocol_sha256": "aadb6869d807ce76140e9c886adacef6526b3dd9912aaf7521a82d2aba4bc610",
+      "common_sft_adapter_sha256": "05ba33c61d8b2f62a3131b7452d1fe1a88ae182302694d000a8a2497764135b5",
+      "bank_sha256": "36196dbecccb2455d91c5573b9b9a55a954de06edbebd33b0675604ee0f77f74"
+    }
+  },
+  "grpo_state_701": {
+    "source_commit": "4df8d035200e9eb28c80c5e30709fd76d336d53f",
+    "entry_point": "scripts/controlled_grpo.py",
+    "provenance_path": "results/training/grpo-v1/state-seed701/protocol_frozen.json",
+    "provenance_sha256": "ab00c85aaa9aee2cb198d3245d5fcf2e2b6fa56d355009d5a67b9cbed53272b9",
+    "all_recorded_source_hashes_match": true,
+    "source_sha256": {
+      "scripts/controlled_grpo.py": "897657ca57b995c650aea0b6a4f63eb7d032fcdc3242dba338eb9ac0eaa01e74",
+      "scripts/training_study.py": "9b11cd6b10223c2e18c8c7765997e598c70c00abad3c436452d932be778be7f5",
+      "scripts/common_sft.py": "5e2565807c2bee3ba53d8d6e87651810bd546ce1e1fdaec5b2da252ae463465b",
+      "scripts/qlora_pilot.py": "4d489b5ec618373456b6c87f985c676773c03c29cda302dd4e9dea4173906f18",
+      "scripts/stage3_worker.py": "42f5dd96e24dcea6070ee4c3fcd32e6e089eb6c2382da6dd46cc50608be16249",
+      "scripts/core_discover.py": "e91708a7c11bd1da035bbf9bf82af83752e4ecf31f62e5985c30ac86486715b9",
+      "scripts/stage3_discover.py": "85b27be4ee76a58bc998eceb69dc81ebb8baec88fcca15f38b052f9ed598965d",
+      "src/tsp_value/programs.py": "cbfcd3d291aed9a502e275f99cbbae14d5e38eb910cc662c66165f0bb05a3cfc",
+      "src/tsp_value/solver.py": "1a9040bea446dca89df2a5562afcec752d9df73cbcf522bd3641afea85c7000f"
+    },
+    "recorded_protocol": {
+      "experiment_id": "controlled-qlora-grpo-v1",
+      "initialization": "single common SFT checkpoint frozen by configs/sft_v1.json; same original NF4 base and rank8 q_proj/v_proj LoRA",
+      "optimization_seeds": [
+        701,
+        702,
+        703
+      ],
+      "arms": [
+        "terminal",
+        "state"
+      ],
+      "groups_per_run": 12,
+      "outputs_per_group": 4,
+      "generation": {
+        "do_sample": true,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "max_new_tokens": 384
+      },
+      "generation_distribution": "unwarped categorical policy, so saved token log probabilities match the actual sampling distribution; EOS included",
+      "max_context_tokens": 4096,
+      "parents": "standard GLS then 11 unique train-corpus targets, round-robin lexical training family and lexical target SHA; fixed before any RL outcomes",
+      "training_prompt": "identical terminal-only TASK and real fixed-parent endpoint summary in both reward arms; no heldout or previous RL outcomes",
+      "discovery_offset_per_size": 40,
+      "discovery_instances_per_size": 8,
+      "endpoint_solver_seeds": [
+        0,
+        1
+      ],
+      "delta_budget_by_nodes": {
+        "50": 235000,
+        "100": 970000
+      },
+      "bank_instances_per_size": 4,
+      "bank_penalty_events": [
+        0,
+        8,
+        32,
+        96
+      ],
+      "bank_trajectory_seed": 17,
+      "transformer_seeds": [
+        101,
+        202,
+        303
+      ],
+      "teacher": "previously fixed stage2 three-seed equal Transformer ensemble, no checkpoint or weight selection from R2 holdout",
+      "predicted_preference_threshold_pp": 0.001,
+      "reward": {
+        "invalid": -2.0,
+        "terminal": "clip(parent mean gap pp minus child mean gap pp, -1, 1)",
+        "state_raw": "tanh(mean over bank of qualified child-minus-parent predicted pp / 0.01); unqualified states count zero; qualified iff abs(mean)>max(0.001, across-seed std)",
+        "state_max_absolute": 0.02,
+        "state_scaling": "within each group, reduce auxiliary bound to min(0.02, minimum strictly positive distinct valid terminal reward separation / 4). If all valid terminal rewards tie use 0.02. Invalid has zero auxiliary. Thus auxiliary cannot invert any distinct terminal reward ordering; clipping ties disclosed.",
+        "duplicates": "consume output; no artificial duplicate reward penalty; program and endpoint behavior duplicates recorded",
+        "selection": "no proxy-based program or checkpoint choice; use last predeclared group adapter, all seeds retained"
+      },
+      "optimizer": {
+        "name": "AdamW",
+        "learning_rate": 1e-05,
+        "weight_decay": 0.0,
+        "gradient_clip": 1.0
+      },
+      "objective": "GRPO response-token mean clipped surrogate plus k3 KL to fixed common-SFT reference adapter; sequence means averaged across four outputs",
+      "ppo_clip": 0.2,
+      "kl_beta": 0.01,
+      "updates_per_group": 1,
+      "advantage": "population std; (reward-mean)/(std+1e-8); skip the whole update when std<=1e-8, record the skip",
+      "resume_verification": "first nonzero-variance actual group: populated optimizer and RNG next-update replay, roll back both verification updates; numerical error tolerance 1e-6 params and 1e-5 loss",
+      "teacher_diagnostic": "after all four RL adapters frozen, replay at most first 12 distinct changed-action parent-child-state pairs with conventional continuation seed71; no threshold/reward adjustment; separate measured-reference cost",
+      "horizon_by_nodes": {
+        "50": 58750,
+        "100": 970000
+      },
+      "worker_wall_timeout_seconds": 180,
+      "worker_cpu_limit_seconds": 160,
+      "worker_address_space_gib": 2,
+      "workers": 8,
+      "final_evaluation": false,
+      "algorithm_reference": "https://arxiv.org/html/2402.03300v3#S4.SS1"
+    },
+    "recorded_data_hashes": {
+      "protocol_sha256": "aadb6869d807ce76140e9c886adacef6526b3dd9912aaf7521a82d2aba4bc610",
+      "common_sft_adapter_sha256": "05ba33c61d8b2f62a3131b7452d1fe1a88ae182302694d000a8a2497764135b5",
+      "bank_sha256": "36196dbecccb2455d91c5573b9b9a55a954de06edbebd33b0675604ee0f77f74"
+    }
+  },
+  "grpo_state_702": {
+    "source_commit": "4df8d035200e9eb28c80c5e30709fd76d336d53f",
+    "entry_point": "scripts/controlled_grpo.py",
+    "provenance_path": "results/training/grpo-v1/state-seed702/protocol_frozen.json",
+    "provenance_sha256": "c80c298fc97704530b479f76dc249c56388839e2490b58cbb5353710c9b66f5d",
+    "all_recorded_source_hashes_match": true,
+    "source_sha256": {
+      "scripts/controlled_grpo.py": "897657ca57b995c650aea0b6a4f63eb7d032fcdc3242dba338eb9ac0eaa01e74",
+      "scripts/training_study.py": "9b11cd6b10223c2e18c8c7765997e598c70c00abad3c436452d932be778be7f5",
+      "scripts/common_sft.py": "5e2565807c2bee3ba53d8d6e87651810bd546ce1e1fdaec5b2da252ae463465b",
+      "scripts/qlora_pilot.py": "4d489b5ec618373456b6c87f985c676773c03c29cda302dd4e9dea4173906f18",
+      "scripts/stage3_worker.py": "42f5dd96e24dcea6070ee4c3fcd32e6e089eb6c2382da6dd46cc50608be16249",
+      "scripts/core_discover.py": "e91708a7c11bd1da035bbf9bf82af83752e4ecf31f62e5985c30ac86486715b9",
+      "scripts/stage3_discover.py": "85b27be4ee76a58bc998eceb69dc81ebb8baec88fcca15f38b052f9ed598965d",
+      "src/tsp_value/programs.py": "cbfcd3d291aed9a502e275f99cbbae14d5e38eb910cc662c66165f0bb05a3cfc",
+      "src/tsp_value/solver.py": "1a9040bea446dca89df2a5562afcec752d9df73cbcf522bd3641afea85c7000f"
+    },
+    "recorded_protocol": {
+      "experiment_id": "controlled-qlora-grpo-v1",
+      "initialization": "single common SFT checkpoint frozen by configs/sft_v1.json; same original NF4 base and rank8 q_proj/v_proj LoRA",
+      "optimization_seeds": [
+        701,
+        702,
+        703
+      ],
+      "arms": [
+        "terminal",
+        "state"
+      ],
+      "groups_per_run": 12,
+      "outputs_per_group": 4,
+      "generation": {
+        "do_sample": true,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "max_new_tokens": 384
+      },
+      "generation_distribution": "unwarped categorical policy, so saved token log probabilities match the actual sampling distribution; EOS included",
+      "max_context_tokens": 4096,
+      "parents": "standard GLS then 11 unique train-corpus targets, round-robin lexical training family and lexical target SHA; fixed before any RL outcomes",
+      "training_prompt": "identical terminal-only TASK and real fixed-parent endpoint summary in both reward arms; no heldout or previous RL outcomes",
+      "discovery_offset_per_size": 40,
+      "discovery_instances_per_size": 8,
+      "endpoint_solver_seeds": [
+        0,
+        1
+      ],
+      "delta_budget_by_nodes": {
+        "50": 235000,
+        "100": 970000
+      },
+      "bank_instances_per_size": 4,
+      "bank_penalty_events": [
+        0,
+        8,
+        32,
+        96
+      ],
+      "bank_trajectory_seed": 17,
+      "transformer_seeds": [
+        101,
+        202,
+        303
+      ],
+      "teacher": "previously fixed stage2 three-seed equal Transformer ensemble, no checkpoint or weight selection from R2 holdout",
+      "predicted_preference_threshold_pp": 0.001,
+      "reward": {
+        "invalid": -2.0,
+        "terminal": "clip(parent mean gap pp minus child mean gap pp, -1, 1)",
+        "state_raw": "tanh(mean over bank of qualified child-minus-parent predicted pp / 0.01); unqualified states count zero; qualified iff abs(mean)>max(0.001, across-seed std)",
+        "state_max_absolute": 0.02,
+        "state_scaling": "within each group, reduce auxiliary bound to min(0.02, minimum strictly positive distinct valid terminal reward separation / 4). If all valid terminal rewards tie use 0.02. Invalid has zero auxiliary. Thus auxiliary cannot invert any distinct terminal reward ordering; clipping ties disclosed.",
+        "duplicates": "consume output; no artificial duplicate reward penalty; program and endpoint behavior duplicates recorded",
+        "selection": "no proxy-based program or checkpoint choice; use last predeclared group adapter, all seeds retained"
+      },
+      "optimizer": {
+        "name": "AdamW",
+        "learning_rate": 1e-05,
+        "weight_decay": 0.0,
+        "gradient_clip": 1.0
+      },
+      "objective": "GRPO response-token mean clipped surrogate plus k3 KL to fixed common-SFT reference adapter; sequence means averaged across four outputs",
+      "ppo_clip": 0.2,
+      "kl_beta": 0.01,
+      "updates_per_group": 1,
+      "advantage": "population std; (reward-mean)/(std+1e-8); skip the whole update when std<=1e-8, record the skip",
+      "resume_verification": "first nonzero-variance actual group: populated optimizer and RNG next-update replay, roll back both verification updates; numerical error tolerance 1e-6 params and 1e-5 loss",
+      "teacher_diagnostic": "after all four RL adapters frozen, replay at most first 12 distinct changed-action parent-child-state pairs with conventional continuation seed71; no threshold/reward adjustment; separate measured-reference cost",
+      "horizon_by_nodes": {
+        "50": 58750,
+        "100": 970000
+      },
+      "worker_wall_timeout_seconds": 180,
+      "worker_cpu_limit_seconds": 160,
+      "worker_address_space_gib": 2,
+      "workers": 8,
+      "final_evaluation": false,
+      "algorithm_reference": "https://arxiv.org/html/2402.03300v3#S4.SS1"
+    },
+    "recorded_data_hashes": {
+      "protocol_sha256": "aadb6869d807ce76140e9c886adacef6526b3dd9912aaf7521a82d2aba4bc610",
+      "common_sft_adapter_sha256": "05ba33c61d8b2f62a3131b7452d1fe1a88ae182302694d000a8a2497764135b5",
+      "bank_sha256": "36196dbecccb2455d91c5573b9b9a55a954de06edbebd33b0675604ee0f77f74"
+    }
+  },
+  "grpo_state_703": {
+    "source_commit": "4df8d035200e9eb28c80c5e30709fd76d336d53f",
+    "entry_point": "scripts/controlled_grpo.py",
+    "provenance_path": "results/training/grpo-v1/state-seed703/protocol_frozen.json",
+    "provenance_sha256": "0eabff220c7e5eaf12d9feff071b51fdb74dcd3d3717c282c51a8898dab8382f",
+    "all_recorded_source_hashes_match": true,
+    "source_sha256": {
+      "scripts/controlled_grpo.py": "897657ca57b995c650aea0b6a4f63eb7d032fcdc3242dba338eb9ac0eaa01e74",
+      "scripts/training_study.py": "9b11cd6b10223c2e18c8c7765997e598c70c00abad3c436452d932be778be7f5",
+      "scripts/common_sft.py": "5e2565807c2bee3ba53d8d6e87651810bd546ce1e1fdaec5b2da252ae463465b",
+      "scripts/qlora_pilot.py": "4d489b5ec618373456b6c87f985c676773c03c29cda302dd4e9dea4173906f18",
+      "scripts/stage3_worker.py": "42f5dd96e24dcea6070ee4c3fcd32e6e089eb6c2382da6dd46cc50608be16249",
+      "scripts/core_discover.py": "e91708a7c11bd1da035bbf9bf82af83752e4ecf31f62e5985c30ac86486715b9",
+      "scripts/stage3_discover.py": "85b27be4ee76a58bc998eceb69dc81ebb8baec88fcca15f38b052f9ed598965d",
+      "src/tsp_value/programs.py": "cbfcd3d291aed9a502e275f99cbbae14d5e38eb910cc662c66165f0bb05a3cfc",
+      "src/tsp_value/solver.py": "1a9040bea446dca89df2a5562afcec752d9df73cbcf522bd3641afea85c7000f"
+    },
+    "recorded_protocol": {
+      "experiment_id": "controlled-qlora-grpo-v1",
+      "initialization": "single common SFT checkpoint frozen by configs/sft_v1.json; same original NF4 base and rank8 q_proj/v_proj LoRA",
+      "optimization_seeds": [
+        701,
+        702,
+        703
+      ],
+      "arms": [
+        "terminal",
+        "state"
+      ],
+      "groups_per_run": 12,
+      "outputs_per_group": 4,
+      "generation": {
+        "do_sample": true,
+        "temperature": 1.0,
+        "top_p": 1.0,
+        "top_k": 0,
+        "max_new_tokens": 384
+      },
+      "generation_distribution": "unwarped categorical policy, so saved token log probabilities match the actual sampling distribution; EOS included",
+      "max_context_tokens": 4096,
+      "parents": "standard GLS then 11 unique train-corpus targets, round-robin lexical training family and lexical target SHA; fixed before any RL outcomes",
+      "training_prompt": "identical terminal-only TASK and real fixed-parent endpoint summary in both reward arms; no heldout or previous RL outcomes",
+      "discovery_offset_per_size": 40,
+      "discovery_instances_per_size": 8,
+      "endpoint_solver_seeds": [
+        0,
+        1
+      ],
+      "delta_budget_by_nodes": {
+        "50": 235000,
+        "100": 970000
+      },
+      "bank_instances_per_size": 4,
+      "bank_penalty_events": [
+        0,
+        8,
+        32,
+        96
+      ],
+      "bank_trajectory_seed": 17,
+      "transformer_seeds": [
+        101,
+        202,
+        303
+      ],
+      "teacher": "previously fixed stage2 three-seed equal Transformer ensemble, no checkpoint or weight selection from R2 holdout",
+      "predicted_preference_threshold_pp": 0.001,
+      "reward": {
+        "invalid": -2.0,
+        "terminal": "clip(parent mean gap pp minus child mean gap pp, -1, 1)",
+        "state_raw": "tanh(mean over bank of qualified child-minus-parent predicted pp / 0.01); unqualified states count zero; qualified iff abs(mean)>max(0.001, across-seed std)",
+        "state_max_absolute": 0.02,
+        "state_scaling": "within each group, reduce auxiliary bound to min(0.02, minimum strictly positive distinct valid terminal reward separation / 4). If all valid terminal rewards tie use 0.02. Invalid has zero auxiliary. Thus auxiliary cannot invert any distinct terminal reward ordering; clipping ties disclosed.",
+        "duplicates": "consume output; no artificial duplicate reward penalty; program and endpoint behavior duplicates recorded",
+        "selection": "no proxy-based program or checkpoint choice; use last predeclared group adapter, all seeds retained"
+      },
+      "optimizer": {
+        "name": "AdamW",
+        "learning_rate": 1e-05,
+        "weight_decay": 0.0,
+        "gradient_clip": 1.0
+      },
+      "objective": "GRPO response-token mean clipped surrogate plus k3 KL to fixed common-SFT reference adapter; sequence means averaged across four outputs",
+      "ppo_clip": 0.2,
+      "kl_beta": 0.01,
+      "updates_per_group": 1,
+      "advantage": "population std; (reward-mean)/(std+1e-8); skip the whole update when std<=1e-8, record the skip",
+      "resume_verification": "first nonzero-variance actual group: populated optimizer and RNG next-update replay, roll back both verification updates; numerical error tolerance 1e-6 params and 1e-5 loss",
+      "teacher_diagnostic": "after all four RL adapters frozen, replay at most first 12 distinct changed-action parent-child-state pairs with conventional continuation seed71; no threshold/reward adjustment; separate measured-reference cost",
+      "horizon_by_nodes": {
+        "50": 58750,
+        "100": 970000
+      },
+      "worker_wall_timeout_seconds": 180,
+      "worker_cpu_limit_seconds": 160,
+      "worker_address_space_gib": 2,
+      "workers": 8,
+      "final_evaluation": false,
+      "algorithm_reference": "https://arxiv.org/html/2402.03300v3#S4.SS1"
+    },
+    "recorded_data_hashes": {
+      "protocol_sha256": "aadb6869d807ce76140e9c886adacef6526b3dd9912aaf7521a82d2aba4bc610",
+      "common_sft_adapter_sha256": "05ba33c61d8b2f62a3131b7452d1fe1a88ae182302694d000a8a2497764135b5",
+      "bank_sha256": "36196dbecccb2455d91c5573b9b9a55a954de06edbebd33b0675604ee0f77f74"
+    }
+  }
+}

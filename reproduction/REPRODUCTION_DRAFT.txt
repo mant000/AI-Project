@@ -1,0 +1,190 @@
+FINAL REPRODUCTION PACKAGE — DRAFT, NOT A CLAIM OF RETRAINING
+Prepared 2026-12-02, outside the frozen implementation repository.
+
+What is established
+-------------------
+1. The own-trained-models-v1.tar.gz archive is 113,495,085 bytes with SHA256
+   fbcc250e4b6840616b446545a26bcbb48c1b0f5ead8c74d2952d0a05d3b31118.
+   All70 payload hashes were rechecked against its manifest. It contains28 own
+   models:6 Stage2,9 dense teachers,6 history-ablation models,1 SFT and6 GRPO
+   adapters. No third-party full base/LEHD weights are included.
+2. model_training_map.json maps all28 entries to exact archive paths, weight
+   hashes, original checkpoint hashes (value models), training entry and commit.
+3. Stage2 recorded training source is commit
+   a284c877caed5bcec0e39b74d520f5114175d8eb, not the later common snapshot.
+   stage2_train.py SHA256 ec0cf6d4e215f7c30c0182cbfca3fa0191081cff90decdef1943f3e52f3370d5
+   value_model.py SHA256 c07b22a054bb60725ce2abc5123e610ac087e054d0a2ccad589e097ed0061fa2
+   stage2_training.json SHA256 506e192a7b6b85f9d699f67a432632a596cf4a1f47d2c86c51c1b4b0946bbb75
+   The later value_model.py aaa09d... adds state_features/unlabelled collation.
+   Its model tensor structure is compatible, but its bytes are not the original
+   Stage2 training source. The two source archives deliberately preserve both.
+4. All recorded source hashes for dense teacher, SFT, all six GRPO runs and
+   history ablation match commit4df8d035200e9eb28c80c5e30709fd76d336d53f.
+   Ten source provenance families were checked. No historical code was edited.
+5. Stage2 labels are available as historical Git blobs:
+   train:1024 states /256 originals, SHA256
+   f609336450545763f255f918d9a15d97407def98721ef4f5927145c5ae308dd1
+   validation:256 states /64 originals, SHA256
+   467097469e57302326f705c1138483a7269972168c41eac4c1cc7b36a549b517
+   Every row's project_use was checked as value_train/value_val, respectively.
+   Non-final cached teacher labels, grammar corpus and discovery feedback bank
+   are also archived, under explicit path allowlists.
+6. Staging and source/input-hash preflight were executed in portable-smoke/.
+   This was CPU file I/O only. No GPU model, optimizer, raw final coordinates,
+   final reference result or final evaluation was opened by this work.
+
+Independent evidence already available outside this package
+----------------------------------------------------------
+artifacts/neural-direct-port-v1-fixture-cpu.json and fixture-cuda.json establish
+fresh-path loading of the fixed Stage2 Transformer101/202/303 ensemble from
+verified compact/original checkpoints, exact180 tensor equality, zero output
+differences on the tested fixtures, and matching continuation state. They are
+loading/inference checks, not fresh-machine retraining or all28-model reloads.
+
+Portable layout
+---------------
+Use a new Linux directory as TSP_ROOT. Do not run inside the frozen final code.
+The historical QLoRA pilot explicitly writes under root/code/, while common
+SFT/GRPO use CODE/results and root/checkpoints. The staged layout satisfies both
+without source changes:
+  WORK/code/                 source4df8d035 plus cached non-final inputs
+  WORK/stage2-code/           exact Stage2 sourcea284c877
+  WORK/checkpoints/           fresh raw training checkpoints
+  WORK/data/prepared/stage1/  non-final normalized train/development originals
+  WORK/artifacts/             newly generated path-aware model metadata
+  WORK/trained_models/        optional verified inference exports
+
+Never copy old completion markers into new training output directories. The
+source-only archives exclude results; the input archive contains only explicit
+non-final prerequisite paths. Existing completed training cannot be silently
+rerun by the historical programs. A fresh training run writes new absolute
+checkpoint/snapshot paths. Do not edit old provenance to pretend those paths
+were originally used. Do not source historical scripts/env.sh: it prepends
+the previous server's environment paths.
+
+Commands (future execution; not executed during this audit)
+----------------------------------------------------------
+Assume PACKAGE is this directory and WORK is a new absolute Linux path. Use
+Linux Python3.10.8; Stage2 was recorded with Torch2.1.2+cu121, CUDA12.1 and an
+RTX3090. Later archival/source hashes do not promise bitwise reproducibility
+on arbitrary GPUs/drivers. Retain fresh environment, GPU and cost receipts.
+
+  python3.10 "$PACKAGE/portable_reproduce.py" stage --work "$WORK"
+  python3.10 -m venv "$WORK/venv"
+  PY="$WORK/venv/bin/python"
+  "$PY" -m pip install --extra-index-url https://download.pytorch.org/whl/cu121 torch==2.1.2+cu121
+  "$PY" -m pip install -r "$PACKAGE/requirements-value.txt"
+  "$PY" -m pip check
+  "$PY" "$PACKAGE/portable_reproduce.py" preflight --work "$WORK" --python "$PY"
+
+The preflight verifies staged bytes and prints exact argv. It does not certify
+the GPU/environment or run training. requirements-value.txt explicitly adds
+psutil5.9.7, required by historical label generation but omitted from the old
+top-level requirements.txt. The complete historical pip freeze is retained in
+the source archive; it contains host-specific wheel URLs, so it is evidence,
+not blindly portable installation instructions.
+
+Stage2 on cached historical labels (6 models, all seeds; no best-seed choice):
+  "$PY" "$PACKAGE/portable_reproduce.py" run --work "$WORK" --python "$PY" --stage stage2 --execute
+Expected outputs:code/results/stage2/training-v1/summary.json, per-model epoch
+logs/predictions/isolation/provenance, and checkpoints/stage2/training-v1/
+{mlp,transformer}-seed{101,202,303}/{best,last,resume_check}.pt.
+The config runs up to40 epochs, min10, patience8, batch16, AdamW3e-4,
+weight_decay1e-4; validation regret selects epochs, not optimization seeds.
+
+Dense teachers (9 models from saved labels; fixed heldout follows training):
+  "$PY" "$PACKAGE/portable_reproduce.py" run --work "$WORK" --python "$PY" --stage teacher --execute
+Requires all six fresh Stage2 raw checkpoints for the original comparisons.
+The archive's safetensors cannot substitute for complete optimizer/RNG raw
+checkpoints. Expected:checkpoints/teacher-v2 and code/results/teacher-v2/training-v1.
+
+Reconstruct the non-final project input for history/GRPO from official author
+train files. First inspect the plan; --execute is required to read geometry:
+  "$PY" "$PACKAGE/build_training_inputs.py" --code "$WORK/code" --author-root "$AUTHOR_ROOT" --output "$WORK/data/prepared/stage1/project_instances.jsonl"
+  "$PY" "$PACKAGE/build_training_inputs.py" --code "$WORK/code" --author-root "$AUTHOR_ROOT" --output "$WORK/data/prepared/stage1/project_instances.jsonl" --execute
+AUTHOR_ROOT contains data/tsp/tsp50_train_concorde.txt and tsp100_train_concorde.txt.
+Their whole-file hashes are verified before parsing. Output must match
+43be012d1ec09a869b5071b10def2f90a1d55a1784f5ca819ddbdafb3fbab32f.
+This helper intentionally excludes old build_manifest.py's later final-source
+audit. Do not run old run_stage1.sh/build_manifest.py as a shortcut here.
+
+History ablation (6 CPU models; original development heldout generation):
+  "$PY" "$PACKAGE/portable_reproduce.py" run --work "$WORK" --python "$PY" --stage history --execute
+Requires teacher, Stage2 and reconstructed non-final project inputs.
+
+Language-model stages:
+  "$PY" -m pip install -r "$PACKAGE/requirements-language-base.txt"
+  "$PY" "$PACKAGE/portable_reproduce.py" run --work "$WORK" --python "$PY" --stage training-environment --execute
+  "$PY" "$PACKAGE/portable_reproduce.py" fetch-qwen --work "$WORK" --execute
+  "$PY" "$PACKAGE/portable_reproduce.py" run --work "$WORK" --python "$PY" --stage qlora-pilot --execute
+  "$PY" "$PACKAGE/portable_reproduce.py" run --work "$WORK" --python "$PY" --stage sft --execute
+fetch-qwen retrieves the official Qwen/Qwen2.5-Coder-7B-Instruct pinned revision
+c03e6d358207e414f1eca0bb1891e29f1db0e242, verifies all4 weight-shard SHA256s,
+and writes a new snapshot_path under WORK. Approximately15GB of base weights
+are external and are not included in the own-model archive. Historical
+training_env.py installs PEFT0.13.2/bitsandbytes0.44.1 and records unchanged base
+versions; the QLoRA pilot must genuinely run and pass on the new machine.
+
+Then run each fixed GRPO arm/seed once, in the order below:
+  for STAGE in grpo-terminal-701 grpo-terminal-702 grpo-terminal-703 grpo-state-701 grpo-state-702 grpo-state-703; do
+    "$PY" "$PACKAGE/portable_reproduce.py" run --work "$WORK" --python "$PY" --stage "$STAGE" --execute
+  done
+The historical bank/corpus are retained inputs. This reconstructs training
+from saved study inputs, not end-to-end corpus/teacher generation. New SFT
+checkpoint_frozen.json records the new absolute adapter path; GRPO reads that.
+Do not rewrite old checkpoint metadata to a new path and call it a rerun.
+
+Model acquisition without retraining
+-----------------------------------
+Local audited asset:artifacts/own-trained-models-v1.tar.gz.
+Public immutable URL is NOT yet established in this package. Before final
+release, attach the same bytes to an authorized public release or other stable
+asset location, record its URL, and perform anonymous retrieval plus SHA check.
+No asset was uploaded and no URL was invented during this task.
+
+After obtaining the archive:
+  "$PY" "$PACKAGE/portable_reproduce.py" extract-models --work "$WORK" --model-archive /absolute/own-trained-models-v1.tar.gz
+This only verifies/extracts owned weights/configs. For the final NeuralDirect
+baseline, use the frozen implementation's check_neural_direct.py and
+evaluate_final_neural.py with --weights-root "$WORK/trained_models". Freeze
+model representation/path-independent identities before evaluation.
+
+The model archive preserves value-model tensors and adapter weight bytes. It
+does NOT preserve raw optimizer moments, shuffle state, dropout RNG, or a
+training-resume checkpoint. Never claim bitwise resumed training from these
+inference exports alone. The original raw checkpoint hashes remain in the map.
+
+Open delivery gaps / acceptance gates
+------------------------------------
+A. Public access:publish the two exact source archives, the non-final training
+   input archive and own-model archive at immutable URLs, then independently
+   retrieve and hash them. The current public milestone receipt certifies
+   cached solver replay, not public availability of these historical assets.
+B. Environment:execute a clean Linux environment installation and CUDA/pilot
+   check. This audit performed staging/preflight on Windows only; no installed
+   GPU stack or model training was changed. Full wheel-lock/container/image
+   digest remains to be produced if exact dependency-level reproducibility is
+   required. Hardware-dependent numerical differences must be disclosed.
+C. Training:run the generated Stage2 command in a fresh location, retain all
+   six checkpoints and compare model tensors/metrics to archived results. Until
+   then mark retraining UNEXECUTED. The same applies to teacher/SFT/GRPO/history.
+D. Source-data reconstruction:build_training_inputs.py has been inspected and
+   tested in plan-only mode with nonexistent input paths; its full real-data
+   execution remains unperformed. It must reach the fixed normalized hash.
+E. Label regeneration:historical stage2_labels.py uses parallel completion order,
+   gzip metadata and timing fields. Regenerated gzip bytes need not match old
+   dataset hashes even when the canonical sorted numerical features/labels do.
+   A separate canonical label/feature comparator and rerun remains necessary
+   for an honest from-source-data claim. Do not delete provenance assertions or
+   substitute new hashes without recording a new reproduction manifest.
+F. All28 model loading:the current fresh-path CPU/CUDA fixture establishes the
+   3 Stage2 Transformer ensemble only. Dense/history models and seven adapters
+   still require independent public-asset reload/inference checks.
+G. Overall final:primary F-minus-E analysis and all four supplements have
+   separate frozen analysis gates. This historical reproduction package does
+   not read, select methods using, or certify any final outcome.
+
+Suggested release wording now: 'Historical training sources, fixed protocols,
+cached non-final training inputs and owned inference weights are archived and
+hash-verified. NeuralDirect's three-model loading fixture passed. Fresh-machine
+retraining and public retrieval of the new reproduction assets remain pending.'

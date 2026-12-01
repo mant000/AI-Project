@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "purpose": "Owned weights and fixed non-final historical reproduction inputs; not the final graded release",
+  "frozen_evaluation_code_commit": "b8fd36b50f57ce8cff2da6b25f953a6f0cb73530",
+  "original_primary_freeze_sha256": "f8632ebd68ce0d2c0196cf8fead17fdc16af224276486a318827d3982665f6ad",
+  "owned_model_archive": {
+    "filename": "own-trained-models-v1.tar.gz",
+    "bytes": 113495085,
+    "sha256": "fbcc250e4b6840616b446545a26bcbb48c1b0f5ead8c74d2952d0a05d3b31118",
+    "parts": [
+      {
+        "path": "models/own-trained-models-v1.tar.gz.part001",
+        "bytes": 48000000,
+        "sha256": "a03d534711bd8c4742dd7c031a6d96a4130fb35de87e4fd0e344a145656e5dd1"
+      },
+      {
+        "path": "models/own-trained-models-v1.tar.gz.part002",
+        "bytes": 48000000,
+        "sha256": "9b82788482fbfecc070f6a69666848bd7cac0a2495886082bc0cc08f954c7f6f"
+      },
+      {
+        "path": "models/own-trained-models-v1.tar.gz.part003",
+        "bytes": 17495085,
+        "sha256": "f278906bf74a6b5c7c69da55eea02ca222ba9d25defc5f8c883a45f80439f713"
+      }
+    ]
+  },
+  "raw_neural_archive": {
+    "path": "models/neural-direct-original-v1.tar.gz",
+    "bytes": 28742741,
+    "sha256": "cc72f9e68b97d20dd55ccdb0e54266bd345887b5986ebf7908327faaec67e6a1",
+    "files": {
+      "checkpoints/stage2/training-v1/transformer-seed101/best.pt": {
+        "bytes": 10418156,
+        "sha256": "03510fdb53e66f740d58e6545397ef9bf6830920461f6e7b1f4a6d10cf99b988"
+      },
+      "checkpoints/stage2/training-v1/transformer-seed202/best.pt": {
+        "bytes": 10418220,
+        "sha256": "2282d0776dd8901875986094c391a7df58ac788bf728c71f4c6ecc54ec220631"
+      },
+      "checkpoints/stage2/training-v1/transformer-seed303/best.pt": {
+        "bytes": 10418284,
+        "sha256": "a3b9d0774c432233e1b000098f201fa0f171fdeacc64fc01ba857bdc1a29f053"
+      }
+    }
+  },
+  "reproduction_files": {
+    "reproduction/build_training_inputs.py": {
+      "bytes": 4269,
+      "sha256": "ad1829c27b9b11c51227f02e5ef37cecc3d6cb3cca452e4e76f9d5d3ec43d7b4"
+    },
+    "reproduction/historical-training-source.tar.gz": {
+      "bytes": 979724,
+      "sha256": "1a410f0bef2e53460bfeac8517ab6053d6e00033d8a0f473079ec70107fe3e91"
+    },
+    "reproduction/historical_training_provenance.json": {
+      "bytes": 43523,
+      "sha256": "843b949c69287b460bc0ad129c13c8e7f0901dc4e249390d91a59502317cb88e"
+    },
+    "reproduction/model_training_map.json": {
+      "bytes": 27036,
+      "sha256": "e368e950420455519754ae9ba9d529d4ee06e54a2fd15b71c15b40a9b8d4ce64"
+    },
+    "reproduction/nonfinal-training-inputs.tar.gz": {
+      "bytes": 5495676,
+      "sha256": "14ce5ab615e83743da7013f7dee6044dab4090fc8515bca1cedf1e3cf58a2ecb"
+    },
+    "reproduction/portable_reproduce.py": {
+      "bytes": 11406,
+      "sha256": "8be2f9040f6b91f9ec7c3147b9261d52005267004d6f02fe26b3cc8fc8fbc167"
+    },
+    "reproduction/REPRODUCTION_DRAFT.txt": {
+      "bytes": 12502,
+      "sha256": "7261727a06d8506fd30c9fae1d5b0b1c0f2ed7aea5ffe10652f126a35509f8ee"
+    },
+    "reproduction/requirements-language-base.txt": {
+      "bytes": 242,
+      "sha256": "8d1320b6c129c0f77425a801932e1f559798e9b73b390503539b97d8a1f71feb"
+    },
+    "reproduction/requirements-value.txt": {
+      "bytes": 203,
+      "sha256": "d3e0d8ed038ba18a2beec88eedf07e9a4455fd4aa2800316d5b247891426734f"
+    },
+    "reproduction/source_and_input_archives.json": {
+      "bytes": 50820,
+      "sha256": "4fc94a7bbf8c235e7bda88a2280f0e47866d63049d04c55f35c6d026ea17cf76"
+    },
+    "reproduction/stage2-exact-source.tar.gz": {
+      "bytes": 788855,
+      "sha256": "710c04f921186e8edac451091e8f3bf87770f7147b9b57b7b48011a7c5d1b4d8"
+    },
+    "reproduction/stage2_training_inputs.json": {
+      "bytes": 510,
+      "sha256": "25204434375c6b9637fcca528ff52210b68b27091598780daa7dcbc5db0f40b3"
+    },
+    "reproduction/bootstrap_lkh.py": {
+      "bytes": 16430,
+      "sha256": "f7bcbd53a24fcb484a7dc19fcb0f278bf4dcb814cf0f3b9847fd0590c814da8a"
+    },
+    "reproduction/test_bootstrap_lkh.py": {
+      "bytes": 3027,
+      "sha256": "08b12521f56c41275b46d990c3185ea4826b851a79f70a3ec9b81e1870a502e7"
+    }
+  },
+  "third_party_base_weights_included": false,
+  "final_test_instances_included": false,
+  "training_reexecuted_for_this_asset_publication": false
+}
