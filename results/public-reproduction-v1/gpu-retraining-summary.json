@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "created_utc": "2026-12-01T19:37:48.736585+00:00",
+  "base": "/autodl-fs/data/tsp-state-value/final-20261202/clean-gpu-reproduction-v1",
+  "environment_packages": 29,
+  "include_system_site_packages": false,
+  "fixed_models_retrained": 15,
+  "stage2_models": 6,
+  "dense_teacher_models": 9,
+  "tensors_compared": 612,
+  "all_model_tensors_bitwise_equal": true,
+  "maximum_tensor_abs_error": 0.0,
+  "raw_best_checkpoint_bytes_equal": 15,
+  "stage2_wall_seconds": 137.71318105608225,
+  "teacher_wall_seconds": 87.56900389492512,
+  "stage2_cpu_seconds": 120.599926575,
+  "teacher_cpu_seconds": 70.710146472,
+  "stage2_peak_rss_kib": 1386532,
+  "teacher_peak_rss_kib": 1217116,
+  "optimizer_and_rng_resume_checks_passed": 15,
+  "all_training_selection_and_evaluation_metrics_exact": true,
+  "gpu_compute_processes_after": "",
+  "final_sources_opened": false,
+  "historical_or_final_assets_replaced": false,
+  "training_source_changed": false,
+  "scope": "Fresh isolated packages; exact replay from original cached non-final labels on the same host/GPU.",
+  "remaining_gaps": [
+    "Raw-data label/corpus regeneration was not executed.",
+    "Six history-ablation models, common SFT and six GRPO adapters were not retrained.",
+    "Public anonymous source/model asset retrieval remains a separate release gate.",
+    "A portable GPU container/driver image is not established by this venv check."
+  ]
+}

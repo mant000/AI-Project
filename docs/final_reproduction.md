@@ -9,6 +9,12 @@ and synthetic LKH solving passed in new directories on the same host. The
 download evidence and the successful continuation. This
 acceptance used a new isolated CPU environment and does not establish final
 evaluation completion, full fresh retraining, or arbitrary-machine portability.
+A separate GPU replay retrained all six Stage2 and nine dense teacher models
+with 29 pinned packages installed into a new venv (`system-site-packages=false`).
+All 612 tensors, 15 raw best-checkpoint files and training/selection/evaluation
+metrics exactly matched the historical records. It used original cached
+non-final labels on the same physical host and RTX3090; it did not regenerate
+labels, retrain the remaining 13 models, or replace any frozen final asset.
 
 The [milestone README](../README.md) retains the completed research results and
 their limitations. The [final-stage workflow](final_stage_workflow.md) records
@@ -174,6 +180,15 @@ The following commands perform real training when `--execute` is present. A
 fresh run of all 28 models has **not** been claimed. Retain new environment,
 attempt, checkpoint and metric records and compare every fixed seed, rather than
 selecting the best seed or replacing the archived result.
+
+The [GPU replay receipt](../results/public-reproduction-v1/gpu-retraining-summary.json)
+and its hash-listed proof archive document the completed Stage2 (137.713 seconds)
+and dense-teacher (87.569 seconds) replays. These are command wall times, not
+measured GPU-active hours. All 15 optimizer/RNG resume checks also passed.
+The archive retains the original intermediate run receipts; their comparison
+was pending when written, and the separate comparison receipts contain the
+subsequent successful result. The evidence scripts contain the recorded host's
+paths; use the portable commands below for a new workspace.
 
 ```bash
 python3.10 -m venv "$REPRO_ROOT/venv-gpu"
@@ -458,13 +473,15 @@ worker service, loading, coordination and unknown interrupted costs separate.
 
 - Retain the completed independent anonymous checkout/download/hash and CPU
   acceptance receipts, including the first download timeout and continuation.
-- Verify delivery-checkout retrieval of the original freeze and screening
-  records, then publish exact final source retrieval/placement instructions and
+- Delivery commit `22e3780748ede151554b89dd37007b8ea484e165` was anonymously
+  downloaded and all 4,569 files matched the committed raw Git blobs, including
+  the original freeze and screening records. Retain this proof and publish
+  exact final source retrieval/placement instructions and
   complete audited final outputs.
 - Finish all final routes and both analyses, with complete five-seed denominators,
   explicit failures, unavailable timing rows and nonoverlapping cost scopes.
-- Retain real new-environment/CUDA-pilot receipts. Full fresh retraining of all
-  28 models, canonical regenerated-label comparison, and fresh full author-file
+- Retain the completed independent GPU environment and 15-model replay receipts.
+  The remaining 13 models, canonical regenerated-label comparison, fresh full author-file
   retrieval are not established by restoring weights or by staging cached inputs.
 - Provide reproducible exact-toolchain provisioning if broader byte-identical
   LKH rebuilding is claimed; the current helper supports the recorded packages.

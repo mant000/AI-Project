@@ -9,7 +9,10 @@ benefit gate failed, so additional critic training was **not triggered**.
 The independent final evaluation is running. Owned weights and historical
 training sources/inputs are public at a fixed asset commit. Anonymous retrieval,
 77 CPU tests, historical analysis and frozen asset verification have passed in
-new directories and an isolated CPU environment on the same host. The [reproduction guide](docs/final_reproduction.md)
+new directories and an isolated CPU environment on the same host. Separately,
+15 historical value models were retrained in an isolated GPU environment:
+all 612 tensors and 15 raw checkpoint files exactly matched their originals.
+This replay used cached non-final labels on the same host and GPU. The [reproduction guide](docs/final_reproduction.md)
 gives exact acquisition, restoration, training, analysis and plotting commands,
 expected outputs, recorded runtimes and the remaining final-release gaps.
 The [screening archives](results/common-pool-screening-v1) and
@@ -314,8 +317,11 @@ The 28 owned model exports, three original NeuralDirect checkpoints, historical
 source archives and non-final training inputs are at asset commit
 [`ac1d49e50db0317fae2f001c8175f73e35ac1517`](https://github.com/mant000/AI-Project/tree/ac1d49e50db0317fae2f001c8175f73e35ac1517)
 on `reproduction-assets-2026-12-02-v1`. Obtaining those weights does not retrain
-them. The new guide supplies separate commands for both operations; a fresh
-training comparison and anonymous end-to-end acceptance are not yet claimed.
+them. The new guide supplies separate commands for both operations. Anonymous
+asset/CPU acceptance and a 15-model GPU training comparison have passed;
+the remaining 13 models, raw label regeneration and full final reproduction
+are still outstanding. The [receipts](results/public-reproduction-v1/README.md)
+record the distinct scopes and retained failures.
 
 ## Repository layout
 
