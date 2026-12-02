@@ -1,0 +1,356 @@
+{
+  "started_utc": "2026-12-01T20:06:41.327431+00:00",
+  "pid": 620472,
+  "script_sha256": "a173b7d1d3270439c0555c3d5d28001f363bc361fc73c3618a28f072663dcaaa",
+  "runner_version": 2,
+  "bootstrap_suites": [
+    "jammy"
+  ],
+  "apt_suites_after_successful_minbase": [
+    "jammy",
+    "jammy-updates",
+    "jammy-security"
+  ],
+  "prior_failed_attempt_sha256": "784a45c08926307d6c4cb3ca0b518afc728d40a8b8248a19a538f956a63c19df",
+  "prior_failed_attempt_retained": true,
+  "host_metadata_files": 14,
+  "preparation_receipt_sha256": "e3bad544724ebc72cfff597051e9723b958661a0f8690bb8793995110d5ecd13",
+  "snapshot": "https://snapshot.ubuntu.com/ubuntu/20231120T000000Z/",
+  "workspace": "/autodl-fs/data/tsp-state-value/final-20261202/toolchain-rootfs-v2",
+  "rootfs": "/autodl-fs/data/tsp-state-value/final-20261202/toolchain-rootfs-v2/rootfs",
+  "cpu_affinity": [
+    111
+  ],
+  "nice": 19,
+  "initial_capacity": {
+    "free_inodes": 85206,
+    "free_bytes": 200393830400
+  },
+  "minimum_reserved_inodes": 40000,
+  "stop_below_inodes": 50000,
+  "stop_below_bytes": 21474836480,
+  "host_package_state_before": {
+    "/var/lib/dpkg/status": "1f8788fcfb22b2b7dc0e1bb4418781bbc7744921cfdec99abfcdc87192242b0f",
+    "/etc/apt/apt.conf.d/01-vendor-ubuntu": "364d5eeac5475b7dddfd629899ea88b91ed8d8e8e319c29bb9dbd6772e87ed55",
+    "/etc/apt/apt.conf.d/01autoremove": "93e7e6d2fdb36b04cb10127e3b0d1b9d19d822327fd959484639bbbd65cce004",
+    "/etc/apt/apt.conf.d/70debconf": "db749e19baf3b72ca2c157c70c52522cae23d94bc8b2dc5793fd43d427445367",
+    "/etc/apt/apt.conf.d/docker-autoremove-suggests": "4f4226614def131b475bcdaf1e5dda59a1af62fee838cbfc02a01c25e614efc1",
+    "/etc/apt/apt.conf.d/docker-clean": "faf92dc02357fb322b57237da7db957a8ffa2b4f65a5d24d2f9bb2f4e951ae60",
+    "/etc/apt/apt.conf.d/docker-disable-periodic-update": "76438287a35c23e21dcadba0db4d4aff4be121c581e759ad425c16ed4e4f4dbb",
+    "/etc/apt/apt.conf.d/docker-gzip-indexes": "151044925acbe5c83434424d1b628e208790ecb2db0aabbe83dc8622495cf846",
+    "/etc/apt/apt.conf.d/docker-no-languages": "5970f921a86106d617c00deb6b2c7e5a37922fda8f2296bf43eebb83a72a2a4a",
+    "/etc/apt/preferences.d/cuda-repository-pin-600": "dd00df91301f85f920a43641113793b3e8d6006e058e36fc69f44eadaebf648a",
+    "/etc/apt/sources.list": "5ef49e12c440db11a5cecd503ce35beadd7369e2cff4762d901ce56ea8430564",
+    "/etc/apt/sources.list_bk": "86919992d20d85e23033452bb1dc1caa87435a57163cc81c8f04f8b99506dd33",
+    "/etc/apt/trusted.gpg.d/ubuntu-keyring-2012-cdimage.gpg": "12fdd24baab411f529e0f822c331263884684da6d524de2f9371abb1024c5871",
+    "/etc/apt/trusted.gpg.d/ubuntu-keyring-2018-archive.gpg": "bfdb0512804d0740816d836bb05b1ef8b27609771d7b9962c95bcc57bfaac230"
+  },
+  "final_inputs_or_results_read": false,
+  "host_apt_install_or_upgrade": false,
+  "mounts_requested_by_runner": false,
+  "original_binary_read": false,
+  "public_bootstrap_sha256": "f7bcbd53a24fcb484a7dc19fcb0f278bf4dcb814cf0f3b9847fd0590c814da8a",
+  "exact_packages": {
+    "binutils": "2.38-4ubuntu2.3",
+    "binutils-x86-64-linux-gnu": "2.38-4ubuntu2.3",
+    "gcc-11": "11.4.0-1ubuntu1~22.04",
+    "cpp-11": "11.4.0-1ubuntu1~22.04",
+    "gcc-11-base": "11.4.0-1ubuntu1~22.04",
+    "libgcc-11-dev": "11.4.0-1ubuntu1~22.04",
+    "libc6": "2.35-0ubuntu3.4",
+    "libc6-dev": "2.35-0ubuntu3.4",
+    "libc-dev-bin": "2.35-0ubuntu3.4",
+    "libgcc-s1": "12.3.0-1ubuntu1~22.04",
+    "linux-libc-dev": "5.15.0-88.98",
+    "make": "4.3-4.1build1"
+  },
+  "steps": [
+    {
+      "name": "01-debootstrap",
+      "command": [
+        "/autodl-fs/data/tsp-state-value/final-20261202/toolchain-rootfs-v2/tools/usr/sbin/debootstrap",
+        "--arch=amd64",
+        "--variant=minbase",
+        "--include=ca-certificates,ubuntu-keyring",
+        "--components=main",
+        "--force-check-gpg",
+        "--keyring=/usr/share/keyrings/ubuntu-archive-keyring.gpg",
+        "--cache-dir=/autodl-fs/data/tsp-state-value/final-20261202/toolchain-rootfs-v2/cache",
+        "jammy",
+        "/autodl-fs/data/tsp-state-value/final-20261202/toolchain-rootfs-v2/rootfs",
+        "https://snapshot.ubuntu.com/ubuntu/20231120T000000Z/"
+      ],
+      "started_utc": "2026-12-01T20:06:41.336695+00:00",
+      "pid": 620474,
+      "exit_code": 0,
+      "ended_utc": "2026-12-01T20:14:26.502876+00:00",
+      "wall_seconds": 465.15791986882687,
+      "stop_reason": null,
+      "log_sha256": "3c2102e7b7e6efc789fe560d69d0eeba5bed5b140bd11ca7795b047b726abfb9",
+      "capacity": {
+        "free_inodes": 79177,
+        "free_bytes": 198136328192
+      }
+    },
+    {
+      "name": "01b-base-dpkg-audit",
+      "command": [
+        "/usr/sbin/chroot",
+        "/autodl-fs/data/tsp-state-value/final-20261202/toolchain-rootfs-v2/rootfs",
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/sbin:/usr/bin:/sbin:/bin",
+        "HOME=/root",
+        "TMPDIR=/tmp",
+        "LANG=C",
+        "LC_ALL=C",
+        "DEBIAN_FRONTEND=noninteractive",
+        "/usr/bin/dpkg",
+        "--audit"
+      ],
+      "started_utc": "2026-12-01T20:14:26.515002+00:00",
+      "pid": 628472,
+      "exit_code": 0,
+      "ended_utc": "2026-12-01T20:14:27.557046+00:00",
+      "wall_seconds": 1.03244211897254,
+      "stop_reason": null,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "capacity": {
+        "free_inodes": 79174,
+        "free_bytes": 198136315904
+      }
+    },
+    {
+      "name": "01c-base-essentials",
+      "command": [
+        "/usr/sbin/chroot",
+        "/autodl-fs/data/tsp-state-value/final-20261202/toolchain-rootfs-v2/rootfs",
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/sbin:/usr/bin:/sbin:/bin",
+        "HOME=/root",
+        "TMPDIR=/tmp",
+        "LANG=C",
+        "LC_ALL=C",
+        "DEBIAN_FRONTEND=noninteractive",
+        "/usr/bin/dpkg-query",
+        "-W",
+        "-f=${Package}\t${Status}\n",
+        "apt",
+        "ca-certificates",
+        "ubuntu-keyring"
+      ],
+      "started_utc": "2026-12-01T20:14:27.567861+00:00",
+      "pid": 628473,
+      "exit_code": 0,
+      "ended_utc": "2026-12-01T20:14:28.605347+00:00",
+      "wall_seconds": 1.0292448922991753,
+      "stop_reason": null,
+      "log_sha256": "3e1ee9ffb5a7ee0da7e0affbe5b0266c52d5cf4cc3b3afa0bdf2c1c20d727333",
+      "capacity": {
+        "free_inodes": 79171,
+        "free_bytes": 198136303616
+      }
+    },
+    {
+      "name": "02-apt-update",
+      "command": [
+        "/usr/sbin/chroot",
+        "/autodl-fs/data/tsp-state-value/final-20261202/toolchain-rootfs-v2/rootfs",
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/sbin:/usr/bin:/sbin:/bin",
+        "HOME=/root",
+        "TMPDIR=/tmp",
+        "LANG=C",
+        "LC_ALL=C",
+        "DEBIAN_FRONTEND=noninteractive",
+        "/usr/bin/apt-get",
+        "update"
+      ],
+      "started_utc": "2026-12-01T20:14:28.654798+00:00",
+      "pid": 628474,
+      "exit_code": 0,
+      "ended_utc": "2026-12-01T20:14:36.759358+00:00",
+      "wall_seconds": 8.09556494280696,
+      "stop_reason": null,
+      "log_sha256": "535a844742a1f5cd8703b0c29f505f7cdafd5e072eddae64a8c00b22bcfd68bb",
+      "capacity": {
+        "free_inodes": 79157,
+        "free_bytes": 198050996224
+      }
+    },
+    {
+      "name": "03-exact-toolchain-install",
+      "command": [
+        "/usr/sbin/chroot",
+        "/autodl-fs/data/tsp-state-value/final-20261202/toolchain-rootfs-v2/rootfs",
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/sbin:/usr/bin:/sbin:/bin",
+        "HOME=/root",
+        "TMPDIR=/tmp",
+        "LANG=C",
+        "LC_ALL=C",
+        "DEBIAN_FRONTEND=noninteractive",
+        "/usr/bin/apt-get",
+        "-y",
+        "install",
+        "gcc",
+        "python3",
+        "binutils=2.38-4ubuntu2.3",
+        "binutils-x86-64-linux-gnu=2.38-4ubuntu2.3",
+        "gcc-11=11.4.0-1ubuntu1~22.04",
+        "cpp-11=11.4.0-1ubuntu1~22.04",
+        "gcc-11-base=11.4.0-1ubuntu1~22.04",
+        "libgcc-11-dev=11.4.0-1ubuntu1~22.04",
+        "libc6=2.35-0ubuntu3.4",
+        "libc6-dev=2.35-0ubuntu3.4",
+        "libc-dev-bin=2.35-0ubuntu3.4",
+        "libgcc-s1=12.3.0-1ubuntu1~22.04",
+        "linux-libc-dev=5.15.0-88.98",
+        "make=4.3-4.1build1"
+      ],
+      "started_utc": "2026-12-01T20:14:36.770469+00:00",
+      "pid": 628629,
+      "exit_code": 0,
+      "ended_utc": "2026-12-01T20:16:26.825144+00:00",
+      "wall_seconds": 110.040063213557,
+      "stop_reason": null,
+      "log_sha256": "cd4699ba4073b3d9fc39686fcc462bfa3fc44939971e5d5512dad09872a81777",
+      "capacity": {
+        "free_inodes": 75255,
+        "free_bytes": 197280886784
+      }
+    },
+    {
+      "name": "04-dpkg-audit",
+      "command": [
+        "/usr/sbin/chroot",
+        "/autodl-fs/data/tsp-state-value/final-20261202/toolchain-rootfs-v2/rootfs",
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/sbin:/usr/bin:/sbin:/bin",
+        "HOME=/root",
+        "TMPDIR=/tmp",
+        "LANG=C",
+        "LC_ALL=C",
+        "DEBIAN_FRONTEND=noninteractive",
+        "/usr/bin/dpkg",
+        "--audit"
+      ],
+      "started_utc": "2026-12-01T20:16:26.841814+00:00",
+      "pid": 629349,
+      "exit_code": 0,
+      "ended_utc": "2026-12-01T20:16:27.877973+00:00",
+      "wall_seconds": 1.0265251249074936,
+      "stop_reason": null,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "capacity": {
+        "free_inodes": 75252,
+        "free_bytes": 197280874496
+      }
+    },
+    {
+      "name": "05-package-inventory",
+      "command": [
+        "/usr/sbin/chroot",
+        "/autodl-fs/data/tsp-state-value/final-20261202/toolchain-rootfs-v2/rootfs",
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/sbin:/usr/bin:/sbin:/bin",
+        "HOME=/root",
+        "TMPDIR=/tmp",
+        "LANG=C",
+        "LC_ALL=C",
+        "DEBIAN_FRONTEND=noninteractive",
+        "/usr/bin/dpkg-query",
+        "-W",
+        "-f=${Package}\t${Version}\t${db:Status-Abbrev}\n"
+      ],
+      "started_utc": "2026-12-01T20:16:27.889774+00:00",
+      "pid": 629350,
+      "exit_code": 0,
+      "ended_utc": "2026-12-01T20:16:28.926115+00:00",
+      "wall_seconds": 1.0277735814452171,
+      "stop_reason": null,
+      "log_sha256": "f3d839ea86001cac4a356ed828a5ffae743aa1e7c4693384da073871a375d87f",
+      "capacity": {
+        "free_inodes": 75249,
+        "free_bytes": 197255970816
+      }
+    },
+    {
+      "name": "06-public-bootstrap",
+      "command": [
+        "/usr/sbin/chroot",
+        "/autodl-fs/data/tsp-state-value/final-20261202/toolchain-rootfs-v2/rootfs",
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/sbin:/usr/bin:/sbin:/bin",
+        "HOME=/root",
+        "TMPDIR=/tmp",
+        "LANG=C",
+        "LC_ALL=C",
+        "DEBIAN_FRONTEND=noninteractive",
+        "/usr/bin/python3",
+        "/bootstrap_lkh.py",
+        "--code",
+        "/code",
+        "--root",
+        "/runtime",
+        "--cpu",
+        "111"
+      ],
+      "started_utc": "2026-12-01T20:16:28.977622+00:00",
+      "pid": 629351,
+      "exit_code": 0,
+      "ended_utc": "2026-12-01T20:17:40.920154+00:00",
+      "wall_seconds": 71.93407018110156,
+      "stop_reason": null,
+      "log_sha256": "8f8d97ee174a9640464aa672644a21d00b66c2c8118eca848003e734eb858a5f",
+      "capacity": {
+        "free_inodes": 74724,
+        "free_bytes": 196902191104
+      }
+    }
+  ],
+  "status": "passed_isolated_rootfs_byte_identical",
+  "ended_utc": "2026-12-01T20:17:40.948268+00:00",
+  "wall_seconds": 659.6126548089087,
+  "final_capacity": {
+    "free_inodes": 74723,
+    "free_bytes": 196902187008
+  },
+  "binary_sha256": "230a41fe831568aeafd1d6938435038d0eb19591260a154408fad5eea9ddecef",
+  "expected_binary_sha256": "230a41fe831568aeafd1d6938435038d0eb19591260a154408fad5eea9ddecef",
+  "host_package_state_after": {
+    "/var/lib/dpkg/status": "1f8788fcfb22b2b7dc0e1bb4418781bbc7744921cfdec99abfcdc87192242b0f",
+    "/etc/apt/apt.conf.d/01-vendor-ubuntu": "364d5eeac5475b7dddfd629899ea88b91ed8d8e8e319c29bb9dbd6772e87ed55",
+    "/etc/apt/apt.conf.d/01autoremove": "93e7e6d2fdb36b04cb10127e3b0d1b9d19d822327fd959484639bbbd65cce004",
+    "/etc/apt/apt.conf.d/70debconf": "db749e19baf3b72ca2c157c70c52522cae23d94bc8b2dc5793fd43d427445367",
+    "/etc/apt/apt.conf.d/docker-autoremove-suggests": "4f4226614def131b475bcdaf1e5dda59a1af62fee838cbfc02a01c25e614efc1",
+    "/etc/apt/apt.conf.d/docker-clean": "faf92dc02357fb322b57237da7db957a8ffa2b4f65a5d24d2f9bb2f4e951ae60",
+    "/etc/apt/apt.conf.d/docker-disable-periodic-update": "76438287a35c23e21dcadba0db4d4aff4be121c581e759ad425c16ed4e4f4dbb",
+    "/etc/apt/apt.conf.d/docker-gzip-indexes": "151044925acbe5c83434424d1b628e208790ecb2db0aabbe83dc8622495cf846",
+    "/etc/apt/apt.conf.d/docker-no-languages": "5970f921a86106d617c00deb6b2c7e5a37922fda8f2296bf43eebb83a72a2a4a",
+    "/etc/apt/preferences.d/cuda-repository-pin-600": "dd00df91301f85f920a43641113793b3e8d6006e058e36fc69f44eadaebf648a",
+    "/etc/apt/sources.list": "5ef49e12c440db11a5cecd503ce35beadd7369e2cff4762d901ce56ea8430564",
+    "/etc/apt/sources.list_bk": "86919992d20d85e23033452bb1dc1caa87435a57163cc81c8f04f8b99506dd33",
+    "/etc/apt/trusted.gpg.d/ubuntu-keyring-2012-cdimage.gpg": "12fdd24baab411f529e0f822c331263884684da6d524de2f9371abb1024c5871",
+    "/etc/apt/trusted.gpg.d/ubuntu-keyring-2018-archive.gpg": "bfdb0512804d0740816d836bb05b1ef8b27609771d7b9962c95bcc57bfaac230"
+  },
+  "host_package_metadata_unchanged": true,
+  "isolated_rootfs_installation_executed": true,
+  "debootstrap_second_stage_completed": true,
+  "base_dpkg_audit_clean": true,
+  "base_essential_packages": {
+    "apt": "install ok installed",
+    "ca-certificates": "install ok installed",
+    "ubuntu-keyring": "install ok installed"
+  },
+  "dpkg_audit_clean": true,
+  "independent_userspace": true,
+  "shared_host_kernel": true,
+  "original_binary_required": false
+}

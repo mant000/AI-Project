@@ -15,6 +15,8 @@ all 612 tensors and 15 raw checkpoint files exactly matched their originals.
 This replay used cached non-final labels on the same host and GPU. The [reproduction guide](docs/final_reproduction.md)
 gives exact acquisition, restoration, training, analysis and plotting commands,
 expected outputs, recorded runtimes and the remaining final-release gaps.
+Complete official data acquisition and an independent userspace toolchain build
+also passed their original frozen hashes, with [receipts](results/source-toolchain-reproduction-v1).
 The [screening archives](results/common-pool-screening-v1) and
 [original final freeze](results/final-method-freeze-v1) are retained for audit.
 This is not a final acceptance or a new graded release tag.

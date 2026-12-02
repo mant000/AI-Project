@@ -392,7 +392,7 @@ scientific summaries and per-instance bytes: analysis 63.09 seconds, plotting
 6.11 seconds, excluding extraction. It does not regenerate the Qwen pool or
 rerun training. Historical `run.lock` files are archived evidence.
 
-## 6. Independent final pipeline: published inputs still pending
+## 6. Independent final pipeline
 
 The production run uses the frozen evaluator commit above. Its 1,194 originals
 comprise 768 Joshi, 384 INViT and 42 TSPLIB instances, with five solver seeds.
@@ -401,11 +401,14 @@ selections remain logical aliases; duplicated programs share physical solves.
 The primary final interval conditions on the four frozen selections; the
 crossed interval is separately reported. Solver seeds average within originals.
 
-**The block below records the exact invocation order, not a currently complete
-public reproduction command.** The original primary/timing freeze and screening
-summary are included in the delivery paths above. Complete final input-download/
-placement instructions are still pending. There is no public final result bundle or final runtime
-estimate. Do not create replacement freezes or substitute partial results.
+The [source acquisition commands](final_source_acquisition.md) now provide all
+six original complete files. Fresh official retrieval and reconstruction of the
+identical 1,194-instance prepared panel passed. The original primary/timing
+freeze and screening summary are included in the delivery paths above.
+The primary evaluation/audit and all 17,910 external-reference records are
+complete; neural and deadline supplements remain in progress. There is no
+completed public final result bundle yet. Do not create replacement freezes
+or substitute partial results.
 The original primary protocol SHA256 is
 `f8632ebd68ce0d2c0196cf8fead17fdc16af224276486a318827d3982665f6ad`.
 
@@ -413,8 +416,7 @@ After the original freeze passes the checks above, `RUNTIME_ROOT/data/` must con
 source files required by [final_source_files.json](../configs/final_source_files.json)
 and [final_reserved_manifest.csv](../configs/final_reserved_manifest.csv).
 `GPU_PY` must be the checked CUDA environment from Section 4. Do not execute this
-block until the source-retrieval instructions are complete and all required
-source files have been obtained. The prepare command verifies original bytes
+block until all six source files have passed the acquisition checks. The prepare command verifies original bytes
 and refuses incomplete inputs; the shell stops on its first failure.
 
 ```bash
@@ -476,14 +478,19 @@ worker service, loading, coordination and unknown interrupted costs separate.
 - Delivery commit `22e3780748ede151554b89dd37007b8ea484e165` was anonymously
   downloaded and all 4,569 files matched the committed raw Git blobs, including
   the original freeze and screening records. Retain this proof and publish
-  exact final source retrieval/placement instructions and
-  complete audited final outputs.
+  retain the completed exact final source acquisition/placement evidence and
+  publish complete audited final outputs.
 - Finish all final routes and both analyses, with complete five-seed denominators,
   explicit failures, unavailable timing rows and nonoverlapping cost scopes.
 - Retain the completed independent GPU environment and 15-model replay receipts.
-  The remaining 13 models, canonical regenerated-label comparison, fresh full author-file
-  retrieval are not established by restoring weights or by staging cached inputs.
-- Provide reproducible exact-toolchain provisioning if broader byte-identical
-  LKH rebuilding is claimed; the current helper supports the recorded packages.
+  The remaining 13 models and canonical regenerated-label comparison are still
+  pending. Fresh full official author-file retrieval, both complete training
+  member hashes and identical non-final normalized-input reconstruction passed
+  separately; they do not replace the missing label/training replays.
+- The [isolated exact-toolchain recipe](isolated_lkh_toolchain.md) completed
+  single-suite base installation, normal apt package installation, both dpkg
+  audits, all fixed toolchain hashes and a byte-identical public-source build.
+  Its [retained evidence](../results/source-toolchain-reproduction-v1/README.md)
+  distinguishes the failed first attempt and shared host kernel.
 - Complete the four-page English report, result-to-figure checks, final README
   expected results/runtime, immutable final commit/tag and final acceptance.
