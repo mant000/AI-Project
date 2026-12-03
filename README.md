@@ -1,3 +1,5 @@
+Final delivery accepted: [immutable A/C/D identities, full checks and report hashes](results/final-delivery-acceptance-v1/FINAL_DELIVERY_MANIFEST.json). Historical negatives, all frozen methods/seeds and explicit cost scope limits are retained.
+
 Final English report: [PDF](https://github.com/mant000/AI-Project/blob/cs5491-final-report-v1/delivery/final-report-v1/GroupG042_Final.pdf) · [editable DOCX](https://github.com/mant000/AI-Project/blob/cs5491-final-report-v1/delivery/final-report-v1/final_report.docx). Four body pages plus references; full frozen scientific audits, Word layout, visual review and deterministic source/report reproductions passed. Report binaries are tagged separately from code.
 
 Final scientific evaluation: both frozen full audits passed. Fixed code/data reproduction and honest cost/scope records are in [docs/final_delivery.md](docs/final_delivery.md). Final report binary acceptance is published separately.
