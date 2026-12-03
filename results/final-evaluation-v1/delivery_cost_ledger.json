@@ -1,0 +1,810 @@
+{
+  "status": "completed_delivery_scopes_only_final_still_pending",
+  "historical_ledger_sha256": "c0a6c0a3b365703253a6336524921631a2c24c64ba4e4575a2f9f5a1308de726",
+  "historical_scopes": 30,
+  "stages": [
+    {
+      "id": "exact",
+      "status": "completed",
+      "metrics": {
+        "current_attempt_wall_seconds": {
+          "value": 4246.31223019585,
+          "unit": "seconds",
+          "source": "report_authoring/final/inputs/final-costs-v1/exact-completed.json",
+          "pointer": "/current_attempt_wall_seconds"
+        },
+        "records": {
+          "value": 137310,
+          "unit": "routes",
+          "source": "report_authoring/final/inputs/final-costs-v1/exact-completed.json",
+          "pointer": "/records"
+        },
+        "failures": {
+          "value": 5,
+          "unit": "failed routes",
+          "source": "report_authoring/final/inputs/final-costs-v1/exact-completed.json",
+          "pointer": "/failures"
+        }
+      },
+      "accounting_notes": [
+        "Coordinator elapsed with four workers; do not add worker service wall as additional elapsed time.",
+        "Five predeclared NN fallback rows retained; no scientific retries."
+      ],
+      "worker_aggregate": {
+        "chunks": 6877,
+        "metrics": {
+          "wall_seconds": 15245.441810216755,
+          "cpu_seconds": 15229.235349069979,
+          "subprocess_wall_seconds": 16368.814280379564
+        },
+        "units": "seconds",
+        "source_archive": "artifacts/final-20261202/final-exact-backup-v1.tar.gz",
+        "derivation": "sum each completed chunk result once; individual file hashes checked against completed receipt",
+        "scope": "worker CPU; worker service wall; enclosing subprocess wall (includes startup/IPC); overlapping scopes"
+      }
+    },
+    {
+      "id": "references",
+      "status": "completed",
+      "metrics": {
+        "current_attempt_wall_seconds": {
+          "value": 16457.338165037334,
+          "unit": "seconds",
+          "source": "report_authoring/final/inputs/final-costs-v1/references-completed.json",
+          "pointer": "/current_attempt_wall_seconds"
+        },
+        "known_service_wall_seconds": {
+          "value": 16401.49542670697,
+          "unit": "seconds",
+          "source": "report_authoring/final/inputs/final-costs-v1/references-completed.json",
+          "pointer": "/known_service_wall_seconds"
+        },
+        "known_service_parent_cpu_seconds": {
+          "value": 13516.824868154123,
+          "unit": "seconds",
+          "source": "report_authoring/final/inputs/final-costs-v1/references-completed.json",
+          "pointer": "/known_service_parent_cpu_seconds"
+        },
+        "known_waited_child_cpu_seconds": {
+          "value": 2891.5361470000003,
+          "unit": "seconds",
+          "source": "report_authoring/final/inputs/final-costs-v1/references-completed.json",
+          "pointer": "/known_waited_child_cpu_seconds"
+        },
+        "records": {
+          "value": 17910,
+          "unit": "routes",
+          "source": "report_authoring/final/inputs/final-costs-v1/references-completed.json",
+          "pointer": "/records"
+        },
+        "failures": {
+          "value": 0,
+          "unit": "failed routes",
+          "source": "report_authoring/final/inputs/final-costs-v1/references-completed.json",
+          "pointer": "/failures"
+        }
+      },
+      "accounting_notes": [
+        "Service wall/CPU exclude model loading, coordination and I/O; parent and waited-child CPU are distinct.",
+        "Service is nested within coordinator wall. LKH/LEHD run on their own declared budgets, not matched work.",
+        "Model-load details remain in the separately verified reference archive."
+      ],
+      "separate_model_loading": [
+        {
+          "artifact": "model_loads/382b4b98330f4197bc1a4f55ca4081ee.json",
+          "status": "completed",
+          "wall_seconds": 0.9335468783974648,
+          "parent_cpu_seconds": 1.000390464
+        }
+      ],
+      "model_load_cost_source": "artifacts/final-20261202/neural-timing-completed-v1/completed-supplements-partial-v1/cost_evidence.json"
+    },
+    {
+      "id": "neural_fixed_work",
+      "status": "completed",
+      "metrics": {
+        "current_attempt_wall_seconds": {
+          "value": 13961.448388814926,
+          "unit": "seconds",
+          "source": "report_authoring/final/inputs/final-costs-v1/neural-completed.json",
+          "pointer": "/current_attempt_wall_seconds"
+        },
+        "known_service_wall_seconds": {
+          "value": 13933.85636742413,
+          "unit": "seconds",
+          "source": "report_authoring/final/inputs/final-costs-v1/neural-completed.json",
+          "pointer": "/known_service_wall_seconds"
+        },
+        "known_service_host_cpu_seconds": {
+          "value": 13941.11378742601,
+          "unit": "seconds",
+          "source": "report_authoring/final/inputs/final-costs-v1/neural-completed.json",
+          "pointer": "/known_service_host_cpu_seconds"
+        },
+        "records": {
+          "value": 5970,
+          "unit": "routes",
+          "source": "report_authoring/final/inputs/final-costs-v1/neural-completed.json",
+          "pointer": "/records"
+        },
+        "failures": {
+          "value": 0,
+          "unit": "failed routes",
+          "source": "report_authoring/final/inputs/final-costs-v1/neural-completed.json",
+          "pointer": "/failures"
+        }
+      },
+      "accounting_notes": [
+        "All 5,970 fixed-work routes retained; service wall is nested within coordinator wall.",
+        "Host service CPU is measured; it is not GPU-active time. Model loading is separate.",
+        "Neural timing pre-task idle pause and reloaded service costs remain separate; no failed task was retried."
+      ],
+      "separate_model_loading": [
+        {
+          "artifact": "model_loads/0a4875932f0d48bc9e3a78b8e35bca69.json",
+          "status": "completed",
+          "wall_seconds": 2.132089603692293,
+          "host_cpu_seconds": 2.1743728570000003
+        }
+      ],
+      "model_load_cost_source": "artifacts/final-20261202/neural-timing-completed-v1/completed-supplements-partial-v1/cost_evidence.json"
+    },
+    {
+      "id": "isolated_toolchain_failed_v1",
+      "status": "completed",
+      "metrics": {
+        "wall_seconds": {
+          "value": 475.3211437985301,
+          "unit": "seconds",
+          "source": "artifacts/final-20261202/toolchain-rootfs-failure-v1-proof/evidence/rootfs-failed.json",
+          "pointer": "/wall_seconds"
+        }
+      },
+      "accounting_notes": [
+        "Actual failed attempt retained separately; not counted as successful installation."
+      ]
+    },
+    {
+      "id": "isolated_toolchain_v2",
+      "status": "completed",
+      "metrics": {
+        "wall_seconds": {
+          "value": 659.6126548089087,
+          "unit": "seconds",
+          "source": "implementation/results/source-toolchain-reproduction-v1/rootfs-acceptance.json",
+          "pointer": "/wall_seconds"
+        }
+      },
+      "accounting_notes": [
+        "Includes all installation and public-build steps; do not add steps to enclosing total.",
+        "Independent userspace on shared kernel, CPU111; host package metadata unchanged."
+      ],
+      "steps": [
+        {
+          "name": "01-debootstrap",
+          "wall_seconds": 465.15791986882687,
+          "exit_code": 0
+        },
+        {
+          "name": "01b-base-dpkg-audit",
+          "wall_seconds": 1.03244211897254,
+          "exit_code": 0
+        },
+        {
+          "name": "01c-base-essentials",
+          "wall_seconds": 1.0292448922991753,
+          "exit_code": 0
+        },
+        {
+          "name": "02-apt-update",
+          "wall_seconds": 8.09556494280696,
+          "exit_code": 0
+        },
+        {
+          "name": "03-exact-toolchain-install",
+          "wall_seconds": 110.040063213557,
+          "exit_code": 0
+        },
+        {
+          "name": "04-dpkg-audit",
+          "wall_seconds": 1.0265251249074936,
+          "exit_code": 0
+        },
+        {
+          "name": "05-package-inventory",
+          "wall_seconds": 1.0277735814452171,
+          "exit_code": 0
+        },
+        {
+          "name": "06-public-bootstrap",
+          "wall_seconds": 71.93407018110156,
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "id": "official_local_download",
+      "status": "completed",
+      "metrics": {
+        "host_wall_seconds": {
+          "value": 1370.4562186999974,
+          "unit": "seconds",
+          "source": "artifacts/final-20261202/reproduction/local-official-final-inputs-v1/evidence/20261201T194134Z-local-driver.json",
+          "pointer": "/host_wall_seconds"
+        }
+      },
+      "accounting_notes": [
+        "Includes both sequential official Google downloads plus hash/gzip checks; no GPU work.",
+        "Server zero-byte failure and upload-v1 failure are separately retained with unmeasured elapsed time."
+      ],
+      "steps": [
+        {
+          "group": "invit",
+          "exit_code": 0,
+          "host_wall_seconds": 36.688667700000224
+        },
+        {
+          "group": "joshi",
+          "exit_code": 0,
+          "host_wall_seconds": 1333.7664304999926
+        }
+      ]
+    },
+    {
+      "id": "author_training_full_member_extraction",
+      "status": "completed",
+      "metrics": {
+        "host_wall_seconds": {
+          "value": 303.48238886520267,
+          "unit": "seconds",
+          "source": "artifacts/final-20261202/author-training-source-proof-v1/result.json",
+          "pointer": "/host_wall_seconds"
+        },
+        "host_process_cpu_seconds": {
+          "value": 113.20764750800001,
+          "unit": "seconds",
+          "source": "artifacts/final-20261202/author-training-source-proof-v1/result.json",
+          "pointer": "/host_process_cpu_seconds"
+        },
+        "additional_extracted_bytes": {
+          "value": 8940674847,
+          "unit": "bytes",
+          "source": "artifacts/final-20261202/author-training-source-proof-v1/result.json",
+          "pointer": "/additional_extracted_bytes"
+        }
+      },
+      "accounting_notes": [
+        "Reads retained 5.84GB carrier; no new network download. Two full member SHA and gzip CRC checks.",
+        "8.94GB is extracted storage, not downloaded bytes; no training or final quality read."
+      ]
+    },
+    {
+      "id": "fresh_nonfinal_input_reconstruction",
+      "status": "completed",
+      "metrics": {
+        "wall_seconds": {
+          "value": 34.99560568481684,
+          "unit": "seconds",
+          "source": "artifacts/final-20261202/author-training-source-proof-v1/fresh-training-normalization-v1.json",
+          "pointer": "/wall_seconds"
+        }
+      },
+      "accounting_notes": [
+        "Includes rehashing two complete fresh author files and rebuilding 4,992 original non-final inputs.",
+        "Not label regeneration or model training."
+      ]
+    },
+    {
+      "id": "backup_references",
+      "status": "completed",
+      "metrics": {
+        "elapsed_wall_seconds": {
+          "value": 14.761069420725107,
+          "unit": "seconds",
+          "source": "artifacts/final-20261202/completed-round-0855-v1/references-receipt.json",
+          "pointer": "/elapsed_wall_seconds"
+        },
+        "archive_bytes": {
+          "value": 11229705,
+          "unit": "bytes",
+          "source": "artifacts/final-20261202/completed-round-0855-v1/references-receipt.json",
+          "pointer": "/archive_bytes"
+        }
+      },
+      "accounting_notes": [
+        "Remote read-only archive/hash verification. Transfer and local validation time not measured."
+      ]
+    },
+    {
+      "id": "backup_isolated-toolchain",
+      "status": "completed",
+      "metrics": {
+        "elapsed_wall_seconds": {
+          "value": 8.85347630083561,
+          "unit": "seconds",
+          "source": "artifacts/final-20261202/completed-round-0855-v1/isolated-toolchain-receipt.json",
+          "pointer": "/elapsed_wall_seconds"
+        },
+        "archive_bytes": {
+          "value": 3416367,
+          "unit": "bytes",
+          "source": "artifacts/final-20261202/completed-round-0855-v1/isolated-toolchain-receipt.json",
+          "pointer": "/archive_bytes"
+        }
+      },
+      "accounting_notes": [
+        "Remote read-only archive/hash verification. Transfer and local validation time not measured."
+      ]
+    },
+    {
+      "id": "backup_official-source-acquisition",
+      "status": "completed",
+      "metrics": {
+        "elapsed_wall_seconds": {
+          "value": 2.0640924610197544,
+          "unit": "seconds",
+          "source": "artifacts/final-20261202/completed-round-0855-v1/official-source-acquisition-receipt.json",
+          "pointer": "/elapsed_wall_seconds"
+        },
+        "archive_bytes": {
+          "value": 16012,
+          "unit": "bytes",
+          "source": "artifacts/final-20261202/completed-round-0855-v1/official-source-acquisition-receipt.json",
+          "pointer": "/archive_bytes"
+        }
+      },
+      "accounting_notes": [
+        "Remote read-only archive/hash verification. Transfer and local validation time not measured."
+      ]
+    },
+    {
+      "id": "neural_timing",
+      "status": "completed",
+      "metrics": {
+        "records": {
+          "value": 1380,
+          "unit": "deadline records",
+          "source": "report_authoring/final/inputs/final-costs-v1/neural-timing-completed.json",
+          "pointer": "/records"
+        },
+        "failed_records": {
+          "value": 0,
+          "unit": "failed deadline records",
+          "source": "report_authoring/final/inputs/final-costs-v1/neural-timing-completed.json",
+          "pointer": "/failed_records"
+        },
+        "unavailable_deadline_records": {
+          "value": 0,
+          "unit": "unavailable deadline records",
+          "source": "report_authoring/final/inputs/final-costs-v1/neural-timing-completed.json",
+          "pointer": "/unavailable_deadline_records"
+        }
+      },
+      "accounting_notes": [
+        "All 690 trajectories counted once, not once per deadline. Host wall/CPU are overlapping measurements.",
+        "Final driver current_attempt_wall_seconds covers only its last resumed invocation, not all 138 tasks; omitted from total.",
+        "Subprocess/worker clocks were not recorded for resident neural services; missing observations remain unknown.",
+        "Loading/warm-up is separate; CUDA resources are additional. No GPU-active-hours claim."
+      ],
+      "trajectory_cost_totals": {
+        "search_wall_seconds": {
+          "known_sum": 3456.9727432876825,
+          "observed_count": 690,
+          "missing_count": 0
+        },
+        "search_cpu_seconds": {
+          "known_sum": 3452.977775531998,
+          "observed_count": 690,
+          "missing_count": 0
+        },
+        "audit_wall_seconds": {
+          "known_sum": 0.17358939722180367,
+          "observed_count": 690,
+          "missing_count": 0
+        }
+      },
+      "task_cost_totals": {
+        "subprocess_wall_seconds": {
+          "known_sum": null,
+          "observed_count": 0,
+          "missing_count": 138
+        },
+        "worker_wall_seconds": {
+          "known_sum": null,
+          "observed_count": 0,
+          "missing_count": 138
+        }
+      },
+      "separate_load_and_warmup": {
+        "services": 9,
+        "constructor_including_load_wall_seconds": 3.1431089490652084,
+        "load_only_host_cpu_seconds": 2.943491692,
+        "synthetic_warmup_wall_seconds": 3.705833625048399,
+        "scope_note": "Constructor wall includes loading; do not add nested load-profile wall. CPU omits unrecorded constructor/warmup CPU.",
+        "source": "artifacts/final-20261202/neural-timing-completed-v1/completed-supplements-partial-v1/cost_evidence.json"
+      },
+      "incomplete_coordinator_receipts_retained": [
+        "attempts/09a04cf7-eb27-4887-a2b2-f0f3b78ad46d.json",
+        "attempts/175f00f9-b3af-4cae-b680-3f0606697325.json",
+        "attempts/4cf322d4-f85e-4e20-ba67-156ee452b274.json",
+        "attempts/4da0afda-d8bc-4841-8541-4093c7745fac.json",
+        "attempts/73872136-1368-4c28-ab89-8fcfdd671015.json",
+        "attempts/7dd58963-8a6d-4fec-a87d-dc6e93f60197.json",
+        "attempts/f0bd7e06-ac67-49b4-b13e-012a4f7b353c.json",
+        "attempts/fbb23b25-ea5a-47cf-8a8d-ba3f5c26ce23.json"
+      ]
+    },
+    {
+      "id": "three_completed_supplement_component_audits",
+      "status": "completed",
+      "metrics": {
+        "wall_seconds": {
+          "value": 50.11031726375222,
+          "unit": "seconds",
+          "source": "artifacts/final-20261202/neural-timing-completed-v1/completed-supplements-partial-v1/verification.json",
+          "pointer": "/wall_seconds"
+        },
+        "cpu_seconds": {
+          "value": 10.245835641,
+          "unit": "seconds",
+          "source": "artifacts/final-20261202/neural-timing-completed-v1/completed-supplements-partial-v1/verification.json",
+          "pointer": "/cpu_seconds"
+        },
+        "routes_repriced": {
+          "value": 25260,
+          "unit": "routes",
+          "source": "artifacts/final-20261202/neural-timing-completed-v1/completed-supplements-partial-v1/verification.json",
+          "pointer": "/routes_repriced"
+        }
+      },
+      "accounting_notes": [
+        "Frozen audit functions, no solver launched. Three components only; full four-component acceptance pending."
+      ]
+    },
+    {
+      "id": "backup_neural_fixed_work",
+      "status": "completed",
+      "metrics": {
+        "elapsed_wall_seconds": {
+          "value": 1.4772546589374542,
+          "unit": "seconds",
+          "source": "artifacts/final-20261202/neural-pause-1340-v1/neural-fixed-work-receipt.json",
+          "pointer": "/elapsed_wall_seconds"
+        },
+        "archive_bytes": {
+          "value": 2762220,
+          "unit": "bytes",
+          "source": "artifacts/final-20261202/neural-pause-1340-v1/neural-fixed-work-receipt.json",
+          "pointer": "/archive_bytes"
+        }
+      },
+      "accounting_notes": [
+        "Read-only remote backup/hash verification. Download/local verification time not separately measured.",
+        "Guardian-v1 outage/unknown invocation cost is not measured GPU compute time. Original failures retained."
+      ]
+    },
+    {
+      "id": "backup_initial_idle_pause",
+      "status": "completed",
+      "metrics": {
+        "elapsed_wall_seconds": {
+          "value": 0.23974236845970154,
+          "unit": "seconds",
+          "source": "artifacts/final-20261202/neural-pause-1340-v1/initial-idle-pause-receipt.json",
+          "pointer": "/elapsed_wall_seconds"
+        },
+        "archive_bytes": {
+          "value": 346593,
+          "unit": "bytes",
+          "source": "artifacts/final-20261202/neural-pause-1340-v1/initial-idle-pause-receipt.json",
+          "pointer": "/archive_bytes"
+        }
+      },
+      "accounting_notes": [
+        "Read-only remote backup/hash verification. Download/local verification time not separately measured.",
+        "Guardian-v1 outage/unknown invocation cost is not measured GPU compute time. Original failures retained."
+      ]
+    },
+    {
+      "id": "backup_guardian_v1_failure_and_idle_pause",
+      "status": "completed",
+      "metrics": {
+        "elapsed_wall_seconds": {
+          "value": 0.3699152171611786,
+          "unit": "seconds",
+          "source": "artifacts/final-20261202/guardian-incident-1825-v1/guardian-failure-and-idle-pause-receipt.json",
+          "pointer": "/elapsed_wall_seconds"
+        },
+        "archive_bytes": {
+          "value": 566595,
+          "unit": "bytes",
+          "source": "artifacts/final-20261202/guardian-incident-1825-v1/guardian-failure-and-idle-pause-receipt.json",
+          "pointer": "/archive_bytes"
+        }
+      },
+      "accounting_notes": [
+        "Read-only remote backup/hash verification. Download/local verification time not separately measured.",
+        "Guardian-v1 outage/unknown invocation cost is not measured GPU compute time. Original failures retained."
+      ]
+    },
+    {
+      "id": "backup_neural_timing_and_partial_audits",
+      "status": "completed",
+      "metrics": {
+        "elapsed_wall_seconds": {
+          "value": 0.7681989446282387,
+          "unit": "seconds",
+          "source": "artifacts/final-20261202/neural-timing-completed-v1/neural-timing-and-partial-audits-receipt.json",
+          "pointer": "/elapsed_wall_seconds"
+        },
+        "archive_bytes": {
+          "value": 1431477,
+          "unit": "bytes",
+          "source": "artifacts/final-20261202/neural-timing-completed-v1/neural-timing-and-partial-audits-receipt.json",
+          "pointer": "/archive_bytes"
+        }
+      },
+      "accounting_notes": [
+        "Read-only remote backup/hash verification. Download/local verification time not separately measured.",
+        "Guardian-v1 outage/unknown invocation cost is not measured GPU compute time. Original failures retained."
+      ]
+    },
+    {
+      "id": "backup_CPU_completed_prefix_740_tasks",
+      "status": "completed",
+      "metrics": {
+        "elapsed_wall_seconds": {
+          "value": 11.956811338663101,
+          "unit": "seconds",
+          "source": "artifacts/final-20261202/cpu-timing-partial-0400-v1/cpu-completed-prefix-receipt.json",
+          "pointer": "/elapsed_wall_seconds"
+        },
+        "archive_bytes": {
+          "value": 4174310,
+          "unit": "bytes",
+          "source": "artifacts/final-20261202/cpu-timing-partial-0400-v1/cpu-completed-prefix-receipt.json",
+          "pointer": "/archive_bytes"
+        }
+      },
+      "accounting_notes": [
+        "Immutable partial prefix only, not CPU completion or final acceptance. No active task retried.",
+        "Remote archive/hash verification clock only; download/local validation clock unmeasured."
+      ]
+    },
+    {
+      "id": "fresh_directory_partial_report_render",
+      "status": "completed",
+      "metrics": {
+        "fresh_render_wall_seconds": {
+          "value": 3.021717900002841,
+          "unit": "seconds",
+          "source": "artifacts/final-20261202/report-reproduction-pending-v1/verification.json",
+          "pointer": "/fresh_render_wall_seconds"
+        },
+        "archive_bytes": {
+          "value": 4167378,
+          "unit": "bytes",
+          "source": "artifacts/final-20261202/report-reproduction-pending-v1/verification.json",
+          "pointer": "/archive_bytes"
+        }
+      },
+      "accounting_notes": [
+        "Actual new-directory source/input reconstruction and report render, no solver or training.",
+        "Shared Python/runtime and licensed OS fonts; not a fresh machine or environment.",
+        "Measured render subset only; interactive authoring, packaging, Word QA and transfer elapsed/CPU remain unmeasured."
+      ]
+    },
+    {
+      "id": "persisted_CPU_rule_failure_diagnosis",
+      "status": "completed",
+      "metrics": {
+        "wall_seconds": {
+          "value": 1.758247185498476,
+          "unit": "seconds",
+          "source": "artifacts/final-20261202/cpu-timing-failure-audit-0840-v1/diagnosis.json",
+          "pointer": "/wall_seconds"
+        },
+        "cpu_seconds": {
+          "value": 0.9789488849999999,
+          "unit": "seconds",
+          "source": "artifacts/final-20261202/cpu-timing-failure-audit-0840-v1/diagnosis.json",
+          "pointer": "/cpu_seconds"
+        }
+      },
+      "accounting_notes": [
+        "Frozen trajectory audit on the saved pr76/random3104 rule-underflow case; no solver or retry.",
+        "Ten failed deadline records retain available snapshots; this is not a worker failure or final CPU acceptance."
+      ]
+    },
+    {
+      "id": "completed_archive_publication_preparation",
+      "status": "completed",
+      "metrics": {
+        "wall_seconds": {
+          "value": 8.841250900004525,
+          "unit": "seconds",
+          "source": "artifacts/final-20261202/final-output-assets-staging-review-v1.json",
+          "pointer": "/wall_seconds"
+        },
+        "cpu_seconds": {
+          "value": 8.609375,
+          "unit": "seconds",
+          "source": "artifacts/final-20261202/final-output-assets-staging-review-v1.json",
+          "pointer": "/cpu_seconds"
+        }
+      },
+      "accounting_notes": [
+        "Read/hash/credential-pattern review of completed archives and48MB splitting; locally staged, not published.",
+        "No final-release claim or GPU work. Full CPU and both-audit release gate remain required."
+      ]
+    },
+    {
+      "id": "persisted_CPU_rule_failure_diagnosis_v2",
+      "status": "completed",
+      "metrics": {
+        "wall_seconds": {
+          "value": 2.640810165554285,
+          "unit": "seconds",
+          "source": "artifacts/final-20261202/cpu-timing-failure-audit-1330-v2/diagnosis.json",
+          "pointer": "/wall_seconds"
+        },
+        "cpu_seconds": {
+          "value": 1.311416006,
+          "unit": "seconds",
+          "source": "artifacts/final-20261202/cpu-timing-failure-audit-1330-v2/diagnosis.json",
+          "pointer": "/cpu_seconds"
+        }
+      },
+      "accounting_notes": [
+        "Read-only repeat diagnosis of both saved pr76/random3104 underflow and a280/random3101 divide-zero tasks.",
+        "Twenty failed-but-available deadline rows audited; no solver/retry. Distinct from primary five NN fallbacks.",
+        "This repeated infrastructure audit is a separate actual cost, not extra solver computation."
+      ]
+    },
+    {
+      "id": "final_CPU_table_layout_preview",
+      "status": "completed",
+      "metrics": {
+        "wall_seconds": {
+          "value": 2.4282868999871425,
+          "unit": "seconds",
+          "source": "final/full-layout-preview-v4/render_cost.json",
+          "pointer": "/wall_seconds"
+        },
+        "process_cpu_seconds": {
+          "value": 0.9375,
+          "unit": "seconds",
+          "source": "final/full-layout-preview-v4/render_cost.json",
+          "pointer": "/process_cpu_seconds"
+        }
+      },
+      "accounting_notes": [
+        "Successful local PENDING layout render, four body pages plus references; no CPU quality outcomes loaded.",
+        "Word/visual checks, earlier successful preview and retained failed layout iterations have unmeasured elapsed/CPU, not zero.",
+        "Not the accepted partial draft, final report or delivery."
+      ]
+    }
+  ],
+  "sources": {
+    "report_authoring/final/inputs/final-costs-v1/exact-completed.json": {
+      "sha256": "7b6efe26f01ffc35c38e1265b0737a4470674063793c03c1d597f69fcefd0396",
+      "bytes": 1104045
+    },
+    "artifacts/final-20261202/final-exact-backup-v1-proof/local-verification.json": {
+      "sha256": "8b020e52a5b849986a041373fc93df0042ec48c00eeeb0b45968737b15df4292",
+      "bytes": 1821
+    },
+    "artifacts/final-20261202/final-exact-backup-v1.tar.gz": {
+      "sha256": "10c229078254dbbe5dd3f71cbba662879121ba9a90e395d605a44dcfda256c60",
+      "bytes": 63029837
+    },
+    "report_authoring/final/inputs/final-costs-v1/references-completed.json": {
+      "sha256": "df3abb76d31577ad48a36e28e08e860a9f7d18f104adc7c4389adebea89ee6a6",
+      "bytes": 94620
+    },
+    "report_authoring/final/inputs/final-costs-v1/neural-completed.json": {
+      "sha256": "03401cb438dae99d745465eaa72114977ca6564551318c3f52af0ebd9c610ac2",
+      "bytes": 33829
+    },
+    "artifacts/final-20261202/toolchain-rootfs-failure-v1-proof/evidence/rootfs-failed.json": {
+      "sha256": "784a45c08926307d6c4cb3ca0b518afc728d40a8b8248a19a538f956a63c19df",
+      "bytes": 6144
+    },
+    "implementation/results/source-toolchain-reproduction-v1/rootfs-acceptance.json": {
+      "sha256": "51bdd3cfb31809899794f1a881e2d4428f6fe9937046f95074a6d5d169c5e964",
+      "bytes": 13777
+    },
+    "artifacts/final-20261202/reproduction/local-official-final-inputs-v1/evidence/20261201T194134Z-local-driver.json": {
+      "sha256": "c7b88e63b9b8ae115384047bb0ab10032ae6a4324ec086a17fc194221e62b410",
+      "bytes": 1026
+    },
+    "artifacts/final-20261202/author-training-source-proof-v1/result.json": {
+      "sha256": "ee3370ff14cdc68cfd7e5950e9e0cad521d6e17f2c1b7773842fc9ab89393dc2",
+      "bytes": 2084
+    },
+    "artifacts/final-20261202/author-training-source-proof-v1/fresh-training-normalization-v1.json": {
+      "sha256": "70cad424715a4ce7c2aa1482175b4121080ba22b50d1df891120af85b33de226",
+      "bytes": 1022
+    },
+    "artifacts/final-20261202/completed-round-0855-v1/references-receipt.json": {
+      "sha256": "842b212f9f2e91e984d28da29c7f59f3efc3fb92288c5f72ff3178782c8c3234",
+      "bytes": 505
+    },
+    "artifacts/final-20261202/completed-round-0855-v1/isolated-toolchain-receipt.json": {
+      "sha256": "7701ddad77654bb5a5375f58bd8b01226dffa5e3c00fbd8d24810a4f40f9433d",
+      "bytes": 508
+    },
+    "artifacts/final-20261202/completed-round-0855-v1/official-source-acquisition-receipt.json": {
+      "sha256": "4a17d3ec97a9d9767eb6f81ffe8621f432f744a8bc2796b1c9fb1a0f9090739a",
+      "bytes": 515
+    },
+    "artifacts/final-20261202/neural-timing-completed-v1/completed-supplements-partial-v1/verification.json": {
+      "sha256": "4ebb1c758d53900193145b53d533ea06a2330fd06b0cd7ea49d218f41b43c166",
+      "bytes": 875
+    },
+    "artifacts/final-20261202/neural-timing-completed-v1/completed-supplements-partial-v1/cost_evidence.json": {
+      "sha256": "41adbc2d4efbebbfca257035dd018989871f8e9d3dfbdd3682eb8464fcdb06f9",
+      "bytes": 1292774
+    },
+    "report_authoring/final/inputs/final-costs-v1/neural-timing-completed.json": {
+      "sha256": "58de120ebaa81d2747b04019dedca050f2f971a3915e9ad9ac2999bdbeeb5daa",
+      "bytes": 17188
+    },
+    "artifacts/final-20261202/neural-pause-1340-v1/neural-fixed-work-receipt.json": {
+      "sha256": "94c2090806ba400320ea4e1505c3af2123965773b36ff3ed39bb06735fd52c5e",
+      "bytes": 516
+    },
+    "artifacts/final-20261202/neural-pause-1340-v1/initial-idle-pause-receipt.json": {
+      "sha256": "33cbc3490a9a4706ec56f44f27b1f8c64fe9c210337b014241ec0d3d574a39de",
+      "bytes": 517
+    },
+    "artifacts/final-20261202/guardian-incident-1825-v1/guardian-failure-and-idle-pause-receipt.json": {
+      "sha256": "da5c31e9163d15c9f09d6b94beae1ea1eb36c560640536465578e502bf0aa393",
+      "bytes": 534
+    },
+    "artifacts/final-20261202/neural-timing-completed-v1/neural-timing-and-partial-audits-receipt.json": {
+      "sha256": "260d1de21c26a63f8d7cb6ed504b9808be81fed715052c4259bdd297997a31d1",
+      "bytes": 537
+    },
+    "artifacts/final-20261202/cpu-timing-partial-0400-v1/cpu-completed-prefix-receipt.json": {
+      "sha256": "3da67f3d95ac58fe2bd95acbc425b655750429084214d2a1ded98985938c240a",
+      "bytes": 527
+    },
+    "artifacts/final-20261202/report-reproduction-pending-v1/verification.json": {
+      "sha256": "df9f917c12e3accc4a1d7607eedf70f760f273726eb94cc3dc4493d3b0759ac5",
+      "bytes": 803
+    },
+    "artifacts/final-20261202/cpu-timing-failure-audit-0840-v1/diagnosis.json": {
+      "sha256": "709d69c4611e20b1123724ab8e8a7cd1932a278fef9e38c289fc49d1c31207d0",
+      "bytes": 1971
+    },
+    "artifacts/final-20261202/final-output-assets-staging-review-v1.json": {
+      "sha256": "4f460351bc3fbaf84ceed4db752d227c528b39706d02307dda5064d206608c56",
+      "bytes": 582
+    },
+    "artifacts/final-20261202/cpu-timing-failure-audit-1330-v2/diagnosis.json": {
+      "sha256": "9ed518ce953327065959d68aa5ab73044c9ec1ecf739c457c36296ab323791e1",
+      "bytes": 3371
+    },
+    "final/full-layout-preview-v4/render_cost.json": {
+      "sha256": "0e379d1f5ba185e30acf7225e2103a63588f7b5076b692403de277cdf075621b",
+      "bytes": 177
+    },
+    "report_authoring/final/cost_ledger.json": {
+      "sha256": "c0a6c0a3b365703253a6336524921631a2c24c64ba4e4575a2f9f5a1308de726",
+      "bytes": 1381976
+    }
+  },
+  "project_total_claimed": false,
+  "gpu_active_hours_measured": false,
+  "remaining": [
+    "CPU timing still running; neural timing complete when its hash-bound partial audit is included",
+    "Supplement analysis, final report and final release work not complete",
+    "Some failed-download, upload, reference model-load coordination, audit and backup-transfer costs lack measured elapsed totals"
+  ],
+  "rules": [
+    "Do not sum overlapping wall/CPU scopes or assume wall time is GPU-active time.",
+    "Unavailable costs are unknown, never zero. Retain failed attempts.",
+    "Main historical ledger preserves earlier training/discovery/screening/environment replay costs unchanged."
+  ]
+}

@@ -1,0 +1,11 @@
+Dec3 08:40 BJT persisted CPU timing failure; do not confuse with the primary a280 case.
+
+Task0047, original tsplib:pr76.tsp.gz:1, program bca6563f614362f6cc99110bc7644aed80a9600b558c09831d55cb430ac55bab, alias common_pool/random/3104/budget4.
+Five solver trajectories flagged FloatingPointError: underflow encountered in divide. Each retains available last-completed snapshots at1s and5s: ten failed deadline records, one original, one program, five solver trajectories. There is no NN substitution in timing (fallback=null), no unavailable record and no hard-worker failure for this task.
+Original frozen audit_trajectory independently verified every retained snapshot and request/result signatures. Task SHA a13fa20a2c02f550280ed1bc10b5be022c186f23f90a339de541deca829bd4ac. No retry, method change, numeric patch or seed choice. Specific denominator/state is not inferred from the exception.
+
+The primary 200-sweep case is separate: a280, random/3101, divide-by-zero, five marked NN fallback runs. Its primary inference is unchanged.
+
+This is a diagnosis of the currently persisted task, not all final CPU failures or full supplemental acceptance. The original frozen full four-component analysis must provide final counts and denominators after all3174 tasks finish. Keep marked available snapshots in timing summaries as predeclared; never censor failures to improve gaps. Full source/size/method/five-seed tables and original error receipts remain required.
+
+Dec3 13:30 BJT additional saved timing case: task0076, a280, random/3101/budget4, divide by zero. Five solver trajectories yield ten failed-but-available last snapshots at1/5s, no NN substitution or hard-worker failure. TaskSHA e757c56b73f908e00bb3e0075af8af2bd509ae81946ddc044a9a6e74942643bc. Both saved cases independently audited in cpu-timing-failure-audit-1330-v2, twenty failed deadline rows/two originals. These remain partial failure counts, not full acceptance; primary a280200-sweep five NN fallback runs are a separate workload.

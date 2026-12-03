@@ -1,3 +1,5 @@
+Final scientific evaluation: both frozen full audits passed. Fixed code/data reproduction and honest cost/scope records are in [docs/final_delivery.md](docs/final_delivery.md). Final report binary acceptance is published separately.
+
 # Feedback for Discovering TSP Heuristics
 
 Hongye XU (72655146) · CS5491 Artificial Intelligence · Individual project
