@@ -40,9 +40,9 @@ verified official files in `runtime`. This is required for deterministic route
 repricing; the public output archives do not replace source acquisition.
 
 ```bash
-python code/scripts/prepare_final_inputs.py --root runtime --manifest code/configs/final_reserved_manifest.csv --freeze expanded/exact_and_primary/final-freeze-v1/protocol_frozen.json --output prepared
-python code/scripts/analyze_final.py --prepared prepared --study expanded/exact_and_primary/final-exact --freeze expanded/exact_and_primary/final-freeze-v1/protocol_frozen.json --output rebuilt-primary
-python code/scripts/analyze_final_supplements.py --prepared prepared --freeze expanded/exact_and_primary/final-freeze-v1/protocol_frozen.json --timing-freeze expanded/exact_and_primary/final-freeze-v1/timing_frozen.json --references expanded/references/final-references --neural-fixed-work expanded/neural_fixed/final-neural --cpu-timing expanded/cpu_timing_full_audits_figures/final-timing --neural-timing expanded/neural_timing/final-neural-timing --output rebuilt-supplements
+python code/scripts/prepare_final_inputs.py --root runtime --manifest code/configs/final_reserved_manifest.csv --freeze "$(realpath expanded/exact_and_primary/final-freeze-v1/protocol_frozen.json)" --output prepared
+python code/scripts/analyze_final.py --prepared "$(realpath prepared)" --study "$(realpath expanded/exact_and_primary/final-exact)" --freeze "$(realpath expanded/exact_and_primary/final-freeze-v1/protocol_frozen.json)" --output rebuilt-primary
+python code/scripts/analyze_final_supplements.py --prepared "$(realpath prepared)" --freeze "$(realpath expanded/exact_and_primary/final-freeze-v1/protocol_frozen.json)" --timing-freeze "$(realpath expanded/exact_and_primary/final-freeze-v1/timing_frozen.json)" --references "$(realpath expanded/references/final-references)" --neural-fixed-work "$(realpath expanded/neural_fixed/final-neural)" --cpu-timing "$(realpath expanded/cpu_timing_full_audits_figures/final-timing)" --neural-timing "$(realpath expanded/neural_timing/final-neural-timing)" --output rebuilt-supplements
 python code/scripts/plot_final_results.py --screening code/results/common-pool-screening-v1/summary.json --final-analysis rebuilt-primary --output figures
 ```
 
@@ -73,3 +73,5 @@ logical aliases as extra solves, or infer GPU-active hours from wall time.
 Report/release work after code freeze is recorded in a separate activity addendum.
 The15-model exact retraining proof uses the same host/GPU and cached non-final
 labels; remaining13 models and raw label regeneration were not rerun.
+
+Path note: pass absolute resolved study directories to the frozen audit CLIs, especially when cached inputs use symlink aliases. The initial same-host alias attempt failed before analysis output; its failure is retained in the report reproduction evidence. The continuation changed only input path spelling, reused the newly prepared panel and anonymous C source, and compared both complete scientific outputs byte-for-byte. No solver trajectory or frozen analysis code was changed.

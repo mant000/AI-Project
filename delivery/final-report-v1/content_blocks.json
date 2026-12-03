@@ -1,0 +1,430 @@
+[
+  [
+    {
+      "kind": "title",
+      "text": "State Feedback for Discovering TSP Heuristics"
+    },
+    {
+      "kind": "subtitle",
+      "text": "CS5491 Final Report"
+    },
+    {
+      "kind": "author",
+      "text": "Group G042: Hongye XU (72655146)"
+    },
+    {
+      "kind": "code",
+      "text": "https://github.com/mant000/AI-Project"
+    },
+    {
+      "kind": "p",
+      "text": "Release: cs5491-final-v1; code commit: 28651bffaf687067b30a70a7620f0958f4883351."
+    },
+    {
+      "kind": "h",
+      "text": "1. Question and research progression"
+    },
+    {
+      "kind": "p",
+      "text": "Can search-state feedback improve an LLM-generated heuristic beyond feedback from complete tours? Following executable heuristic discovery [2], I generate edge-priority rules for guided local search (GLS) [1]. The study progresses from action values and generator adaptation to rule fragments, then isolates screening utility using one common candidate pool. Each stage has its own disjoint data and protocol; gaps from different stages are not directly ranked."
+    },
+    {
+      "kind": "p",
+      "text": "Action labels from 1,024 saved states on 256 training instances were about 97% zero. A three-seed graph Transformer achieved only 0.003910 percentage points (pp) of validation action benefit. In four-seed A/B/C discovery, endpoint-only/predicted-action/measured-action feedback yielded gaps of 2.655/2.688/2.688%. All 96 measured-action prompts reported tied parent/child values."
+    },
+    {
+      "kind": "p",
+      "text": "Execution-checked improvements supported two-epoch QLoRA supervised fine-tuning (SFT), followed by terminal- or state-reward GRPO. SFT reduced its development gap from 2.334% to 2.202%. Additional state guidance and GRPO did not establish further benefit."
+    },
+    {
+      "kind": "table",
+      "rows": [
+        [
+          "Adaptation contrast",
+          "Difference (pp)",
+          "95% interval"
+        ],
+        [
+          "SFT − original",
+          "-0.1316",
+          "[-0.2107, -0.0557]"
+        ],
+        [
+          "State/B − terminal/A GRPO",
+          "-0.00016",
+          "[-0.0089, +0.0087]"
+        ]
+      ],
+      "widths": [
+        0.48,
+        0.21,
+        0.31
+      ]
+    },
+    {
+      "kind": "p",
+      "text": "Table 1. Original-instance intervals conditional on the frozen programs: one shared SFT initialization and three GRPO optimization seeds. These are not uncertainty estimates across independently repeated SFT training runs."
+    },
+    {
+      "kind": "h",
+      "text": "2. Shared solver and objective"
+    },
+    {
+      "kind": "p",
+      "text": "Rules replace only the edge-penalty priority in best-improvement 2-opt GLS; the native rule is d/(1+p). A run receives 200 sweep equivalents, or 200n(n−3)/2 delta evaluations. A bounded arithmetic AST uses current-state features. Selected arithmetic rules need no neural inference. Gap is 100(L/Lref−1), independently repriced on original distances. Continuous reference tours need not be continuous optima; negative gaps are retained."
+    },
+    {
+      "kind": "table",
+      "rows": [
+        [
+          "Reference",
+          "LKH1000",
+          "LEHD greedy",
+          "LEHD RRC10",
+          "NeuralDirect"
+        ],
+        [
+          "Gap (%)",
+          "-0.0314",
+          "0.8626",
+          "0.2263",
+          "3.0003"
+        ]
+      ],
+      "widths": [
+        0.2,
+        0.17,
+        0.21,
+        0.21,
+        0.21
+      ]
+    },
+    {
+      "kind": "p",
+      "text": "Table 2. All 1,194 originals × five seeds; zero failures. Budgets differ: LKH 1,000 trials [6], LEHD greedy/RRC10 [5], NeuralDirect 200 sweeps plus GPU."
+    },
+    {
+      "kind": "p",
+      "text": "CPU timing search wall/CPU: 72415.9/72356.8 s, counted once per trajectory. Loading, warm-up and coordinator clocks stay separate. Public ledgers retain historical costs, failed attempts and unmeasured interruptions."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "3. Rule fragments increase information density"
+    },
+    {
+      "kind": "p",
+      "text": "A single penalty action may poorly represent a repeatedly applied rule. From identical saved states and RNG, Single applies the candidate once; Fragment applies it for 25% of remaining delta work, then standard GLS; Persistent applies it throughout. All branches finish at the same work cap. Persistent outcomes are a conditional diagnostic target, never discovery feedback or a claim about full-run generalization."
+    },
+    {
+      "kind": "figure",
+      "name": "mechanism",
+      "caption": "Figure 1. Ten noncontrol rules on 1,536 saved states. Pooled correlations describe agreement with the persistent conditional target."
+    },
+    {
+      "kind": "p",
+      "text": "Nonzero outcomes rose from 0.53% to 10.01%: a paired-original increase of 9.48 pp [7.79, 11.26]. Tie-aware agreement rose from 0.504 to 0.573. All 56,832 branch tours independently repriced exactly. This supports a more informative intervention, not improved program discovery."
+    },
+    {
+      "kind": "p",
+      "text": "In the subsequent 384-output study, endpoints (A), one-penalty feedback (P) and fragments (F) used four matched discovery seeds. F−A was -0.0697 pp [-0.1739, +0.0000] on 64 independent development originals. The crossed interval touched zero and missed the predeclared success gate. More informative feedback had not produced a stable discovery advantage."
+    },
+    {
+      "kind": "h",
+      "text": "4. Common-pool screening isolates utility"
+    },
+    {
+      "kind": "p",
+      "text": "The new study separates generation from screening. Frozen Qwen2.5-Coder-7B-Instruct [4] produced all 256 proposals (four seeds × 64), with 124 valid expressions. Twelve manual rules precede proposals in fixed order. Source and complete route-vector deduplication on 16 probe originals retained the first 37 distinct behaviors, below the cap of 64; no quality ranking determined pool membership."
+    },
+    {
+      "kind": "p",
+      "text": "Probe, screening and evaluation sets contain 16, 64 and 64 fresh originals, equally divided between TSP50/100. Identity and exact/float32 coordinate checks exclude earlier studies. All invalid proposals and duplicates consume the declared generation budget. The pool freezes before screening, and selections before held-out evaluation."
+    },
+    {
+      "kind": "h",
+      "text": "Reproduction scope"
+    },
+    {
+      "kind": "p",
+      "text": "Public fixed source and owned-model retrieval, 15-model exact retraining, six official source-file hashes and new-userspace LKH rebuilding passed. The retraining used cached non-final labels on the same host/GPU; 13 models and raw label regeneration remain unrerun. Complete records and commands retain these scope limits."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "5. Equal solver-CPU caps do not show a stable gain"
+    },
+    {
+      "kind": "p",
+      "text": "Endpoint screening (E) evaluates all pool rules. Fragment assistance (F) spends at most half its cap on fragment ranking, retains four rules, then uses endpoint screening. Random selection is a zero-screening reference. Four order seeds and four predeclared caps replay measured solver-service CPU; the primary cap is 174.847 s. Bank construction is charged to F even when physical computation is cached. Equal caps do not imply equal expenditure."
+    },
+    {
+      "kind": "table",
+      "rows": [
+        [
+          "Primary arm",
+          "Gap (%)",
+          "Charged CPU s",
+          "Regret (pp)"
+        ],
+        [
+          "Endpoints",
+          "2.233",
+          "165.00",
+          "0.040"
+        ],
+        [
+          "Fragment",
+          "2.282",
+          "102.58",
+          "0.088"
+        ],
+        [
+          "Random",
+          "2.977",
+          "0.00",
+          "0.783"
+        ]
+      ],
+      "widths": [
+        0.31,
+        0.2,
+        0.25,
+        0.24
+      ]
+    },
+    {
+      "kind": "p",
+      "text": "Table 3. Five solver seeds average within each of 64 held-out originals; all four screening repetitions are retained. Regret uses the held-out pool-best rule, a nondeployable diagnostic oracle."
+    },
+    {
+      "kind": "figure",
+      "name": "screening_effects",
+      "caption": "Figure 2. F−E at every frozen budget; intervals jointly resample four screening seeds and size-stratified originals. Lower is better."
+    },
+    {
+      "kind": "p",
+      "text": "At the primary cap, F−E=+0.0484 pp [-0.0265, +0.1224]. Size effects disagree: TSP50 -0.0286, TSP100 +0.1254 pp. The gate required an upper 95% limit below zero and benefit on both sizes; it failed. No new critic was trained. This decision follows the scientific gate, not the former GPU-hour allowance."
+    },
+    {
+      "kind": "p",
+      "text": "All 16,576 audited routes repriced exactly; no measurement tasks failed. Total measurement-worker CPU was 1050.70 s; sorting/selection CPU was 0.0376 s. These are separate physical scopes, not per-arm budget totals. Common orchestration/I/O and generation are outside the screening cap. Replay is not a hard-real-time stopping guarantee."
+    },
+    {
+      "kind": "table",
+      "rows": [
+        [
+          "Time",
+          "E",
+          "F",
+          "Random",
+          "Native GLS",
+          "Neural"
+        ],
+        [
+          "1 s",
+          "1.1830 [138]",
+          "1.3789 [138]",
+          "2.9992 [138]",
+          "1.2305 [138]",
+          "3.8150 [138]"
+        ],
+        [
+          "5 s",
+          "0.4758 [138]",
+          "0.5999 [138]",
+          "2.5612 [138]",
+          "0.4574 [138]",
+          "2.5925 [138]"
+        ]
+      ],
+      "widths": [
+        0.12,
+        0.176,
+        0.176,
+        0.176,
+        0.176,
+        0.176
+      ]
+    },
+    {
+      "kind": "p",
+      "text": "Table 4. Gap (%) [complete originals/138]. E/F/random retain all four frozen selections × five seeds. Missing seeds make an original incomplete; no imputation. All 23 CPU methods remain public. Neural uses an additional GPU."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "6. Independent final evaluation — primary audit passed"
+    },
+    {
+      "kind": "p",
+      "text": "Code, assets and analysis froze before all 1,194 originals: Joshi TSP50/100/200 [3], INViT TSP100 [7], EUC_2D TSPLIB [8]. Table 5 averages five solver seeds and four frozen selections at 200 sweeps. Full records retain historical/manual aliases; duplicate programs share solves."
+    },
+    {
+      "kind": "table",
+      "rows": [
+        [
+          "Source / size (n)",
+          "E gap %",
+          "F gap %",
+          "Random %",
+          "F-E pp"
+        ],
+        [
+          "Joshi 50 (256)",
+          "1.736",
+          "1.825",
+          "2.598",
+          "+0.0893"
+        ],
+        [
+          "Joshi 100 (256)",
+          "2.971",
+          "2.998",
+          "3.641",
+          "+0.0276"
+        ],
+        [
+          "Joshi 200 (256)",
+          "3.994",
+          "4.049",
+          "4.459",
+          "+0.0556"
+        ],
+        [
+          "INViT clustered (128)",
+          "3.185",
+          "3.264",
+          "3.908",
+          "+0.0793"
+        ],
+        [
+          "INViT explosion (128)",
+          "3.295",
+          "3.352",
+          "4.045",
+          "+0.0567"
+        ],
+        [
+          "INViT implosion (128)",
+          "3.152",
+          "3.170",
+          "3.684",
+          "+0.0185"
+        ],
+        [
+          "TSPLIB 50-100 (12)",
+          "2.259",
+          "2.369",
+          "3.234",
+          "+0.1095"
+        ],
+        [
+          "TSPLIB 101-200 (17)",
+          "3.147",
+          "3.199",
+          "3.500",
+          "+0.0514"
+        ],
+        [
+          "TSPLIB 201-500 (13)",
+          "4.460",
+          "4.453",
+          "5.013",
+          "-0.0071"
+        ],
+        [
+          "All (1194)",
+          "3.014",
+          "3.069",
+          "3.678",
+          "+0.0553"
+        ]
+      ],
+      "widths": [
+        0.4,
+        0.15,
+        0.15,
+        0.15,
+        0.15
+      ]
+    },
+    {
+      "kind": "p",
+      "text": "Table 5. Original counts in parentheses; subgroup contrasts are descriptive. Random retains its five marked NN fallbacks."
+    },
+    {
+      "kind": "p",
+      "text": "The predeclared F-E contrast is +0.0553 pp (95% conditional original-instance interval [+0.0402, +0.0704]); the crossed sensitivity interval is [+0.0253, +0.0886]. The primary bootstrap resamples originals within source groups after averaging five solver seeds, conditional on all four frozen selections."
+    },
+    {
+      "kind": "p",
+      "text": "All 137,310 physical runs were independently audited. Five random-selection-3101 runs failed by division by zero on the single a280 original; all five NN fallbacks remain. E and F had no failures. Five failed seed runs are not five instances; fallback counters do not measure failed-search cost."
+    },
+    {
+      "kind": "p",
+      "text": "Conditional on this frozen pool and its selections, fragment assistance yielded a slightly higher mean final gap than endpoint screening. Earlier fragments provided denser conditional information without a stable discovery or screening advantage. This result does not establish a general disadvantage of state feedback. Development and final gaps use different instances and protocols and cannot be directly ranked."
+    },
+    {
+      "kind": "h",
+      "text": "7. Supplementary results, costs and limits"
+    },
+    {
+      "kind": "p",
+      "text": "Both full audits passed: 137,310 primary and 57,000 supplement records. CPU timing retains 30 failed rows (a280, bier127, pr76) and 0 unavailable rows; available last snapshots are kept, without NN replacement or retries. Neural has no failed/missing rows; maximum 1/5-s atomic overruns are 0.0454/0.0339 s. Late updates are excluded."
+    },
+    {
+      "kind": "p",
+      "text": "Timing is descriptive. Reference budgets differ; LEHD continuous search is repriced on TSPLIB integers. The frozen-pool primary contrast supports no F-over-E benefit."
+    }
+  ],
+  [
+    {
+      "kind": "h",
+      "text": "References"
+    },
+    {
+      "kind": "p",
+      "text": "[1] C. Voudouris and E. Tsang. Guided local search and its application to the traveling salesman problem. European Journal of Operational Research, 113(2):469–499, 1999. https://doi.org/10.1016/S0377-2217(98)00099-X"
+    },
+    {
+      "kind": "p",
+      "text": "[2] F. Liu, X. Tong, M. Yuan, X. Lin, F. Luo, Z. Wang, Z. Lu and Q. Zhang. Evolution of Heuristics: Towards Efficient Automatic Algorithm Design Using Large Language Model. ICML, 2024. https://arxiv.org/abs/2401.02051"
+    },
+    {
+      "kind": "p",
+      "text": "[3] C. K. Joshi, Q. Cappart, L.-M. Rousseau and T. Laurent. Learning TSP Requires Rethinking Generalization. CP, 2021. Data/code: https://github.com/chaitjo/learning-tsp (pinned in the project source manifests)."
+    },
+    {
+      "kind": "p",
+      "text": "[4] B. Hui et al. Qwen2.5-Coder Technical Report. 2024. https://arxiv.org/abs/2409.12186"
+    },
+    {
+      "kind": "p",
+      "text": "[5] F. Luo, X. Lin, F. Liu, Q. Zhang and Z. Wang. Neural Combinatorial Optimization with Heavy Decoder: Toward Large Scale Generalization. NeurIPS, 2023. https://arxiv.org/abs/2310.07985"
+    },
+    {
+      "kind": "p",
+      "text": "[6] K. Helsgaun. An Extension of the Lin-Kernighan-Helsgaun TSP Solver for Constrained Traveling Salesman and Vehicle Routing Problems. Technical report, Roskilde University, 2017. http://www.akira.ruc.dk/~keld/research/LKH-3/LKH-3_REPORT.pdf"
+    },
+    {
+      "kind": "p",
+      "text": "[7] H. Fang, Z. Song, P. Weng and Y. Ban. INViT: A Generalizable Routing Problem Solver with Invariant Nested View Transformer. ICML, PMLR 235:12973–12992, 2024. https://proceedings.mlr.press/v235/fang24c.html"
+    },
+    {
+      "kind": "p",
+      "text": "[8] G. Reinelt. TSPLIB—A Traveling Salesman Problem Library. ORSA Journal on Computing, 3(4):376–384, 1991. https://doi.org/10.1287/ijoc.3.4.376. Data: https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/"
+    },
+    {
+      "kind": "p",
+      "text": "Software/data identities are frozen separately from publication dates: LKH 3.0.6 mirror revision 9a51de3, INViT release revision f11a602, and TSPLIB95. Bibliographic metadata was verified against the author institution, proceedings and publisher."
+    },
+    {
+      "kind": "p",
+      "text": "Code/reproduction release: cs5491-final-v1 (28651bffaf687067b30a70a7620f0958f4883351). Public data retain all methods, aliases, seeds, failures, missing observations and measured/unknown cost scopes. Report binary hashes and publication acceptance are recorded separately from this code revision."
+    }
+  ]
+]

@@ -1,0 +1,66 @@
+{
+  "status": "fresh_analysis_verification_failed_no_solver_retry",
+  "traceback": "Traceback (most recent call last):\n  File \"/autodl-fs/data/tsp-state-value/final-20261202/final-closeout-public-v1/run_fresh_final_analysis_v1.py\", line 100, in run\n    step('primary',[py,'-B','scripts/analyze_final.py','--prepared',a.work/'prepared','--study',primary/'final-exact',\n  File \"/autodl-fs/data/tsp-state-value/final-20261202/final-closeout-public-v1/run_fresh_final_analysis_v1.py\", line 93, in step\n    need(result.returncode==0,'Reproduction step failed: '+name)\n  File \"/autodl-fs/data/tsp-state-value/final-20261202/final-closeout-public-v1/run_fresh_final_analysis_v1.py\", line 29, in need\n    if not c:raise ValueError(m)\nValueError: Reproduction step failed: primary\n",
+  "wall_seconds": 84.13233409821987,
+  "process_CPU_seconds": 4.775966512,
+  "steps": [
+    {
+      "stage": "tests77",
+      "argv": [
+        "/autodl-fs/data/tsp-state-value/final-20261202/clean-cpu-reproduction-v1/venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "at_utc": "2026-12-03T15:20:02.646601+00:00",
+      "exit_code": 0,
+      "wall_seconds": 13.45139791443944,
+      "log_sha256": "022d8d94bbe47ea078505292bdcfbf77dc219ac0237c04bb7d6c9fd19839fbeb"
+    },
+    {
+      "stage": "prepare",
+      "argv": [
+        "/autodl-fs/data/tsp-state-value/final-20261202/clean-cpu-reproduction-v1/venv/bin/python",
+        "-B",
+        "scripts/prepare_final_inputs.py",
+        "--root",
+        "/autodl-fs/data/tsp-state-value/final-20261202/official-final-inputs-v1/runtime",
+        "--manifest",
+        "/autodl-fs/data/tsp-state-value/final-20261202/fresh-final-code-analysis-v1/code/configs/final_reserved_manifest.csv",
+        "--freeze",
+        "/autodl-fs/data/tsp-state-value/final-20261202/final-closeout-public-v1/expanded-aliases/exact_and_primary/final-freeze-v1/protocol_frozen.json",
+        "--output",
+        "/autodl-fs/data/tsp-state-value/final-20261202/fresh-final-code-analysis-v1/prepared"
+      ],
+      "at_utc": "2026-12-03T15:20:16.108324+00:00",
+      "exit_code": 0,
+      "wall_seconds": 6.537841331213713,
+      "log_sha256": "5386c30466c32c84b8784fabe4e1130b11de5ed8647a6049cc7b90910d276c16"
+    },
+    {
+      "stage": "primary",
+      "argv": [
+        "/autodl-fs/data/tsp-state-value/final-20261202/clean-cpu-reproduction-v1/venv/bin/python",
+        "-B",
+        "scripts/analyze_final.py",
+        "--prepared",
+        "/autodl-fs/data/tsp-state-value/final-20261202/fresh-final-code-analysis-v1/prepared",
+        "--study",
+        "/autodl-fs/data/tsp-state-value/final-20261202/final-closeout-public-v1/expanded-aliases/exact_and_primary/final-exact",
+        "--freeze",
+        "/autodl-fs/data/tsp-state-value/final-20261202/final-closeout-public-v1/expanded-aliases/exact_and_primary/final-freeze-v1/protocol_frozen.json",
+        "--output",
+        "/autodl-fs/data/tsp-state-value/final-20261202/fresh-final-code-analysis-v1/primary"
+      ],
+      "at_utc": "2026-12-03T15:20:22.661255+00:00",
+      "exit_code": 1,
+      "wall_seconds": 1.3407274186611176,
+      "log_sha256": "02e8c183235d6efab89b66c80f2dc2ed40a5aa336168e3dcd49ae7174d5b891e"
+    }
+  ],
+  "final_delivery_complete": false
+}

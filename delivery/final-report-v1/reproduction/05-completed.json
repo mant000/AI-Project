@@ -1,0 +1,133 @@
+{
+  "status": "passed_fresh_anonymous_code_prepare_both_analyses_and_plots",
+  "source_commit": "28651bffaf687067b30a70a7620f0958f4883351",
+  "result_asset_commit": "6e924592286f97a0f2705f1e85bde60d335b8f8c",
+  "source_archive_sha256": "eb337a3d58455c071cc9ea2407f152892a3602a5a71b8fbd41f5472799d51fa0",
+  "prepared_data_sha256": "7fd3712e365c03d504e342d4139bf94780d97d20aa55652dbe54ec9eb66b6e32",
+  "source_proof_sha256": "0aa8d59ff28fdf748b7b725e6a110cb1305e0ec7169046a3d3a6f9b7fac5526e",
+  "result_asset_public_proof_sha256": "72f0efd6d103049b9a2303e821c71f93ef70f40484a8f8e7cf6d9acab0d74392",
+  "primary_routes": 137310,
+  "supplement_routes": 57000,
+  "scientific_and_cost_fields_equal_except_declared_run_metadata": true,
+  "all_instance_means_and_route_metric_bytes_equal": true,
+  "new_solver_trajectory_or_training_executed": false,
+  "infrastructure_recovery": "Resolved input paths passed to unchanged frozen CLI; retained v1 alias relative_to failure; no algorithm/arithmetic/seed changes.",
+  "prior_failure_sha256": "5145eefc5e9b5ffdc08d99272edd30191926ff4074494c1ea5d8d9419b8e8105",
+  "prior_primary_log_sha256": "02e8c183235d6efab89b66c80f2dc2ed40a5aa336168e3dcd49ae7174d5b891e",
+  "prior_fresh_tests_receipt": {
+    "stage": "tests77",
+    "argv": [
+      "/autodl-fs/data/tsp-state-value/final-20261202/clean-cpu-reproduction-v1/venv/bin/python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "at_utc": "2026-12-03T15:20:02.646601+00:00",
+    "exit_code": 0,
+    "wall_seconds": 13.45139791443944,
+    "log_sha256": "022d8d94bbe47ea078505292bdcfbf77dc219ac0237c04bb7d6c9fd19839fbeb"
+  },
+  "prior_fresh_prepare_receipt": {
+    "stage": "prepare",
+    "argv": [
+      "/autodl-fs/data/tsp-state-value/final-20261202/clean-cpu-reproduction-v1/venv/bin/python",
+      "-B",
+      "scripts/prepare_final_inputs.py",
+      "--root",
+      "/autodl-fs/data/tsp-state-value/final-20261202/official-final-inputs-v1/runtime",
+      "--manifest",
+      "/autodl-fs/data/tsp-state-value/final-20261202/fresh-final-code-analysis-v1/code/configs/final_reserved_manifest.csv",
+      "--freeze",
+      "/autodl-fs/data/tsp-state-value/final-20261202/final-closeout-public-v1/expanded-aliases/exact_and_primary/final-freeze-v1/protocol_frozen.json",
+      "--output",
+      "/autodl-fs/data/tsp-state-value/final-20261202/fresh-final-code-analysis-v1/prepared"
+    ],
+    "at_utc": "2026-12-03T15:20:16.108324+00:00",
+    "exit_code": 0,
+    "wall_seconds": 6.537841331213713,
+    "log_sha256": "5386c30466c32c84b8784fabe4e1130b11de5ed8647a6049cc7b90910d276c16"
+  },
+  "source_directory": "/autodl-fs/data/tsp-state-value/final-20261202/fresh-final-code-analysis-v1/code",
+  "output_directory": "/autodl-fs/data/tsp-state-value/final-20261202/fresh-final-code-analysis-resolved-v2",
+  "environment": "Same host, existing isolated CPU venv, anonymously acquired new C source and new outputs. Cached hash-bound official/result input bytes; no new source acquisition claimed.",
+  "CPU_affinity": [
+    111
+  ],
+  "wall_seconds": 455.0598825626075,
+  "process_CPU_seconds": 2.55139951,
+  "child_CPU_not_measured_by_process_CPU": true,
+  "steps": [
+    {
+      "stage": "primary",
+      "argv": [
+        "/autodl-fs/data/tsp-state-value/final-20261202/clean-cpu-reproduction-v1/venv/bin/python",
+        "-B",
+        "/autodl-fs/data/tsp-state-value/final-20261202/fresh-final-code-analysis-v1/code/scripts/analyze_final.py",
+        "--prepared",
+        "/autodl-fs/data/tsp-state-value/final-20261202/fresh-final-code-analysis-v1/prepared",
+        "--study",
+        "/autodl-fs/data/tsp-state-value/final-20261202/final-exact",
+        "--freeze",
+        "/autodl-fs/data/tsp-state-value/final-20261202/final-freeze-v1/protocol_frozen.json",
+        "--output",
+        "/autodl-fs/data/tsp-state-value/final-20261202/fresh-final-code-analysis-resolved-v2/primary"
+      ],
+      "at_utc": "2026-12-03T15:23:00.590435+00:00",
+      "exit_code": 0,
+      "wall_seconds": 277.53962448611856,
+      "log_sha256": "d3e3fdde0a39dfefa6c1e2bb708d7aea52f68ea7bbd763dcf6ab76ff520ece44"
+    },
+    {
+      "stage": "supplements",
+      "argv": [
+        "/autodl-fs/data/tsp-state-value/final-20261202/clean-cpu-reproduction-v1/venv/bin/python",
+        "-B",
+        "/autodl-fs/data/tsp-state-value/final-20261202/fresh-final-code-analysis-v1/code/scripts/analyze_final_supplements.py",
+        "--prepared",
+        "/autodl-fs/data/tsp-state-value/final-20261202/fresh-final-code-analysis-v1/prepared",
+        "--freeze",
+        "/autodl-fs/data/tsp-state-value/final-20261202/final-freeze-v1/protocol_frozen.json",
+        "--timing-freeze",
+        "/autodl-fs/data/tsp-state-value/final-20261202/final-freeze-v1/timing_frozen.json",
+        "--references",
+        "/autodl-fs/data/tsp-state-value/final-20261202/final-references",
+        "--neural-fixed-work",
+        "/autodl-fs/data/tsp-state-value/final-20261202/final-neural",
+        "--cpu-timing",
+        "/autodl-fs/data/tsp-state-value/final-20261202/final-timing",
+        "--neural-timing",
+        "/autodl-fs/data/tsp-state-value/final-20261202/final-neural-timing",
+        "--output",
+        "/autodl-fs/data/tsp-state-value/final-20261202/fresh-final-code-analysis-resolved-v2/supplements"
+      ],
+      "at_utc": "2026-12-03T15:27:38.145949+00:00",
+      "exit_code": 0,
+      "wall_seconds": 165.85611748322845,
+      "log_sha256": "bd647886c1ca4ee042091848e9e6602ec793821532ad29d881b5799fd739a868"
+    },
+    {
+      "stage": "plots",
+      "argv": [
+        "/autodl-fs/data/tsp-state-value/final-20261202/clean-cpu-reproduction-v1/venv/bin/python",
+        "-B",
+        "/autodl-fs/data/tsp-state-value/final-20261202/fresh-final-code-analysis-v1/code/scripts/plot_final_results.py",
+        "--screening",
+        "/autodl-fs/data/tsp-state-value/final-20261202/fresh-final-code-analysis-v1/code/results/common-pool-screening-v1/summary.json",
+        "--final-analysis",
+        "/autodl-fs/data/tsp-state-value/final-20261202/fresh-final-code-analysis-resolved-v2/primary",
+        "--output",
+        "/autodl-fs/data/tsp-state-value/final-20261202/fresh-final-code-analysis-resolved-v2/figures"
+      ],
+      "at_utc": "2026-12-03T15:30:26.997884+00:00",
+      "exit_code": 0,
+      "wall_seconds": 8.636227454990149,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "helper_sha256": "7fd2bc82001a5c4500757bbd6a5f7ca987411b4093462ce3df68b577c313d180",
+  "final_delivery_complete": false
+}
