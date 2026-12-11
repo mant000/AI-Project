@@ -1,14 +1,27 @@
-# Fixed assets, training and evaluation reproduction
+# Optional historical training and solver reproduction
 
-Status: **2 December 2026; independent final evaluation running**. Common-pool
-screening is complete and did not pass the critic-training gate. Final quality,
-complete costs/coverage, the final report and graded release tag remain pending.
-Anonymous retrieval, 77 tests, historical analysis, frozen asset verification
-and synthetic LKH solving passed in new directories on the same host. The
+**Status: 11 December 2026.** The original final release is complete: both frozen
+analyses passed for 137,310 primary and 57,000 supplementary records, and the
+report, fixed code/report tags and anonymous reconstruction evidence are public.
+Start with [the final delivery guide](final_delivery.md) to obtain the report,
+inspect published tables or run the minimum CPU verification of saved results.
+That route does not require model training, GPU inference or an LKH build.
+
+This optional guide provides the longer procedures for obtaining historical
+models, repeating historical training and executing new solver runs. These
+commands have different resource requirements from saved-result verification.
+Common-pool screening did not pass the predeclared utility gate, so additional
+critic training was not triggered; this was not a GPU-hour restriction.
+
+The earlier anonymous retrieval, 77 tests, historical analysis, frozen asset
+verification and synthetic LKH solving passed in new directories on the same host. The
 [retained receipts](../results/public-reproduction-v1/README.md) include failed
-download evidence and the successful continuation. This
-acceptance used a new isolated CPU environment and does not establish final
-evaluation completion, full fresh retraining, or arbitrary-machine portability.
+download evidence and the successful continuation. That historical acceptance
+used a new isolated CPU environment. The separate
+[final acceptance manifest](../results/final-delivery-acceptance-v1/FINAL_DELIVERY_MANIFEST.json)
+records the subsequent complete final evaluation, anonymous code/result/report
+acquisition and reconstruction. Neither establishes full fresh retraining or
+arbitrary-machine portability.
 A separate GPU replay retrained all six Stage2 and nine dense teacher models
 with 29 pinned packages installed into a new venv (`system-site-packages=false`).
 All 612 tensors, 15 raw best-checkpoint files and training/selection/evaluation
@@ -16,11 +29,11 @@ metrics exactly matched the historical records. It used original cached
 non-final labels on the same physical host and RTX3090; it did not regenerate
 labels, retrain the remaining 13 models, or replace any frozen final asset.
 
-The [milestone README](../README.md) retains the completed research results and
-their limitations. The [final-stage workflow](final_stage_workflow.md) records
+The [project README](../README.md) describes the research results and their
+limitations. The [final-stage workflow](final_stage_workflow.md) records
 the screening protocol and pre-final design; its earlier preparation status is
-historical. This guide describes the current public acquisition path and the
-remaining acceptance steps.
+historical. Original dated receipts and failed attempts are preserved; their
+then-pending fields do not supersede the completed final acceptance manifest.
 
 ## 1. Obtain fixed source/assets and the delivery records
 
@@ -31,7 +44,7 @@ Run these commands from a new workspace. The evaluator repository itself has
 ```bash
 set -euo pipefail
 REPRO_ROOT="$PWD"
-git clone --depth 1 https://github.com/mant000/AI-Project.git research-delivery
+git clone --depth 1 --branch cs5491-final-v2 https://github.com/mant000/AI-Project.git research-delivery
 DELIVERY_ROOT="$REPRO_ROOT/research-delivery"
 git -C "$DELIVERY_ROOT" rev-parse HEAD
 test -f "$DELIVERY_ROOT/results/common-pool-screening-v1/manifest.json"
@@ -96,7 +109,11 @@ toolchain: GCC 11.4.0, binutils 2.38 and glibc 2.35, with the exact package buil
 and 13 toolchain-file hashes listed in `reproduction/bootstrap_lkh.py`.
 Merely installing the newest packages with those major versions is insufficient.
 The helper rejects mismatches and does not install or downgrade system packages.
-A portable container/toolchain provisioning recipe is not yet supplied.
+The [isolated userspace toolchain recipe](isolated_lkh_toolchain.md) supplies
+the exact package setup and passed a byte-identical public-source LKH build.
+Its [evidence](../results/source-toolchain-reproduction-v1/README.md) records
+the retained first failure and successful continuation. It uses the same host
+kernel and is not evidence of a new physical machine or a portable container.
 
 **Run bootstrap before any command creates `RUNTIME_ROOT`.** It deliberately
 requires a nonexistent root outside the evaluator checkout. A failed bootstrap
@@ -223,9 +240,12 @@ Obtain the two full author training files via the pinned
 and place them at `author-training/data/tsp/tsp50_train_concorde.txt` and
 `author-training/data/tsp/tsp100_train_concorde.txt` under `REPRO_ROOT`.
 `configs/joshi_received_files.json` in the staged historical code pins their
-whole-file bytes. The project originally received an author-file repack; an
-anonymous fresh download of those complete files is a separate outstanding
-acceptance check. The files themselves are not in the asset branch.
+whole-file bytes. The project originally received an author-file repack. A later
+fresh official carrier download passed both complete training-member hashes,
+gzip CRC and reconstruction of the identical non-final normalized inputs; see
+the [source acquisition procedure](final_source_acquisition.md). The files
+themselves are not in the model asset branch. If following that procedure, use
+its extracted author root as `AUTHOR_ROOT` in place of `author-training` below.
 
 ```bash
 AUTHOR_ROOT="$REPRO_ROOT/author-training"
@@ -242,8 +262,10 @@ AUTHOR_ROOT="$REPRO_ROOT/author-training"
 The first command prints a plan without reading geometry. The executed helper
 checks both complete files, reconstructs 4,992 non-final inputs, and accepts only
 SHA256 `43be012d1ec09a869b5071b10def2f90a1d55a1784f5ca819ddbdafb3fbab32f`.
-Reconstruction from the existing verified author files passed on a new Linux
-path. This is not a fresh author-download check or new training result.
+Reconstruction from existing verified author files passed on a new Linux path.
+The separate official carrier acquisition also passed the complete member hashes
+and identical normalized-input reconstruction. Neither operation regenerated
+state/action labels or retrained the six history-ablation models.
 History then fits six CPU models and writes
 `code/results/history-ablation-v1/completed.json` and `checkpoints/history-ablation-v1/`.
 Do not use old `run_stage1.sh`/`build_manifest.py` here: they also inspect later
@@ -321,8 +343,8 @@ Expected analysis status is `passed`; progress checks 348 source records and
 reprices 2,112 unique ABC/adaptation routes. Its optional replay recomputes those
 2,112 solves. Fragment replay checks 1,536 reconstructed states, 2,560 exact
 routes and six feedback branches. `outputs/checks/release_verification.json`
-and `cost_ledger.json` describe the completed historical checks and their scope;
-their filenames do not certify the still-running final release.
+and `cost_ledger.json` describe these historical checks and their scope. The
+separate final acceptance manifest certifies the completed final release.
 
 Plot outputs are `mechanism.{png,pdf,svg}`, `discovery_effects.{png,pdf,svg}` and
 `figure_provenance.json`. Portable rendering uses DejaVu Serif. For the report,
@@ -392,9 +414,9 @@ scientific summaries and per-instance bytes: analysis 63.09 seconds, plotting
 6.11 seconds, excluding extraction. It does not regenerate the Qwen pool or
 rerun training. Historical `run.lock` files are archived evidence.
 
-## 6. Independent final pipeline
+## 6. Optional new execution of the frozen final pipeline
 
-The production run uses the frozen evaluator commit above. Its 1,194 originals
+The completed production run used the frozen evaluator commit above. Its 1,194 originals
 comprise 768 Joshi, 384 INViT and 42 TSPLIB instances, with five solver seeds.
 All 69 historical lineages, four manual rules and twelve common-pool E/F/random
 selections remain logical aliases; duplicated programs share physical solves.
@@ -405,10 +427,21 @@ The [source acquisition commands](final_source_acquisition.md) now provide all
 six original complete files. Fresh official retrieval and reconstruction of the
 identical 1,194-instance prepared panel passed. The original primary/timing
 freeze and screening summary are included in the delivery paths above.
-The primary evaluation/audit and all 17,910 external-reference records are
-complete; neural and deadline supplements remain in progress. There is no
-completed public final result bundle yet. Do not create replacement freezes
-or substitute partial results.
+The primary evaluation and all four supplements are complete. Both original
+independent audits passed: 137,310 primary records and 57,000 supplementary
+records (17,910 references, 5,970 fixed-work NeuralDirect, 31,740 CPU deadline
+rows and 1,380 neural deadline rows). The
+[published final result bundle](final_delivery.md) preserves every frozen
+method, source/size group, five-seed denominator, numerical failure and missing
+observation. A fresh anonymous code checkout rebuilt the input panel, both
+deterministic audits and plots from saved results, matching scientific/cost/
+coverage fields and instance/route outputs. It did not execute new solver runs.
+
+The block below is for an optional new execution, not the minimum verification
+path and not work still required for the submitted results. It uses CPU and GPU
+solvers, including serial timing, and can take many hours. New timings depend
+on hardware and load. Preserve new outputs separately from the published
+trajectories; do not replace the frozen methods, seeds or results.
 The original primary protocol SHA256 is
 `f8632ebd68ce0d2c0196cf8fead17fdc16af224276486a318827d3982665f6ad`.
 
@@ -457,8 +490,9 @@ export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 Each stage must exit successfully before continuing. Expected completed artifacts
 include runner `completed.json` records, both analysis directories' `summary.json`
 and `verification.json`, and `screening_budget`/`final_source_contrasts` figures
-in PNG/PDF/SVG with plotting provenance. These are acceptance targets; no final
-quality numbers or successful final completion are asserted here.
+in PNG/PDF/SVG with plotting provenance. These are the checks for a new run;
+the completed original run and its figures are already available through the
+final delivery guide. A previous receipt does not certify a new execution.
 
 LKH retains `RUNS=1, MAX_TRIALS=1000`; LEHD uses author greedy/RRC10, each on its
 own budget. They are not compute-matched to 200 GLS sweeps or 1/5-second timing.
@@ -471,26 +505,34 @@ and warm-up are separate. Failed fixed-work runs retain marked NN fallbacks;
 missing timing observations remain unavailable. Final cost reporting must keep
 worker service, loading, coordination and unknown interrupted costs separate.
 
-## 7. Remaining delivery checks
+## 7. Completed evidence and remaining scope limits
 
-- Retain the completed independent anonymous checkout/download/hash and CPU
-  acceptance receipts, including the first download timeout and continuation.
-- Delivery commit `22e3780748ede151554b89dd37007b8ea484e165` was anonymously
-  downloaded and all 4,569 files matched the committed raw Git blobs, including
-  the original freeze and screening records. Retain this proof and publish
-  retain the completed exact final source acquisition/placement evidence and
-  publish complete audited final outputs.
-- Finish all final routes and both analyses, with complete five-seed denominators,
-  explicit failures, unavailable timing rows and nonoverlapping cost scopes.
-- Retain the completed independent GPU environment and 15-model replay receipts.
-  The remaining 13 models and canonical regenerated-label comparison are still
-  pending. Fresh full official author-file retrieval, both complete training
-  member hashes and identical non-final normalized-input reconstruction passed
-  separately; they do not replace the missing label/training replays.
+- Historical anonymous acquisition and CPU acceptance receipts retain both the
+  first download timeout and the successful continuation. The intermediate
+  delivery commit `22e3780748ede151554b89dd37007b8ea484e165` matched all 4,569
+  committed raw Git blobs. Later code, result assets and report releases were
+  separately obtained anonymously and verified; their fixed identities and
+  receipts are listed in the final acceptance manifest.
+- All final routes and both independent analyses are complete. Five solver
+  seeds, numerical failures, available last timing snapshots and missing
+  observations remain explicit. Cost records distinguish physical trajectories,
+  logical aliases, overlapping scopes and unmeasured clocks.
+- All 28 owned models and their historical source/input archives are publicly
+  obtainable. Fifteen models were retrained in a separate GPU environment on
+  the same host and GPU using cached non-final labels, with exact tensor,
+  checkpoint and training-metric matches. The other 13 models were not retrained,
+  and raw state/action labels were not regenerated. Fresh official author-file
+  retrieval, complete training-member hashes and identical normalized-input
+  reconstruction passed separately; those checks do not extend the retraining
+  claim or supply a canonical regenerated-label comparison.
 - The [isolated exact-toolchain recipe](isolated_lkh_toolchain.md) completed
   single-suite base installation, normal apt package installation, both dpkg
   audits, all fixed toolchain hashes and a byte-identical public-source build.
   Its [retained evidence](../results/source-toolchain-reproduction-v1/README.md)
   distinguishes the failed first attempt and shared host kernel.
-- Complete the four-page English report, result-to-figure checks, final README
-  expected results/runtime, immutable final commit/tag and final acceptance.
+- The original four-page English report plus references passed result/figure
+  binding, actual Word pagination and full-page visual checks. Its source/input
+  bundle was rebuilt in a fresh workspace with matching content, using the same
+  local rendering runtime and licensed OS fonts. The fixed code and report tags
+  are separate to avoid a report/commit self-reference. This is not a claim of
+  identical rendering on every operating system or font version.
