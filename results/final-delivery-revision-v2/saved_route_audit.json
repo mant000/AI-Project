@@ -1,0 +1,119 @@
+{
+  "status": "passed_saved_result_audit",
+  "identity": {
+    "primary_records": 137310,
+    "supplement_records": 57000,
+    "frozen_source_files_checked": 21,
+    "freeze_sha256": "f8632ebd68ce0d2c0196cf8fead17fdc16af224276486a318827d3982665f6ad",
+    "timing_freeze_sha256": "6e2c8b1c5b11bb46ef99808e13541e8cb5be8caf1aeb172cd1a35600bd3fda46",
+    "data_sha256": "7fd3712e365c03d504e342d4139bf94780d97d20aa55652dbe54ec9eb66b6e32"
+  },
+  "mode": "audit",
+  "wall_seconds": 460.3195500783622,
+  "cpu_affinity": 0,
+  "new_solver_or_training_executed": false,
+  "private_receipts_required": false,
+  "steps": [
+    {
+      "stage": "tables",
+      "command": [
+        "/autodl-fs/data/tsp-state-value/final-20261202/clean-cpu-reproduction-v1/venv/bin/python",
+        "-B",
+        "/autodl-fs/data/tsp-state-value/final-20261202/delivery-revision-v2-20261211/anonymous-code/reproduction/final-publication-v1/export_full_final_values.py",
+        "--primary-root",
+        "/autodl-fs/data/tsp-state-value/final-20261202",
+        "--supplement-root",
+        "/autodl-fs/data/tsp-state-value/final-20261202",
+        "--output",
+        "/autodl-fs/data/tsp-state-value/final-20261202/delivery-revision-v2-20261211/full-audit/tables"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 5.1523939818143845,
+      "log_sha256": "9c3f9620d90afdfd46905b1c0fb77156055f73acf2750c8a7cadaa25f661eb62"
+    },
+    {
+      "stage": "prepare",
+      "command": [
+        "/autodl-fs/data/tsp-state-value/final-20261202/clean-cpu-reproduction-v1/venv/bin/python",
+        "-B",
+        "/autodl-fs/data/tsp-state-value/final-20261202/delivery-revision-v2-20261211/anonymous-code/scripts/prepare_final_inputs.py",
+        "--root",
+        "/autodl-fs/data/tsp-state-value/final-20261202/official-final-inputs-v1/runtime",
+        "--manifest",
+        "/autodl-fs/data/tsp-state-value/final-20261202/delivery-revision-v2-20261211/anonymous-code/configs/final_reserved_manifest.csv",
+        "--freeze",
+        "/autodl-fs/data/tsp-state-value/final-20261202/final-freeze-v1/protocol_frozen.json",
+        "--output",
+        "/autodl-fs/data/tsp-state-value/final-20261202/delivery-revision-v2-20261211/full-audit/prepared"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 8.093974731862545,
+      "log_sha256": "5386c30466c32c84b8784fabe4e1130b11de5ed8647a6049cc7b90910d276c16"
+    },
+    {
+      "stage": "primary",
+      "command": [
+        "/autodl-fs/data/tsp-state-value/final-20261202/clean-cpu-reproduction-v1/venv/bin/python",
+        "-B",
+        "/autodl-fs/data/tsp-state-value/final-20261202/delivery-revision-v2-20261211/anonymous-code/scripts/analyze_final.py",
+        "--prepared",
+        "/autodl-fs/data/tsp-state-value/final-20261202/delivery-revision-v2-20261211/full-audit/prepared",
+        "--study",
+        "/autodl-fs/data/tsp-state-value/final-20261202/final-exact",
+        "--freeze",
+        "/autodl-fs/data/tsp-state-value/final-20261202/final-freeze-v1/protocol_frozen.json",
+        "--output",
+        "/autodl-fs/data/tsp-state-value/final-20261202/delivery-revision-v2-20261211/full-audit/primary"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 291.0133341476321,
+      "log_sha256": "d3e3fdde0a39dfefa6c1e2bb708d7aea52f68ea7bbd763dcf6ab76ff520ece44"
+    },
+    {
+      "stage": "supplements",
+      "command": [
+        "/autodl-fs/data/tsp-state-value/final-20261202/clean-cpu-reproduction-v1/venv/bin/python",
+        "-B",
+        "/autodl-fs/data/tsp-state-value/final-20261202/delivery-revision-v2-20261211/anonymous-code/scripts/analyze_final_supplements.py",
+        "--prepared",
+        "/autodl-fs/data/tsp-state-value/final-20261202/delivery-revision-v2-20261211/full-audit/prepared",
+        "--freeze",
+        "/autodl-fs/data/tsp-state-value/final-20261202/final-freeze-v1/protocol_frozen.json",
+        "--timing-freeze",
+        "/autodl-fs/data/tsp-state-value/final-20261202/final-freeze-v1/timing_frozen.json",
+        "--references",
+        "/autodl-fs/data/tsp-state-value/final-20261202/final-references",
+        "--neural-fixed-work",
+        "/autodl-fs/data/tsp-state-value/final-20261202/final-neural",
+        "--cpu-timing",
+        "/autodl-fs/data/tsp-state-value/final-20261202/final-timing",
+        "--neural-timing",
+        "/autodl-fs/data/tsp-state-value/final-20261202/final-neural-timing",
+        "--output",
+        "/autodl-fs/data/tsp-state-value/final-20261202/delivery-revision-v2-20261211/full-audit/supplements"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 147.9689999781549,
+      "log_sha256": "bd647886c1ca4ee042091848e9e6602ec793821532ad29d881b5799fd739a868"
+    },
+    {
+      "stage": "plots",
+      "command": [
+        "/autodl-fs/data/tsp-state-value/final-20261202/clean-cpu-reproduction-v1/venv/bin/python",
+        "-B",
+        "/autodl-fs/data/tsp-state-value/final-20261202/delivery-revision-v2-20261211/anonymous-code/scripts/plot_final_results.py",
+        "--screening",
+        "/autodl-fs/data/tsp-state-value/final-20261202/delivery-revision-v2-20261211/anonymous-code/results/common-pool-screening-v1/summary.json",
+        "--final-analysis",
+        "/autodl-fs/data/tsp-state-value/final-20261202/delivery-revision-v2-20261211/full-audit/primary",
+        "--output",
+        "/autodl-fs/data/tsp-state-value/final-20261202/delivery-revision-v2-20261211/full-audit/figures"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 6.591431811451912,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "helper_sha256": "4caa517a955d31296ecb5e9ef8ef2c23c4295da6094a0a92386322bf63b6a87f",
+  "scope": "Official input panel rebuilt; original full route audits and plots; saved route bytes unchanged"
+}

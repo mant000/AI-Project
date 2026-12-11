@@ -1,0 +1,123 @@
+{
+  "status": "measured_revision_scopes_and_unmeasured_work_explicit",
+  "original_cost_closeout": "results/final-evaluation-v1/final_cost_closeout.json",
+  "original_cost_closeout_sha256": "b0483fac9649bb37a8a66567e5dc80cdddcf3bb229942a63087cb32b357667f7",
+  "scopes": [
+    {
+      "scope": "saved_route_audit",
+      "source": "saved_route_audit.json",
+      "source_sha256": "7d4947c0fa4d31149a0ba2b127610f61f62b27f1b117da62b7ad1dc93baf2414",
+      "wall_seconds": 460.3195500783622,
+      "process_cpu_seconds": null,
+      "accounting_scope": "Includes tables, input preparation, two analyses, comparison and plots; do not add enclosed stage clocks again"
+    },
+    {
+      "scope": "zip_table_reconstruction",
+      "source": "zip_table_reconstruction.json",
+      "source_sha256": "cf3f85b02893cd96939ab6bb07cfec9e088157d999a45796682dd97623f24057",
+      "wall_seconds": 2.9113622000004398,
+      "process_cpu_seconds": null,
+      "accounting_scope": "Independent Windows execution from the actual submitted ZIP; cached verified result inputs"
+    },
+    {
+      "scope": "audit_source_download_and_verification",
+      "source": "audit_source_anonymous_verification.json",
+      "source_sha256": "21dcadb2b267f8fd92f3339405b8ac34675f3685cd3e05fb702c794a3f641e56",
+      "wall_seconds": 89.17914113774896,
+      "process_cpu_seconds": 11.313619341999999,
+      "accounting_scope": "Includes archive download and extraction; download clock is nested"
+    },
+    {
+      "scope": "final_code_download_and_verification",
+      "source": "code_anonymous_verification.json",
+      "source_sha256": "67e35386720abf2113ffe94e8a5f067707b47e2578c2c2fe6d0e74c1df53e9ce",
+      "wall_seconds": 14.391455236822367,
+      "process_cpu_seconds": 4.761111231,
+      "accounting_scope": "Includes anonymous archive download; no source extraction in this operation"
+    },
+    {
+      "scope": "final_code_local_verification",
+      "source": "code_anonymous_local_verification.json",
+      "source_sha256": "f5d7d8edd11736b05fb003c02edc6d54a50343129466ef741a4f387590511211",
+      "wall_seconds": 31.4864396999983,
+      "process_cpu_seconds": 26.71875,
+      "accounting_scope": "Local archive verification/extraction; transfer time is not included"
+    },
+    {
+      "scope": "final_report_download_and_verification",
+      "source": "report_anonymous_verification.json",
+      "source_sha256": "7c736dc5c401e0ed90404d9644f51ae1ac4745379ffde9741375cd88a15305c6",
+      "wall_seconds": 13.021670512855053,
+      "process_cpu_seconds": 3.943360933,
+      "accounting_scope": "Includes anonymous archive download; report extraction and transfer are separate unmeasured operations"
+    },
+    {
+      "scope": "report_input_download",
+      "source": "report_input_anonymous_verification.json",
+      "source_sha256": "6c39db80415ae6229bcbe43f2dd8336b46cd89b8676f5ecfd0bac47b74b4ed9c",
+      "wall_seconds": 163.57908465713263,
+      "process_cpu_seconds": null,
+      "accounting_scope": "Includes manifest and report archive downloads; component clocks are nested"
+    },
+    {
+      "scope": "report_render",
+      "source": "report_render_cost.json",
+      "source_sha256": "7b047e4063acf7930172588f9d9c9dfe65de7879628b293418e691516925c80a",
+      "wall_seconds": 3.5086267000006046,
+      "process_cpu_seconds": 1.453125,
+      "accounting_scope": "Rendering only; actual Word and human/agent visual inspection excluded"
+    },
+    {
+      "scope": "fresh_report_rebuild",
+      "source": "report_rebuild_cost.json",
+      "source_sha256": "05ab0f5277bec8846074d5d22301afa01c01b91e43e71b430983eeb684fe74f0",
+      "wall_seconds": 3.6138101999968057,
+      "process_cpu_seconds": 1.421875,
+      "accounting_scope": "New source/input directories; rendering only"
+    },
+    {
+      "scope": "scientific_tests",
+      "wall_seconds": 11.651,
+      "source": "scientific-tests.log",
+      "source_sha256": "548881142bb25a6e14b5212e1c57c80c3b9aa5559b8aea0a3640f15adad491a7",
+      "accounting_scope": "unittest-reported suite elapsed time; environment startup excluded"
+    },
+    {
+      "scope": "delivery_tests",
+      "wall_seconds": 0.013,
+      "source": "delivery-tests.log",
+      "source_sha256": "178eb580e83b18e06a2f12ec1bec4925253346e964fb1fa02a63f7d5ee32e69b",
+      "accounting_scope": "unittest-reported suite elapsed time; environment startup excluded"
+    },
+    {
+      "scope": "publication_tests",
+      "wall_seconds": 0.004,
+      "source": "publication-tests.log",
+      "source_sha256": "877d874404da395f3b78dd3c6a48ea950a26bc1f3829808f808c89638e9d4357",
+      "accounting_scope": "unittest-reported suite elapsed time; environment startup excluded"
+    },
+    {
+      "scope": "other_revision_work",
+      "wall_seconds": null,
+      "process_cpu_seconds": null,
+      "includes": [
+        "milestone evidence review",
+        "documentation editing",
+        "Word rendering",
+        "visual review",
+        "failed layout and acquisition attempts",
+        "Git/SCP transfer and packaging",
+        "final acceptance bookkeeping"
+      ],
+      "accounting_scope": "Not continuously measured; not treated as zero"
+    }
+  ],
+  "project_total_claimed": false,
+  "gpu_active_hours": null,
+  "new_gpu_training_or_solver_launched": false,
+  "accounting_rules": [
+    "No grand total across these partially nested or incomplete clocks",
+    "Unknown durations are null, not zero",
+    "The same saved route is not a newly executed solver trajectory"
+  ]
+}

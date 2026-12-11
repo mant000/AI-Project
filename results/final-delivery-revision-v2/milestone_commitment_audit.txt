@@ -1,0 +1,82 @@
+CS5491 milestone承诺审计（2026-12-11）
+当前截止：2026-12-13 23:59 北京时间，按用户更正；原课程文本不改。
+结论：milestone第7节核心计划已完成。新critic因预声明效用门槛未通过而未触发，不能叫缺项。原proposal较广设计有范围演进，不能宣称每项逐字兑现。
+
+M01 [完成] 至多256 proposals，四种子×64；无效/重复也计预算
+证据：归档pool/completed.json记录256输出、124合法；pool_frozen.json记录无quality ranking，未读screening/development/final。
+
+M02 [完成] discovery-only probes上冻结至多64行为不同规则，不足则保留实际pool
+证据：12 manual first + 256 proposals固定顺序；16 probe originals；37独立行为保留，没有为凑64额外生成或择优。
+
+M03 [完成（范围澄清）] endpoint vs fragment equal CPU budgets；random及pool-best；held-out regret与tour quality
+证据：四固定caps与四screening seeds；主cap174.847393s，E实际165.001605s、F102.582578s；包含F bank的solver-service CPU计费。pre-outcome amendment把排序/共同orchestration单列，故不是equal end-to-end spend。regret以非部署pool-best定义。
+改进：在正式报告保留equal caps≠equal实际支出，补一句E/F筛选步骤与regret定义。
+M04 [完成（保留评估隔离）] 16 screening/16 development pilot；runtime允许才一次扩到每role64
+证据：budgets_frozen.json记录16 screening pilot69.583765 CPU s，预计full1152.572026 CPU s，2倍余量host288.143s；仅按runtime扩到screening64/evaluation64且evaluation_inputs_opened=false。没有在扩展决定前看16 development outcomes。
+改进：说明pilot用screening运行时决定扩展，评估数据全程封闭，避免误称开发质量决定扩大。
+M05 [完成] pool/instances/analysis及selections在heldout之前冻结
+证据：prepare/completed.json排除6186旧identity、144实例角色不交叉且exact/f32不重叠；pool、budget、selection、final freeze有顺序和hash；主audit no_methods_selected_from_final=true。
+
+M06 [条件未触发] utility gate通过才训新fragment critic；一architecture三seed、校准/覆盖/ranking
+证据：主F−E=+0.0484058pp，crossed CI[-0.0264916,+0.1223704]；TSP50−0.0285755，TSP100+0.1253871；gate=false。因此新critic、其one-epoch pilot和calibration不是未履行必选工作。GPU小时已获用户解除，仍须尊重效用gate。
+改进：继续明确未触发原因是科学效用门槛失败，而非预算不足；不得为补承诺在final打开后训练并挑结果。
+M07 [完成] 独立final只评估冻结方法一次，保留全部种子/失败
+证据：1194 originals×五solver seeds；137310 primary记录独立审计passed，57000 supplement四组件原审计passed；5 primary fallback、30 CPU failed deadline rows保留。
+
+M08 [完成（原预算已修改）] 量化资源并留复现/写作步骤
+证据：旧3/8 GPU-hour上限被用户解除；既有RTX3090；成本closeout保留30历史+23完成delivery scopes，未知/嵌套明确且不声称GPU-active总量；实际双分析与报告新目录复现已完成。
+改进：把资源表从旧上限承诺解释为最初配置，并指向实际分scope成本；不要捏造无法追溯的整个项目GPU小时。
+P01 [完成（规模有收敛）] graph Transformer action labels；matched state/RNG/work；final规则无模型
+证据：1024 states/256训练instances、三模型Transformer，97%零标签；只获0.003910pp conditional validation benefit。原4096训练实例愿景未全部变成训练标签；实际范围在milestone已披露。
+改进：在范围演进表承认先pilot收敛，勿声称按proposal全部4096实例训练。
+P02 [部分／范围演进] 统一frozen/adapted×terminal/state 2×2
+证据：main_control含original-A和SFT A/B，以及terminal/state GRPO各A/B交叉，original-B在较早ABC且不同实验split；因此有matched adaptation controls，但不是原proposal同split完整2×2。
+改进：正式报告/README避免称完整原proposal2×2；说明研究从稀疏action信号转向fragment，再转为common-pool筛选。
+P03 [完成（历史有限范围）] GNN/MLP、no-history、auxiliary-off消融
+证据：dense teacher GNN/MLP/Transformer各三种子确有训练；history六模型确有完成与bootstrap；terminal-vs-state GRPO关闭辅助。dense数据覆盖改变不能当纯架构因果消融，且这些非final主比较。
+改进：文档列可查入口和范围，不能因四页报告未详列就称没做。
+P04 [完成] SFT/RL更新与bounded value guidance
+证据：两epoch QLoRA SFT、三paired GRPO优化seeds；12groups/run。辅助reward≤min(0.02,terminal distinct separation/4)，不能逆转不同terminal奖励排序；group population std normalization。
+改进：方法说明可用一句解释真实tour quality主导、辅助如何被限制。
+P05 [完成] 最终Joshi768+INViT384+TSPLIB42；五seed；分来源/规模
+证据：full final为1194 originals，分9来源/规模group报告；包括全部42个TSPLIB。
+
+P06 [完成（timing范围较窄）] 1/5秒shared-solver质量时间；外部LKH/LEHD、neural reference
+证据：所有1194有200sweep固定work primary，所有1194有LKH/LEHD/neural fixed；1/5s timing是冻结138-original panel，五seed，不等同1194全量计时。GPU neural额外资源、外部reference自有budgets分别标注。
+改进：报告清楚标138的选取规则/代表性，避免让读者误以为最终全1194均1/5s。
+P07 [完成（估计不是配额）] ≈10000 local calls，没有外部API
+证据：研究按预声明各stage预算实际执行，报告/成本保留token及output量；10000是早期预估，不是必须耗尽call的deliverable。
+改进：引用实际calls/tokens的scope ledger，不补无科学价值生成以凑早期估计。
+T01 [完成] 先冻结generator minimum core，再考虑训练扩展
+证据：milestone和final核心common-pool为frozen NF4 generator；条件critic效用gate明确且未触发。早期adaptation作为历史研究保留。
+
+T02 [完成] 实际GPU/hardware、label/value/LoRA/RL/final分配与pilot吞吐内存
+证据：milestone指定RTX3090 24GB、Xeon6330、14vCPU、60GB；15.18min generation与8.26GiB实测；30历史scope+23完成scope成本覆盖，不以wall推GPU active。
+
+T03 [完成（正文可更清楚）] 解释feedback进入prompt及bound，不破坏真实tour quality
+证据：milestone同state child-parent benefit、128bank summaries/two examples、actual endpoint选择；GRPO明确bound与normalization；final现正文过于浓缩这些机制。
+改进：优先精简审计行政措辞，补feedback数值、fragment ranking/endpoint reranking、reward bound的读者理解。
+T04 [完成] 保留instance/lineage隔离、matched GLS
+证据：各stage独立角色与冻结协议保留；final数据不可据结果调方法，全部失败/种子保留。
+
+R01 [完成但值得改进] 4页正文+references；motivation/method/insights/presentation
+证据：当前正式PDF4正文+1references，报告真实负结果、不乱rank跨stagegap。篇幅大量用于audit/复现边界，核心方法细节与final同work classical baseline较薄。
+改进：保留4页：加强研究问题→研究演进→E/F方案→结果→解释链；用现有审计数据补same-work nativeGLS context/最终规则简析，避免新调参。
+R02 [部分（入口文档过时）] public固定hash/tag，所有复现代码、数据/模型获取、exact commands
+证据：公开A/C/D fixed versions和全部assets已有；README与final_reproduction仍大段称running/pending/outstanding，和顶部accepted矛盾。source/toolchain文档实际已有但旧指南说未提供。
+改进：P1：整理唯一README入口、当前完成状态、历史时间戳、代码+报告固定版本、按报告表图的复现命令及输出/runtime；不修改旧tag或科学frozen源码。
+R03 [部分（已验证范围）] fresh machine self-contained runnable
+证据：anonymous新源码/新输出、同host隔离CPU/GPU环境、15model exact retraining、新userspaceLKH和官方数据获取已验证；仍非异物理host全pipeline、13model+raw label regeneration未重做。源码可获取，但不能把cache重分析当全端到端fresh机训练。
+改进：优先做清晰最短CPU复现路径和真实新目录验证，区分table重算、solver rerun、training；若新增有限非final复现只增强可搬移性，不改原结果。
+R04 [需要落实整理] 交付仅正式报告+代码包（GitHub同步）；截止12月13日23:59 BJT
+证据：课程原文日期是Dec3；用户已明确更正为Dec13。答辩稿不是本轮交付要求，既有summary非正式报告改进的替代品。
+改进：把承诺对照和改进落实到正式PDF/DOCX及GitHub代码包，明确推荐提交tag；保留旧v1历史并新版本发布。
+
+优先级：
+1. 消除README/复现指南过时pending状态，整理唯一正式入口和固定代码/报告版本。 直接影响课程documentation评分及可复现可用性。
+1. 新建milestone→final承诺对照，区分必选核心、条件critic未触发、proposal范围收敛。 回应用户想核实究竟完成了什么；避免把全部初始愿景说成已逐字完成。
+1. 在4页正式报告中强化E/F实际步骤、same-work classical baseline与有限rule interpretation；将过多交付审计用语移文档。 提高method15分与insights15分表达；全部基于既有冻结记录。
+2. 从新目录执行一个面向阅卷人的最短CPU表图重算，逐条确认文档路径、依赖、预期结果及成本。 原证据很强但当前入口过于碎片化，fresh-machine声明必须精确。
+3. 仅在非final输入与资源允许时补可搬移training/label复现，保留旧hash和失败，不选最优seed。 可增加复现覆盖，但不应挤占正式报告/代码包整理；不能把它当critic门槛的替代。
+
+审计仅写本JSON/TXT与另行获准的英文承诺文档；没有重跑final、改方法、调种子或修改冻结来源。

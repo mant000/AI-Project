@@ -1,0 +1,36 @@
+{
+  "status": "retained_infrastructure_and_layout_attempts",
+  "scope": "Delivery preparation only; no new final solver or training attempt",
+  "attempts": [
+    {
+      "id": "windows_scientific_suite",
+      "outcome": "Linux-only resource module unavailable on Windows",
+      "evidence": "revision-v2-scientific-tests.log",
+      "resolution": "Original unchanged 77 scientific tests passed in the documented Linux environment"
+    },
+    {
+      "id": "report_layout_01",
+      "outcome": "Fourth-page bounds assertion failed after adding explicit predicted-gain wording",
+      "evidence_directory": "../../final/revision-v2-release",
+      "resolution": "Compressed only the NeuralDirect explanatory paragraph; final four-body-page PDF and actual Word checks passed",
+      "wall_seconds": null
+    },
+    {
+      "id": "windows_default_git_archive",
+      "outcome": "All 4691 paths present, but .gitattributes and .gitignore had checkout line-ending conversion",
+      "evidence": "failed-code-zip-autocrlf.zip",
+      "resolution": "Created a new archive with command-local core.autocrlf=false and core.eol=lf; all raw Git blobs matched",
+      "wall_seconds": null
+    },
+    {
+      "id": "local_direct_raw_github_report_bundle",
+      "outcome": "Windows direct HTTPS connection timed out before any manifest was written",
+      "evidence_script": "retrieve_report_inputs_v2.py",
+      "evidence_directory": "anonymous-report-inputs-v2",
+      "resolution": "Anonymous download from the existing Linux host; same fixed public asset URLs and hashes; independent local verification",
+      "wall_seconds": null
+    }
+  ],
+  "unknown_costs_are_zero": false,
+  "scientific_methods_results_or_seeds_changed": false
+}
