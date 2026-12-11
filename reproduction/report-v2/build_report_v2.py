@@ -91,9 +91,9 @@ def revise(pages, original_summary):
         'NN replacement or retry and zero unavailable CPU rows. Neural timing has no failed/missing rows; maximum 1/5-s atomic overruns '
         'are 0.0454/0.0339 s. Late updates are excluded.')
     replace_text(pages, 'Timing is descriptive. Reference budgets differ;',
-        'NeuralDirect averages three frozen action-value Transformers: mean predicted gains must exceed both 0.001 pp '
-        'and ensemble standard deviation; otherwise native GLS is used. Timing is descriptive and '
-        'reference budgets differ; LEHD continuous search is repriced on TSPLIB integers.')
+        'NeuralDirect uses mean predicted gains from three frozen Transformers only above both 0.001 pp '
+        'and ensemble standard deviation; otherwise native GLS. Timing is descriptive; reference budgets '
+        'differ. LEHD tours are repriced on TSPLIB integers.')
     # The course specifies Times New Roman for all text, including the repository URL.
     for page in pages:
         for block in page:
