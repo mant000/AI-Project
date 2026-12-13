@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "review_date_bjt": "2026-12-13",
+  "status": "read_only_requirements_and_current_report_review_complete",
+  "reviewed_report_version": "v2 current index at read time",
+  "source_material_scope": "两份本地Course Project文本快照字节相同；另读取课程题目原始PDF。未找到Course Project总要求本身的本地PDF/HTML原件；没有登录Canvas核对更新，不把本地快照冒称实时页面。",
+  "sources": [
+    {
+      "path": "proposal/course_project_requirements.txt",
+      "sha256": "f1869dcf83945248038c2dcfc02c2a8427c9c167c91c8a208bbe5e58fdfd8fcf",
+      "bytes": 7715
+    },
+    {
+      "path": "milestone/course_project_requirements_2026-11-16.txt",
+      "sha256": "f1869dcf83945248038c2dcfc02c2a8427c9c167c91c8a208bbe5e58fdfd8fcf",
+      "bytes": 7715
+    },
+    {
+      "path": "course_references/automated-heuristic-design-via-llms/topic-automated-heuristic-design-via-llms.pdf",
+      "sha256": "9f400901fd017af97234166e21c70d3b857cb1c75b1abd9c13fcdcd65a472546",
+      "bytes": 406539
+    },
+    {
+      "path": "final/submission-v2/GroupG042_Final.pdf",
+      "sha256": "d7fb73f33c0e155296ab4983a87622d229d95847ced05c12dd0a4be8637073a2",
+      "bytes": 218585
+    },
+    {
+      "path": "final/revision-v2-published/final_report.docx",
+      "sha256": "4309c4fa9d6ff8abf2f81c084296bd805ee2f1856aca3164b61758697a7234e1",
+      "bytes": 143501
+    },
+    {
+      "path": "final/revision-v2-published/word_format_verification.json",
+      "sha256": "f9ed3c2f42e3f973b1e4d07f588865d83d0b89a3de62b8ddea73d10319aee024",
+      "bytes": 1112
+    },
+    {
+      "path": "report_authoring/final/FINAL_DELIVERY_INDEX.json",
+      "sha256": "e1541ead99c51efba6e2a52f92f76c2d9810ac6301b37a9ee36f4c6db4e56746",
+      "bytes": 926
+    }
+  ],
+  "course_text_snapshots_identical": true,
+  "findings": [
+    {
+      "id": "length",
+      "conclusion": "4页是正文上限，不是建议页数或必须写满；没有最少页数或字数要求。",
+      "basis": [
+        {
+          "source": "milestone/course_project_requirements_2026-11-16.txt",
+          "line_start": 24,
+          "line_end": 24,
+          "quote": "- Final project report (50 points), in the standard format of Section 1.3, 4 pages excluding references. Please include the following information (or equivalent):"
+        },
+        {
+          "source": "milestone/course_project_requirements_2026-11-16.txt",
+          "line_start": 44,
+          "line_end": 46,
+          "quote": "- Paper size A4, submitted as a PDF. Figures, tables, and captions count toward the page limit; the reference list of the final report does not.\n- Page limits: proposal, 1 page; final report, 4 pages excluding references.\nNo template is required: set these values in Word, LibreOffice, or LaTeX. Submissions that exceed the page limit or do not follow the format will be marked down under Presentation."
+        }
+      ],
+      "interpretation": "第24行单独看可被读作4页，但第45行明确称Page limits，第46行只惩罚exceed，故依据全段解释为上限。图/表/图注计入；参考文献不计。"
+    },
+    {
+      "id": "format",
+      "conclusion": "A4 PDF；Times New Roman 12pt；四边2.5cm；单倍行距；无需模板。",
+      "basis": [
+        {
+          "source": "milestone/course_project_requirements_2026-11-16.txt",
+          "line_start": 43,
+          "line_end": 46,
+          "quote": "- Font: Times New Roman  •  Font size: 12 point  •  Margin: 2.5 cm all round  •  Spacing: single-line spacing\n- Paper size A4, submitted as a PDF. Figures, tables, and captions count toward the page limit; the reference list of the final report does not.\n- Page limits: proposal, 1 page; final report, 4 pages excluding references.\nNo template is required: set these values in Word, LibreOffice, or LaTeX. Submissions that exceed the page limit or do not follow the format will be marked down under Presentation."
+        }
+      ]
+    },
+    {
+      "id": "report_content",
+      "conclusion": "报告按问题与动机10、方法适当性及解释15、洞见与结果15、表达10分评分；原文允许等效组织，并未要求固定章节、摘要、字数。",
+      "basis": [
+        {
+          "source": "milestone/course_project_requirements_2026-11-16.txt",
+          "line_start": 24,
+          "line_end": 28,
+          "quote": "- Final project report (50 points), in the standard format of Section 1.3, 4 pages excluding references. Please include the following information (or equivalent):\n  - Motivation & explanation of problem/task (10 points)\n  - Appropriateness & explanation of your method (15 points)\n  - Insights + results (15 points)\n  - Presentation (writing, figures, etc.) (10 points)"
+        }
+      ],
+      "note": "proposal的No abstract and no reference list只属于proposal，不应套到final。"
+    },
+    {
+      "id": "code",
+      "conclusion": "公开线上Git仓库，明确评分commit/tag；README必须覆盖任务、Python/依赖、逐结果复现命令、预期输出和耗时；必要预处理/方法/训练评估源码、注释、数据或稳定下载链接、无凭据，要求fresh-machine runnable。",
+      "basis": [
+        {
+          "source": "milestone/course_project_requirements_2026-11-16.txt",
+          "line_start": 29,
+          "line_end": 31,
+          "quote": "- The link to your online code repository, with the commit hash or tag to be graded, for reproducing the results in your project report (20 points):\n  - Code: correctness, design (15 points)\n  - Documentation: README, class/function descriptions, comments in code (5 points)"
+        },
+        {
+          "source": "milestone/course_project_requirements_2026-11-16.txt",
+          "line_start": 34,
+          "line_end": 40,
+          "quote": "Code should be hosted in an online Git repository, for example, on Gitee, GitHub, or GitLab (Gitee is the most reliably reachable from Mainland China). Your repository should include:\n- A README with a high-level summary of what the code is about and what the task is; how to set up the environment (Python version, requirements.txt or environment.yml); and the exact commands that reproduce every result in your report (data preparation, training/evaluation, plotting), with the expected output and running time.\n- All the code to reproduce your results in the final report (including data preprocessing, model or heuristic definition, and the train/evaluation pipeline, depending on the specifications of your project).\n- Detailed comments: what each module and function does (docstrings), and comments in the code.\n- Data: small datasets or download scripts inside the repository; large files through a stable link. Never commit API keys or other credentials; read them from environment variables.\n- The repository should be self-contained and runnable as it is on a fresh machine.\nHow to submit: paste the repository URL and the commit hash (or a tag name, e.g. milestone and final) into the Canvas assignment. The repository must be public. We grade the submitted commit; changes pushed after the deadline are not considered."
+        }
+      ],
+      "scope": "本轮核对要求，不重新执行代码复现，因此没有替新代码包作验收。"
+    },
+    {
+      "id": "naming_packaging",
+      "conclusion": "提供的课程材料未规定报告/压缩包强制文件名，也未规定ZIP、DOCX、答辩或口头汇报；正式报告须PDF。",
+      "basis": [
+        {
+          "source": "milestone/course_project_requirements_2026-11-16.txt",
+          "line_start": 29,
+          "line_end": 29,
+          "quote": "- The link to your online code repository, with the commit hash or tag to be graded, for reproducing the results in your project report (20 points):"
+        },
+        {
+          "source": "milestone/course_project_requirements_2026-11-16.txt",
+          "line_start": 40,
+          "line_end": 40,
+          "quote": "How to submit: paste the repository URL and the commit hash (or a tag name, e.g. milestone and final) into the Canvas assignment. The repository must be public. We grade the submitted commit; changes pushed after the deadline are not considered."
+        },
+        {
+          "source": "milestone/course_project_requirements_2026-11-16.txt",
+          "line_start": 44,
+          "line_end": 44,
+          "quote": "- Paper size A4, submitted as a PDF. Figures, tables, and captions count toward the page limit; the reference list of the final report does not."
+        }
+      ],
+      "user_override": "用户要求最后一个ZIP内含报告PDF和代码包，是本轮新增交付包装要求，需落实；ZIP不代替课程原文要求的公开仓库URL与评分tag/SHA。",
+      "suggestion_not_requirement": "GroupG042_Final.pdf和以GroupG042开头的外层ZIP是清晰惯例，而非查到的课程命名规范。"
+    },
+    {
+      "id": "novelty",
+      "conclusion": "题目文件要求超过把FunSearch直接移植到新问题的工作；没有要求结果必须显著胜出。状态/片段反馈设计和受控筛选实验可满足有具体研究改动这一方向，正式报告应突出其研究问题与设计。",
+      "basis": [
+        {
+          "source": "course_references/automated-heuristic-design-via-llms/topic-automated-heuristic-design-via-llms.pdf",
+          "page": 3,
+          "quote": "Note that it is not enough to simply apply FunSearch to a new problem. We expect to see some form of novelty (e.g. a modified version of FunSearch for your specific problem)."
+        },
+        {
+          "source": "course_references/automated-heuristic-design-via-llms/topic-automated-heuristic-design-via-llms.pdf",
+          "page": 4,
+          "quote": "Under this topic we seek enhancements that make FunSearch more effective, efficient, and robust."
+        }
+      ]
+    },
+    {
+      "id": "deadline",
+      "conclusion": "本地课程快照写Dec3；当前用户明确更正为Dec13 23:59 BJT。按用户最新日期推进，不改历史课程原件。",
+      "basis": [
+        {
+          "source": "milestone/course_project_requirements_2026-11-16.txt",
+          "line_start": 23,
+          "line_end": 23,
+          "quote": "Final project [70% of project grade, 21% of total grade] — Due Dec 3, 2026, 11:59 pm BJT"
+        }
+      ],
+      "current_deadline_bjt": "2026-12-13T23:59:00+08:00"
+    }
+  ],
+  "current_report_checks": {
+    "pdf_pages": 5,
+    "body_pages": 4,
+    "reference_pages": 1,
+    "references_start_page": 5,
+    "words_per_page_whitespace_split": [
+      341,
+      339,
+      335,
+      391,
+      249
+    ],
+    "body_words_including_table_text_and_numbers": 1406,
+    "font_names_pdf_text": [
+      "TimesNewRomanPS-BoldMT",
+      "TimesNewRomanPSMT"
+    ],
+    "font_sizes_pdf_text_points": [
+      12.0
+    ],
+    "docx_normal_font": "Times New Roman",
+    "docx_normal_font_size_pt": 12.0,
+    "docx_normal_line_spacing": 1.0,
+    "docx_section_margins_cm": {
+      "top_margin": 2.4994,
+      "bottom_margin": 2.4994,
+      "left_margin": 2.4994,
+      "right_margin": 2.4994
+    },
+    "docx_page_cm": [
+      21.0009,
+      29.7004
+    ],
+    "figure_image_font_size_not_rechecked": "Figures are embedded raster images; PDF text font enumeration does not verify image labels."
+  },
+  "current_report_content_review": [
+    {
+      "rubric": "Motivation & explanation of problem/task (10)",
+      "present": true,
+      "evidence": "v2 p1 §1提出state feedback是否改善LLM-generated TSP heuristics，p2 §3说明one penalty不能代表重复rule。",
+      "weakness": "正文没有展开TSP全称并用一句定义最短遍历闭合路径，也很快进入研究历史和稀疏数字，缺面向未看过proposal读者的任务/动机说明。",
+      "recommended_edit": "开头用2–3句说明TSP、GLS中生成的是penalty rule，以及为什么终局分数难提供局部修改反馈；删去This completes the milestone...这类交付自证句。"
+    },
+    {
+      "rubric": "Appropriateness & explanation of method (15)",
+      "present": true,
+      "evidence": "p1 §2给d/(1+p)、AST约束与200-sweep工作；p2 §3给Single/Fragment/Persistent；p2–3 §4–5给pool、split、E/F筛选步骤及cap。",
+      "weakness": "GLS交替2-opt/加惩罚的直观流程、fragment观察如何筛选候选还可更顺畅；读者要跨页拼接方案。",
+      "recommended_edit": "保留一次清楚的solver→candidate→fragment ranking→endpoint reranking说明，必要符号随首次出现解释；避免用审计数量代替方法理由。"
+    },
+    {
+      "rubric": "Insights + results (15)",
+      "present": true,
+      "evidence": "p1 SFT/GRPO，p2 nonzero-density变化，p3 screening与timing，p4分来源final效果和conditional interval；negative结果明确。",
+      "weakness": "正文反复说not improved/generalization但对结果为何有价值解释不足；质量、代价和信号密度之间的区别可更紧凑讲清。",
+      "recommended_edit": "用一段讨论总结“fragment signal更密，但筛选质量未改善”；保留F使用较少实际CPU、final E/F方向、单pool限制。机制原因只能标为可能解释，不能当新增实证结论。"
+    },
+    {
+      "rubric": "Presentation (10)",
+      "present": true,
+      "evidence": "四页正文、两图五表、独立参考页；当前PDF文字均TNR12；DOCX A4/2.5cm/single。",
+      "weakness": "p1成本细账、p2 Reproduction scope、p3审计CPU小数和排除声明、p4审计及失败细节、p5publication metadata形成重复防御语气；全文研究叙事被状态/验收语句打断。",
+      "recommended_edit": "正文只留影响结论的预算/比较边界/失败处理；把文件hash、anonymous retrieval、完整scope流水账放README/复现文档。一处简明limitations段保留科学边界，不在每节反复否定。"
+    }
+  ],
+  "bottom_line": "当前报告不是因为页数不足而不合格：已使用4页正文。四项内容要求均触及，但问题定义、方法解释、讨论比行政验收文字更值得占用剩余篇幅。改进应在4页内重写和取舍，不扩成更长报告。",
+  "changes_made": "Only these requirements_review JSON/TXT audit files; no report, code, scientific record or Git changes."
+}
