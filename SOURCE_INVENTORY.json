@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "purpose": "Acquisition and source inventory for the lean v3 package; not a release acceptance or complete package-file manifest.",
+  "code_tag": "cs5491-final-v3",
+  "report_tag": "cs5491-final-report-v3",
+  "code_commit_resolution": "git ls-remote https://github.com/mant000/AI-Project.git 'refs/tags/cs5491-final-v3^{}'",
+  "frozen_scientific_execution_commit": "b8fd36b50f57ce8cff2da6b25f953a6f0cb73530",
+  "frozen_scientific_files_sha256": {
+    "configs/reference_asset_hashes.json": "440ed1749fd2309b1cf90487ce37d6a32b8cdb7cc312da674777282bb1eccfc5",
+    "configs/reference_assets.json": "32a670a8e89ec395fbbc657187d6d74aa2e4329a293ef24494432c9fbba63930",
+    "scripts/analyze_final.py": "b13cef27ceb8dea02b238564b3d2b5e02a8ed1cded73e467239951616f6244a7",
+    "scripts/analyze_final_supplements.py": "2de24a2842aad2c079cc13aec09657bd30934ab997d6297bf3492b8e0f266b6b",
+    "scripts/evaluate_final.py": "6ef7eb054cc7ac3af5b71e7e198dd5eb541aeff26f40fa02059a92d7e55d15ab",
+    "scripts/evaluate_final_neural.py": "5c9993c9b8ee50cac7cc84682369e2edb7de23e02f67161b55cc0b905037110d",
+    "scripts/evaluate_final_neural_timing.py": "e76d37a31344b1b2ddd7f45ff8bd4a25a8a1a4ab8344a9795d302b2a8ded4cb7",
+    "scripts/evaluate_final_references.py": "57b6d812a634d16ffebbcddfb758f98dea16c26d88b280694eb097f0d1c40087",
+    "scripts/evaluate_final_timing.py": "da974b97713a6a43ddb48bf477acd247882f86b94c5e3192cc0e3f7ca7c81e02",
+    "scripts/experiment_io.py": "451cd70af47456f970597201009482688b92a19f4096d0d4169c452a523ad23a",
+    "scripts/freeze_final_methods.py": "3d827d18ed391d9ee413a00c128d5dbf3619acb4a2d47bf09169cfd1b8b2e41e",
+    "scripts/prepare_final_inputs.py": "e30a9bab1ef37ee1771f82b2001559ca5dea2f9627f76babdc5c641f74c9e647",
+    "scripts/reference_solvers.py": "f995289e14204bc1a0a2f2841b7d7d14a77d443b85844f82f623668d54fc0da8",
+    "src/tsp/__init__.py": "2559b1c53eb6517f798df6289748b299e9e2cd1955ac54cb192dfc2c0ce9733d",
+    "src/tsp/data.py": "996a0123faa7baa305e6f54d455ec4743b50a277c80aab2d178d3fcb0f06d32d",
+    "src/tsp/programs.py": "cbfcd3d291aed9a502e275f99cbbae14d5e38eb910cc662c66165f0bb05a3cfc",
+    "src/tsp/solver.py": "1a9040bea446dca89df2a5562afcec752d9df73cbcf522bd3641afea85c7000f",
+    "src/tsp_legacy_value/__init__.py": "b5ef04be4ef9d2a45fd360cfe510168fa5e3ae76326cf10d6ba0f862c6e01164",
+    "src/tsp_legacy_value/neural_direct.py": "fb00689f06e1d2cd00ededfd0e21c5a512fd611b030aeeb213e361b814bba1af",
+    "src/tsp_legacy_value/provenance.json": "ea51ba99ed9213768a588c7d840715674485d38fe34789e5157f35c85e980cda",
+    "src/tsp_legacy_value/value_model.py": "aaa09d8799d26908212dd8cacdb5d7f7af97fa45a2d8721172211198eef56f16"
+  },
+  "history": {
+    "commit": "6de2f7fe3e896d3bd827318e3a28431396f792a8",
+    "url": "https://github.com/mant000/AI-Project/tree/6de2f7fe3e896d3bd827318e3a28431396f792a8",
+    "commands": [
+      "git clone --no-checkout https://github.com/mant000/AI-Project.git history",
+      "git -C history checkout --detach 6de2f7fe3e896d3bd827318e3a28431396f792a8"
+    ],
+    "contains": [
+      "all development raw runs, labels, prompts, generations, invalid outcomes and numerical failures",
+      "complete 348-file research_records inventory and original analysis/replay dependencies",
+      "original v1/v2 report binaries, previews and release evidence",
+      "retired operational helpers and their corresponding tests"
+    ],
+    "scope": "Run historical commands within this complete separate tree; their historical results paths are intentionally absent from the lean code package."
+  },
+  "downloads": [
+    {
+      "name": "final saved results and report inputs",
+      "required_for": [
+        "tables",
+        "saved-route audit",
+        "report rebuilding"
+      ],
+      "commit": "6e924592286f97a0f2705f1e85bde60d335b8f8c",
+      "branch": "final-evaluation-assets-2026-12-03-v1",
+      "catalog": "final_outputs_manifest.json",
+      "catalog_sha256": "35c969d69778a81273c70fe4efd0917ac586af713fc0154d9f5902de2ec130c9",
+      "compressed_size_note": "About 108 MB across six archives; allow several GB and 30000 free inodes when extracted.",
+      "verification": "Use the included assemble_final_outputs_v1.py; it checks each part, assembled archive and existing extraction contents.",
+      "instructions": "docs/final_delivery.md"
+    },
+    {
+      "name": "six original official final-source files",
+      "required_for": [
+        "independent saved-route audit",
+        "new solver execution"
+      ],
+      "verification": "Frozen source hashes in configs/final_source_files.json and final-method-freeze-v1; use fetch_final_sources.py plan/fetch/verify.",
+      "download_size_note": "Joshi official carrier is 5.84 GB compressed; optional training-member extraction is not needed for saved-route audit.",
+      "instructions": "docs/final_source_acquisition.md"
+    },
+    {
+      "name": "28 owned models and historical training sources",
+      "required_for": [
+        "optional historical training",
+        "new neural/generator execution"
+      ],
+      "commit": "ac1d49e50db0317fae2f001c8175f73e35ac1517",
+      "url": "https://github.com/mant000/AI-Project/tree/ac1d49e50db0317fae2f001c8175f73e35ac1517",
+      "instructions": "docs/final_reproduction.md",
+      "scope": "All 28 retrievable; 15 exactly retrained with cached non-final labels on the same host/GPU; 13 and raw label regeneration were not rerun."
+    },
+    {
+      "name": "published report comparison target",
+      "required_for": [
+        "comparison with the published PDF/DOCX"
+      ],
+      "tag": "cs5491-final-report-v3",
+      "path": "delivery/final-report-v3",
+      "instructions": "docs/final_delivery.md"
+    },
+    {
+      "name": "licensed Times New Roman and Courier New fonts",
+      "required_for": [
+        "report rendering"
+      ],
+      "files": [
+        "times.ttf",
+        "timesbd.ttf",
+        "timesi.ttf",
+        "timesbi.ttf",
+        "cour.ttf"
+      ],
+      "redistributed": false,
+      "instructions": "docs/final_delivery.md"
+    }
+  ],
+  "local_compact_results": {
+    "full_values": "results/final-evaluation-v1/full_values.json",
+    "failures": "results/final-evaluation-v1/final_failure_counts.json",
+    "cost_closeout": "results/final-evaluation-v1/final_cost_closeout.json",
+    "screening_summary": "results/common-pool-screening-v1/summary.json",
+    "freezes": "results/final-method-freeze-v1",
+    "dated_v2_acceptance": "results/final-delivery-revision-v2",
+    "small_retraining_and_source_receipts": [
+      "results/public-reproduction-v1",
+      "results/source-toolchain-reproduction-v1"
+    ]
+  },
+  "excluded_payload_policy": "No historical data or Git tags are deleted. Full raw runs, reproducible large tables, repeated cost-ledger payloads and old report previews are fetched from the fixed history/result/report identities instead of duplicated in this ZIP. Existing small historical manifests may refer to archive payloads available in history.",
+  "test_groups": {
+    "tests": 77,
+    "tests_delivery": 6,
+    "reproduction/final-inputs-v1": 9,
+    "reproduction/final-publication-v1": 3
+  },
+  "scope_limits": [
+    "No claim of full independent-machine retraining",
+    "Unknown costs remain unknown; nested clocks are not summed as GPU hours",
+    "v3 package/report publication identity is resolved from fixed release tags; the source ZIP does not include .git"
+  ]
+}

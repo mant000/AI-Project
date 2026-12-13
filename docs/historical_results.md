@@ -12,7 +12,7 @@ Sections 5–6 run optional GPU discovery and reference solvers. None is a remai
 requirement for the already frozen final evaluation. For obtaining all 28 owned
 models and the explicit historical training commands, see
 [historical training reproduction](final_reproduction.md).
-The [unchanged earlier README](history/README_before_final_revision_v2.md)
+The [unchanged earlier README](https://github.com/mant000/AI-Project/blob/6de2f7fe3e896d3bd827318e3a28431396f792a8/docs/history/README_before_final_revision_v2.md)
 retains the original publication wording and dated status.
 
 I study how feedback from a search state can help a language model discover
@@ -72,8 +72,8 @@ single decisions with sustained rule fragments at identical states and budgets,
 then test their effect on discovery. The comparisons above and below each retain
 their own instance pools, seeds and training settings.
 
-The supporting records are in [value_learning](../results/value_learning),
-[abc](../results/abc) and [adaptation](../results/adaptation). Sections 3–4 give CPU
+The compact code package retrieves historical raw records separately. The supporting records are in [value_learning](https://github.com/mant000/AI-Project/tree/6de2f7fe3e896d3bd827318e3a28431396f792a8/results/value_learning),
+[abc](https://github.com/mant000/AI-Project/tree/6de2f7fe3e896d3bd827318e3a28431396f792a8/results/abc) and [adaptation](https://github.com/mant000/AI-Project/tree/6de2f7fe3e896d3bd827318e3a28431396f792a8/results/adaptation). Sections 3–4 give CPU
 commands to recompute their results and rerun their frozen rules.
 
 ## 2. Rule fragments and program discovery
@@ -123,8 +123,8 @@ The implementation is [state_feedback.py](../scripts/state_feedback.py) and
 [settings](../configs/discovery.json) and [prompts](../scripts/prompts.py).
 An initial full-function response interface often omitted the function header.
 Its complete batch and the subsequent expression-interface amendment are in
-[results/interface_check](../results/interface_check) and
-[docs/interface_change.json](interface_change.json). The batches are separate.
+[results/interface_check](https://github.com/mant000/AI-Project/tree/6de2f7fe3e896d3bd827318e3a28431396f792a8/results/interface_check) and
+[docs/interface_change.json](https://github.com/mant000/AI-Project/blob/6de2f7fe3e896d3bd827318e3a28431396f792a8/docs/interface_change.json). The batches are separate.
 
 ## 3. Environment and result analysis
 
@@ -138,16 +138,23 @@ The reported runs used the following rented machine and software.
 | Model runtime | PyTorch 2.1.2+cu121, Transformers 4.45.2, bitsandbytes 0.44.1; `requirements-gpu.txt` |
 | Parallelism | Ten CPU workers for branch measurement; four in the replay example below |
 
-Analysis and solver replay need no GPU or model weights. The 256 input instances
-are included. The commands below use a Linux shell and Python 3.10. Run them in
-order from a new workspace; subsequent sections assume this activated environment
-and code directory. All new outputs go to `HISTORY_OUT`, separate from saved results:
+Analysis and solver replay need no GPU or model weights. Their 256 input
+instances, raw branches, prompts and executed-source snapshots live in the fixed
+historical tree, not in the compact code package. The commands below recover
+that tree as `HISTORY_ROOT` and run there with Python 3.10. Subsequent sections
+use the same activated environment and working directory. `HISTORY_OUT` contains
+new outputs; the recovered records remain unchanged:
 
 ```bash
 set -euo pipefail
-git clone --depth 1 --branch cs5491-final-v2 https://github.com/mant000/AI-Project.git history-code
-cd history-code
-CODE_ROOT="$PWD"
+git init history-code
+git -C history-code remote add origin https://github.com/mant000/AI-Project.git
+git -C history-code fetch --depth 1 origin 6de2f7fe3e896d3bd827318e3a28431396f792a8
+git -C history-code checkout --detach FETCH_HEAD
+HISTORY_ROOT="$(cd history-code && pwd)"
+test "$(git -C "$HISTORY_ROOT" rev-parse HEAD)" = 6de2f7fe3e896d3bd827318e3a28431396f792a8
+cd "$HISTORY_ROOT"
+CODE_ROOT="$HISTORY_ROOT"
 HISTORY_OUT="$CODE_ROOT/outputs/history-reproduction"
 test ! -e "$HISTORY_OUT"
 mkdir -p "$HISTORY_OUT"
@@ -225,7 +232,7 @@ On the rented Xeon host, analysis took 14 s, replay with four workers took 61 s,
 and complete mechanism measurement with ten workers took 259 s. Worker counts
 can be changed with `--workers`; use the same count for a pilot and its full run.
 Timing varies with hardware. Use new output directories for repeated runs.
-[results/reproduction](../results/reproduction) contains actual verification records.
+[results/reproduction](https://github.com/mant000/AI-Project/tree/6de2f7fe3e896d3bd827318e3a28431396f792a8/results/reproduction) contains actual verification records.
 The ABC/adaptation analysis with all 2,112 solver replays took 38 s with four workers.
 
 ## 5. Run program discovery
@@ -330,5 +337,5 @@ The final study subsequently completed all 1,194 originals, five solver seeds,
 external references, fixed NeuralDirect and the separately frozen 138-original
 1/5-second timing panel. Both complete audits passed. Use the
 [final delivery guide](final_delivery.md) for those results; do not merge them
-with the development results above. The [pre-final workflow](final_stage_workflow.md)
+with the development results above. The [pre-final workflow](https://github.com/mant000/AI-Project/blob/6de2f7fe3e896d3bd827318e3a28431396f792a8/docs/final_stage_workflow.md)
 remains a dated protocol record.

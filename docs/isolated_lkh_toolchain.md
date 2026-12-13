@@ -4,7 +4,7 @@ The [completed isolated installation](../results/source-toolchain-reproduction-v
 established all 12 pinned packages and 13 toolchain file hashes before compiling
 the original LKH binary. This recipe follows that successful sequence. It
 requires Linux amd64, root with chroot/device-node capabilities, an Ubuntu
-archive keyring and host `curl`, `dpkg-deb`, `gpgv` and `chroot`. Use a new ASCII
+archive keyring and host `python3`, `curl`, `dpkg-deb`, `gpgv` and `chroot`. Use a new ASCII
 workspace, sufficient storage and an allowed CPU. It shares the host kernel.
 The ordinary reproduction guide's bootstrap also works if the exact checked
 toolchain is already installed. Do not upgrade the host compiler to follow this
@@ -12,13 +12,12 @@ recipe; all package installation below is inside the new rootfs.
 
 First obtain the fixed code/assets as described in the reproduction guide.
 Run the following in one root Bash session, after setting `CODE_ROOT`,
-`ASSET_ROOT` and a fresh `PROVISION_ROOT` outside both checkouts. The recorded
-run used CPU111; choose a member of your host's allowed CPU set.
+`ASSET_ROOT` and a fresh `PROVISION_ROOT` outside both checkouts. The command selects the first CPU allowed for the current process.
 
 ```bash
 set -euo pipefail
 PROVISION_ROOT="$PWD/lkh-provision"
-CPU=111
+CPU=$(python3 -c 'import os; print(min(os.sched_getaffinity(0)))')
 test ! -e "$PROVISION_ROOT"
 mkdir -p "$PROVISION_ROOT"/{tools,cache,tmp,evidence}
 ROOTFS="$PROVISION_ROOT/rootfs"

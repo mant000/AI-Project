@@ -1,7 +1,9 @@
 # Retrieve the original final sources
 
-Use the fixed evaluator and asset checkouts from [the reproduction guide](final_reproduction.md).
-The standard-library helper is in the separate delivery checkout, with its
+First set up `HISTORY_ROOT`, `DELIVERY_ROOT`, `CODE_ROOT`, `CPU_PY` and
+`RUNTIME_ROOT` as in [the reproduction guide](final_reproduction.md). The
+standard-library helper is included in the compact code package and in that
+restored historical tree, with its
 recorded SHA256 `306811365375fe7e25fb0cd97dc8aba2ccbacf6da4143558592bf2369b288a0e`.
 It pins the original freeze and three metadata files. Seven synthetic contracts
 and an actual complete official acquisition passed. The

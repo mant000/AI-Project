@@ -27,7 +27,7 @@ class TextOnlyPDF:
 
 
 spec = importlib.util.spec_from_file_location(
-    'compare_report_v2', Path(__file__).resolve().parents[1] / 'reproduction/report-v2/compare_report.py')
+    'compare_report_v3', Path(__file__).resolve().parents[1] / 'reproduction/report-v3/compare_report.py')
 module = importlib.util.module_from_spec(spec)
 # The delivery test suite requires only the CPU environment, not report packages.
 with patch.dict(sys.modules, {'fitz': SimpleNamespace(open=lambda path: TextOnlyPDF())}):

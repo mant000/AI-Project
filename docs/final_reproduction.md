@@ -18,7 +18,7 @@ verification and synthetic LKH solving passed in new directories on the same hos
 [retained receipts](../results/public-reproduction-v1/README.md) include failed
 download evidence and the successful continuation. That historical acceptance
 used a new isolated CPU environment. The separate
-[final acceptance manifest](../results/final-delivery-acceptance-v1/FINAL_DELIVERY_MANIFEST.json)
+[final acceptance manifest](https://github.com/mant000/AI-Project/blob/6de2f7fe3e896d3bd827318e3a28431396f792a8/results/final-delivery-acceptance-v1/FINAL_DELIVERY_MANIFEST.json)
 records the subsequent complete final evaluation, anonymous code/result/report
 acquisition and reconstruction. Neither establishes full fresh retraining or
 arbitrary-machine portability.
@@ -30,7 +30,7 @@ non-final labels on the same physical host and RTX3090; it did not regenerate
 labels, retrain the remaining 13 models, or replace any frozen final asset.
 
 The [project README](../README.md) describes the research results and their
-limitations. The [final-stage workflow](final_stage_workflow.md) records
+limitations. The [final-stage workflow](https://github.com/mant000/AI-Project/blob/6de2f7fe3e896d3bd827318e3a28431396f792a8/docs/final_stage_workflow.md) records
 the screening protocol and pre-final design; its earlier preparation status is
 historical. Original dated receipts and failed attempts are preserved; their
 then-pending fields do not supersede the completed final acceptance manifest.
@@ -44,24 +44,23 @@ Run these commands from a new workspace. The evaluator repository itself has
 ```bash
 set -euo pipefail
 REPRO_ROOT="$PWD"
-git clone --depth 1 --branch cs5491-final-v2 https://github.com/mant000/AI-Project.git research-delivery
-DELIVERY_ROOT="$REPRO_ROOT/research-delivery"
-git -C "$DELIVERY_ROOT" rev-parse HEAD
-test -f "$DELIVERY_ROOT/results/common-pool-screening-v1/manifest.json"
-test -f "$DELIVERY_ROOT/results/final-method-freeze-v1/completed.json"
-
-git clone --depth 1 https://github.com/mant000/AI-Project.git research-code
-git -C research-code fetch --depth 1 origin b8fd36b50f57ce8cff2da6b25f953a6f0cb73530
-git -C research-code checkout --detach b8fd36b50f57ce8cff2da6b25f953a6f0cb73530
+git init research-history
+git -C research-history remote add origin https://github.com/mant000/AI-Project.git
+git -C research-history fetch --depth 1 origin 6de2f7fe3e896d3bd827318e3a28431396f792a8
+git -C research-history checkout --detach FETCH_HEAD
+HISTORY_ROOT="$REPRO_ROOT/research-history"
+test "$(git -C "$HISTORY_ROOT" rev-parse HEAD)" = 6de2f7fe3e896d3bd827318e3a28431396f792a8
+# Historical data and every required executed-source snapshot are in this tree.
+CODE_ROOT="$HISTORY_ROOT"
+DELIVERY_ROOT="$HISTORY_ROOT"
+test -f "$HISTORY_ROOT/results/research_records.json"
+test -f "$HISTORY_ROOT/results/common-pool-screening-v1/manifest.json"
+test -f "$HISTORY_ROOT/results/final-method-freeze-v1/completed.json"
 
 git clone --depth 1 --single-branch --branch reproduction-assets-2026-12-02-v1 \
   https://github.com/mant000/AI-Project.git research-assets
 git -C research-assets fetch --depth 1 origin ac1d49e50db0317fae2f001c8175f73e35ac1517
 git -C research-assets checkout --detach ac1d49e50db0317fae2f001c8175f73e35ac1517
-git -C research-code rev-parse HEAD
-git -C research-assets rev-parse HEAD
-
-CODE_ROOT="$REPRO_ROOT/research-code"
 ASSET_ROOT="$REPRO_ROOT/research-assets"
 PACKAGE="$ASSET_ROOT/reproduction"
 RUNTIME_ROOT="$REPRO_ROOT/runtime"
@@ -69,20 +68,22 @@ TRAIN_WORK="$REPRO_ROOT/training-work"
 MODEL_EXPORTS="$REPRO_ROOT/model-exports"
 ```
 
-Expected checkout identities are exactly the two commits above. Asset identity
-is pinned by `research-assets/asset_manifest.json`; a moving branch tip is not
-the identity used here. The separate delivery checkout contains this guide and
-the subsequently packaged screening/freeze records, which are absent from the
-older evaluator commit. Retain its printed commit ID and the record hashes
-checked below; it supplies no executable evaluator code. No credentials or authenticated download are required
-by these commands. The separate anonymous acceptance run passed: both fixed
-HTTPS checkouts, asset assembly, 417 source/input files, six bootstrap tests,
-77 repository tests, both historical analyses and two synthetic LKH CPU fixtures.
-The first official LEHD download timed out; its failure receipt was retained.
-Retrying the same official URLs succeeded and all source/model hashes matched.
-Actual primary-freeze checks passed for both the references and the three raw
-NeuralDirect checkpoints. No final-test coordinates/results or GPU computation
-were used by this acceptance run.
+The compact package does not duplicate historical trajectories and generations.
+`HISTORY_ROOT` restores them from immutable commit
+`6de2f7fe3e896d3bd827318e3a28431396f792a8`, together with the exact analysis scripts,
+all 348 manifest-listed research records and the original executed-source copies.
+Run the historical commands below from this tree, not the compact package root.
+`CODE_ROOT` and `DELIVERY_ROOT` are aliases for it so the existing command-line
+interfaces retain their documented paths. Its scientific evaluator files are
+unchanged from frozen execution commit
+`b8fd36b50f57ce8cff2da6b25f953a6f0cb73530`; the original freeze checks their hashes.
+
+The second checkout is the fixed model/training asset package. Its identity is
+`ac1d49e50db0317fae2f001c8175f73e35ac1517`, and `asset_manifest.json` pins its
+payloads. These public HTTPS retrievals require no credentials. The original
+historical acceptance verified 417 source/input files, six bootstrap tests,
+77 repository tests, both historical analyses and two LKH fixtures. Those
+receipts describe that earlier execution; the commands create a new reproduction.
 
 The asset commit contains 28 owned models: six Stage2 value models, nine dense
 teachers, six history-ablation models, one SFT adapter and six GRPO adapters.
@@ -322,12 +323,12 @@ command wall time; they must not be added again as extra GPU-hours.
 
 ## 5. Recompute historical results and figures now
 
-These commands use the numeric records and non-final inputs already included in
-the fixed evaluator checkout. They require the CPU environment, no model weights
+These commands use numeric records and non-final inputs restored in
+`HISTORY_ROOT`. They require the CPU environment, no model weights
 and no final artifacts. Use new output paths for another run.
 
 ```bash
-cd "$CODE_ROOT"
+cd "$HISTORY_ROOT"
 "$CPU_PY" -m unittest discover -s tests
 "$CPU_PY" scripts/analyze_progress.py --output outputs/progress
 "$CPU_PY" scripts/analyze_results.py --output outputs/analysis
@@ -358,8 +359,8 @@ or establish numerical equality on a different physical host.
 
 ### Recompute the completed common-pool screening
 
-The delivery checkout includes the complete non-final archives in
-[common-pool-screening-v1](../results/common-pool-screening-v1/README.md) and the
+The restored `HISTORY_ROOT` includes the complete non-final archives in
+[common-pool-screening-v1](https://github.com/mant000/AI-Project/blob/6de2f7fe3e896d3bd827318e3a28431396f792a8/results/common-pool-screening-v1/README.md) and the
 three original files in [final-method-freeze-v1](../results/final-method-freeze-v1/README.md).
 First check their bytes. This reads only screening records and freeze metadata,
 not reserved final coordinates or results.
